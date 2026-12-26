@@ -43,7 +43,7 @@ test('does not allow adding an unavailable product', async () => {
   renderApp()
 
   expect(
-    await screen.findByRole('button', { name: 'افزودن به سبد: کیبورد مکانیکی' }),
+    await screen.findByRole('button', { name: 'ناموجود: کیبورد مکانیکی' }),
   ).toBeDisabled()
 })
 

@@ -26,7 +26,9 @@ export function ProductCard({ product, getQuantity, onAddToCart }: ProductCardPr
     (a, b) => a.price - b.price,
   )
   const hasReachedStock = isAvailable && getQuantity(variant.id) >= variant.stock
-  const actionLabel = hasReachedStock ? 'حداکثر موجودی' : 'افزودن به سبد'
+  let actionLabel = 'افزودن به سبد'
+  if (!isAvailable) actionLabel = 'ناموجود'
+  else if (hasReachedStock) actionLabel = 'حداکثر موجودی'
   const discount = getDiscountPercent(variant)
 
   return (
