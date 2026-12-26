@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'Vazirmatn Soft';
+  src: url('/fonts/VazirmatnSoft.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --color-primary: #0f766e;
   --color-primary-dark: #115e59;
@@ -35,8 +42,13 @@
 body {
   background: var(--color-background);
   color: var(--color-text);
-  font-family: system-ui, sans-serif;
+  font-family: 'Vazirmatn Soft', system-ui, sans-serif;
   line-height: 1.6;
+}
+
+h1,
+h2 {
+  font-weight: 900;
 }
 
 button,
