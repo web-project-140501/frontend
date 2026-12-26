@@ -69,3 +69,14 @@
   width: 100%;
   margin-block-start: var(--space-3);
 }
+
+/* Two cards share a phone's width, so the button needs all the space for its text. */
+@media (max-width: 40rem) {
+  .action {
+    padding-inline: var(--space-1);
+  }
+
+  .action svg {
+    display: none;
+  }
+}
