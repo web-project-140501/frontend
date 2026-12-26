@@ -34,9 +34,8 @@ Do not delete a line before it is done.
 
 ## Components
 
-Ready: Button, ButtonLink, Input, Badge, Spinner, EmptyState, Price, ProductCard.
-
-Needed first: Textarea, Select, Dialog, Table, ErrorState.
+Ready: Button, ButtonLink, Input, Select, Textarea, Table, Badge, Spinner, EmptyState,
+ErrorState, ConfirmDialog, Price, ProductCard.
 
 Later, when a page needs it: Checkbox, RadioGroup, QuantityInput, FileInput, Alert,
 Card, Tabs, Pagination, Breadcrumbs, Timeline, Rating, CategoryCard, VariantPicker,

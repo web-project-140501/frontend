@@ -21,7 +21,7 @@ Owners and dates are proposals until the team agrees.
 | Reference pages | Home, product list, seller products | Current home page | All | 8 Dey |
 | Font version | Vazirmatn, or Vazirmatn Soft | Vazirmatn Soft | Sina | 6 Dey |
 | Task division | The task PDF | The task PDF | Arman | 6 Dey |
-| Schedule | Day by day plan up to 14 Dey | None | Arman | 6 Dey |
+| Schedule | Task order for each person, merge times, and what to test together at each merge, up to 14 Dey | None | Arman | Right after the task division is approved |
 | Extra credit | Related products, live tracking, stock alerts | Not in phase 1 | All | After phase 1 |
 
 ## Decided
