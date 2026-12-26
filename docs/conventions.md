@@ -7,7 +7,7 @@ src/
   app/          routes, layout, providers
   features/     auth, products, cart, checkout, account,
                 returns, tickets, seller, admin
-  shared/       ui, utils, and later hooks, types, mock data
+  shared/       ui, utils, types, mock data
 tests/          same feature names as src/features
 docs/plans/     AI work plans
 ```
@@ -36,9 +36,11 @@ Use named exports. Letter case matters: the Cloudflare build runs on Linux.
 
 ## Comments
 
-- No comments in the code, including CSS, tests and config.
-- The only exception is utility functions in `utils/`.
-- If code needs explaining, use clearer names or smaller functions.
+- Add a short comment where it helps the reader: what a function or section does,
+  or why it works that way.
+- Do not repeat what the code already says, and do not comment every line.
+- Try clearer names and smaller functions first.
+- Write comments in English and update them with the code.
 
 ## Data
 
@@ -47,6 +49,26 @@ Use named exports. Letter case matters: the Cloudflare build runs on Linux.
 - `*Api.ts` uses `readStorage` and `writeStorage` now, and Django in phase 2.
 - After a change, invalidate the query keys it affects.
 - Every page that loads data handles loading, empty and error states.
+- Shared types live in `src/shared/types`. Do not use `any`.
+- Field names are `snake_case`, the same as the Django API will send.
+- Store money as an integer in toman and dates as ISO strings. Format them in
+  Persian only when showing them.
+- A cart item points to a product variant, because each variant has its own price
+  and stock.
+- Statuses of orders, packages and returns come from one shared list.
+- Order totals are calculated in one function. The server does this in phase 2.
+- Uploaded images have a type and size limit, because `localStorage` is small.
+
+## Behaviour
+
+- A guest can add to the cart, but must sign in to check out.
+- After sign-in, the guest cart is added to the customer's cart, up to the stock,
+  and then cleared.
+- A product with several variants opens its page to choose one. It is not added
+  from the card.
+- Destructive actions need a confirmation dialog.
+- Every admin change needs a short reason and is saved in the history.
+- Error messages say what happened and what to do next, near the related field.
 
 ## Styling
 
@@ -70,9 +92,14 @@ Use named exports. Letter case matters: the Cloudflare build runs on Linux.
 ## Git
 
 - Never push directly to `main`.
-- Branches: `feat/cart-coupon`, `fix/login-error`.
-- Open a small PR. It needs one approval, then squash merge.
+- One branch per task, from the latest `main`: `feat/cart-coupon`, `fix/login-error`.
+- Merge a branch within one day. Split the task if it takes longer.
+- Keep commits small, one change each.
+- Put the task number in the PR title: `feat: add cart coupon (S5)`.
+- Before merging, bring the latest `main` into the branch and fix conflicts there.
+- Open a small PR. It needs one approval, then use a merge commit, not squash.
+- Reviewers: Sina for Arman, Maryam for Sina, Arman for Maryam. If there is no
+  answer in 6 hours, the third person reviews.
+- Change `shared`, routes or `index.css` in a small separate PR.
 - Before a PR: `npm run lint`, `npm test`, `npm run build`.
 - Commits and PR titles: `feat:`, `fix:`, `docs:`, `chore:`, `test:`.
-
-no comments in the entire code unless for util functions
