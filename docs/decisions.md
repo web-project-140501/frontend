@@ -38,3 +38,4 @@ style are only a sample to start with. They can still change at the end of the p
 | 5 Dey | Guests can use the cart and sign in before checkout | Works like real shops and needs little code |
 | 5 Dey | The task division in `tasks.md`, with M5 moved to Arman | All three agreed. The work is more even |
 | 5 Dey | Campaigns are only managed in phase 1. They do not change the price in the shop | The phase 1 spec asks only for the admin page |
+| 5 Dey | The six rules in `conventions.md`, Ready for phase 2 | Connecting Django changes only the `*Api.ts` files |

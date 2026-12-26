@@ -59,6 +59,39 @@ Use named exports. Letter case matters: the Cloudflare build runs on Linux.
 - Order totals are calculated in one function. The server does this in phase 2.
 - Uploaded images have a type and size limit, because `localStorage` is small.
 
+### Ready for phase 2
+
+In phase 2 we replace only the bodies of the functions in `*Api.ts` with calls to Django.
+Pages and hooks must not need a change. These rules make that possible:
+
+1. **Long lists**: functions for products, orders and tickets take the filters, the order
+   and the page, and return `{ count, results }` (`Page<T>`). The page never filters or
+   sorts the list itself. In phase 1 use `paginate()`. The filters are also in the query
+   key, such as `['products', filters]`.
+2. **Complete answers**: a function returns everything the page shows. For example
+   `getCart()` returns the title, price and stock too. A page never searches another list
+   to find a name or a price.
+3. **Business rules stay in `*Api.ts`**: totals, discount checks, stock changes,
+   notifications and admin history are done inside the function, not in a page or a hook.
+   In phase 2 the server does them.
+4. **Order and payment are separate**: `createOrder({ address_id, shipping_method,
+   discount_code })` makes an order that waits for payment, then `payOrder(orderId)` pays
+   it. The page never sends a price or a total. The button is disabled while it is sending,
+   so one order is not made twice.
+5. **One shape for errors**: `*Api.ts` throws only `ApiError`, with a message and
+   `fieldErrors` for the fields of a form.
+6. **The future address**: write it above each function, such as
+   `// Phase 2: POST /api/orders/`.
+
+Also:
+
+- Only `*Api.ts` files read the mock data, the storage and the current user's id.
+- An `id` is a text without meaning. Do not split it, sort by it or do math with it.
+- For an upload the page gives the `File` to the function. Only the function changes it
+  to a text for the storage.
+
+`productsApi.ts` and `cartApi.ts` are examples of these rules.
+
 ### Who owns which data
 
 Each kind of data has one storage key, used by every `*Api.ts` that needs it. With two

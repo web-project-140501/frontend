@@ -52,6 +52,9 @@ The cart, checkout and the customer account. Points: 1000.
 | S9 Notifications | Unread ones, low stock and order status, apart from the seen ones | To do |
 | S10 Wishlist and review | Add and remove favourites. Review only a delivered order | To do |
 
+S4 has two functions, `createOrder` and `payOrder`, as `conventions.md` explains. In phase 1
+the stock goes down after the payment.
+
 S4 also includes one small shared function that adds a notification. Maryam uses it in
 M2, so it must be merged together with S4.
 
