@@ -1,5 +1,7 @@
 ## Task
 
+Title form: `feat: add cart and profile (G1: S1, S2, S3, S6)`
+
 Numbers and names, such as S1 cart, S2 totals:
 
 ## What changed

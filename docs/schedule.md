@@ -7,81 +7,110 @@ The tasks are explained in `tasks.md` and the Git commands are in `workflow.md`.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Date | 27 Dec | 28 Dec | 29 Dec | 30 Dec | 31 Dec | 1 Jan | 2 Jan | 3 Jan | 4 Jan | 5 Jan |
 
-## Three kinds of days
+## Merge points
 
-| Kind | What you do |
-|---|---|
-| Own branch | Commit and push to your own branch. No merge is needed |
-| Needed merge | One person merges the same night, because someone needs that work tomorrow |
-| Checkpoint | All three merge in order, then test the whole site together |
+Every merge time has a fixed number. The dates are only the plan. If the work is early
+or late, the date moves but the number and the order stay the same.
+
+| Number | What is merged | Who | Planned |
+|---|---|---|---|
+| G0 | The base | Arman | 6 Dey |
+| G1 | Checkpoint 1 | Arman, Sina, Maryam | 8 Dey |
+| G2 | S4 only, because M2 needs it | Sina | 9 Dey |
+| G3 | Checkpoint 2 | Sina, Maryam, Arman | 10 Dey |
+| G4 | A12 only, because M3 needs it | Arman | 11 Dey |
+| G5 | Checkpoint 3 | Maryam, Arman, Sina | 12 Dey |
+| G6 | Final version | All | 14 Dey, 18:00 |
+
+The names are in merge order. In a checkpoint all three merge and then test the whole
+site together. On the other days you stay on your own branch: commit and push there, and
+do not merge.
+
+### How to see where we are
+
+When a merge point is finished and works, the last person of that row puts its number as
+a tag on `main`:
+
+```sh
+git switch main
+git pull
+git tag G1
+git push origin G1
+```
+
+- The last tag is where the team is now. No `G1` tag means checkpoint 1 is not finished,
+  whatever the date is.
+- For G6 the last person is Arman.
+- A tag is never moved or deleted. A bug found later is fixed in a `fix` branch.
 
 ## Overview
 
-| Day | Arman | Sina | Maryam | Merge that night |
+| Planned day | Arman | Sina | Maryam | Merge that night |
 |---|---|---|---|---|
-| 6 Dey | Merge the base | Review the base | Review the base | The base |
+| 6 Dey | Merge the base | Review the base | Review the base | **G0** |
 | 7 Dey | A10, A11 | S1, S2 | M7, M1 (add and list) | None |
-| 8 Dey | A5, A7 | S3, S6 | M1 (edit and delete), M4 | **Checkpoint 1** |
-| 9 Dey | A8 | S4 | M6 | **S4 only** |
-| 10 Dey | A9, A6 | S5, S7 | M2 | **Checkpoint 2** |
-| 11 Dey | A12 | S8, S10 | M8, M9 | **A12 only** |
-| 12 Dey | M5 | S9 | M10, M3 | **Checkpoint 3** |
+| 8 Dey | A5, A7 | S3, S6 | M1 (edit and delete), M4 | **G1, checkpoint** |
+| 9 Dey | A8 | S4 | M6 | **G2, only S4** |
+| 10 Dey | A9, A6 | S5, S7 | M2 | **G3, checkpoint** |
+| 11 Dey | A12 | S8, S10 | M8, M9 | **G4, only A12** |
+| 12 Dey | M5 | S9 | M10, M3 | **G5, checkpoint** |
 | 13 Dey | Bugs, README | Bugs, all pages on a phone | Bugs, keyboard, empty and error states | Each fix when it is ready |
-| 14 Dey | Final version | Final version | Final version | The last merge is at 18:00 |
+| 14 Dey | Final version | Final version | Final version | **G6** |
 
 ## Do not go past these points
 
-- Nobody starts a task before the base is merged into `main`.
-- S4 does not start before checkpoint 1 works. It needs the cart and the addresses.
-- M5 does not start before M7 is in `main`.
-- M2 needs S4, and M3 needs A12. If one of them is late, Maryam continues with the
-  mock data and does not wait.
-- S8, S10 and M8 do not start before checkpoint 2 works. They need a delivered order.
-- Nobody adds a new feature after checkpoint 3.
+- Before G0, nobody starts a task.
+- Before G1, nobody starts A8, S4 or M6, or the tasks after them. S4 needs the cart and
+  the addresses.
+- M2 needs G2, and M3 needs G4. If one of them is late, Maryam continues with the mock
+  data and does not wait.
+- Before G3, nobody starts A12, S8, S10 or M8, or the tasks after them. They need a
+  delivered order.
+- After G5, nobody adds a new feature.
 
 ## Arman, step by step
 
 | When | Branch | Work | Merge |
 |---|---|---|---|
-| 6 Dey | `feat/base` | Merge the base after Sina and Maryam have seen it | Needed, everyone waits for it |
+| 6 Dey | `feat/base` | Merge the base after Sina and Maryam have seen it | G0, everyone waits for it |
 | 7 Dey | new: `feat/arman-1` | A10, A11 | Not needed |
-| 8 Dey | `feat/arman-1` | A5, A7 | Checkpoint 1, first |
+| 8 Dey | `feat/arman-1` | A5, A7 | G1, checkpoint, first |
 | 9 Dey | new: `feat/arman-2` | A8 | Not needed. The merge of S4 does not affect you |
-| 10 Dey | `feat/arman-2` | A9, A6 | Checkpoint 2, third |
-| 11 Dey | new: `feat/A12-questions` | A12 | Needed by 22:00. Maryam needs it for M3 |
-| 12 Dey | new: `feat/arman-3` | M5 | Checkpoint 3, second |
+| 10 Dey | `feat/arman-2` | A9, A6 | G3, checkpoint, third |
+| 11 Dey | new: `feat/A12-questions` | A12 | G4 by 22:00. Maryam needs it for M3 |
+| 12 Dey | new: `feat/arman-3` | M5 | G5, checkpoint, second |
 | 13 Dey | `fix/...` | Bugs in the shopping path, README | Each fix when it is ready |
-| 14 Dey | | Final version and practice | Last merge at 18:00 |
+| 14 Dey | | Final version and practice | G6 at 18:00 |
 
 ## Sina, step by step
 
 | When | Branch | Work | Merge |
 |---|---|---|---|
-| 6 Dey | | Review the base and run it on your computer | Everyone waits for the base |
+| 6 Dey | | Review the base and run it on your computer | G0, everyone waits for the base |
 | 7 Dey | new: `feat/sina-1` | S1, S2 | Not needed |
-| 8 Dey | `feat/sina-1` | S3, S6 | Checkpoint 1, second |
-| 9 Dey | new: `feat/S4-order` | S4 and the function that adds a notification | Needed by 22:00. Maryam needs it for M2 |
-| 10 Dey | new: `feat/sina-2` | S5, S7 | Checkpoint 2, first |
+| 8 Dey | `feat/sina-1` | S3, S6 | G1, checkpoint, second |
+| 9 Dey | new: `feat/S4-order` | S4 and the function that adds a notification | G2 by 22:00. Maryam needs it for M2 |
+| 10 Dey | new: `feat/sina-2` | S5, S7 | G3, checkpoint, first |
 | 11 Dey | new: `feat/sina-3` | S8, S10 | Not needed. The merge of A12 does not affect you |
-| 12 Dey | `feat/sina-3` | S9 | Checkpoint 3, third |
+| 12 Dey | `feat/sina-3` | S9 | G5, checkpoint, third |
 | 13 Dey | `fix/...` | Bugs, all pages on a phone | Each fix when it is ready |
-| 14 Dey | | Final version and practice | Last merge at 18:00 |
+| 14 Dey | | Final version and practice | G6 at 18:00 |
 
 ## Maryam, step by step
 
 | When | Branch | Work | Merge |
 |---|---|---|---|
-| 6 Dey | | Review the base and run it on your computer | Everyone waits for the base |
+| 6 Dey | | Review the base and run it on your computer | G0, everyone waits for the base |
 | 7 Dey | new: `feat/maryam-1` | M7, then M1: panel layout, add and list | Not needed |
-| 8 Dey | `feat/maryam-1` | M1: edit and delete, M4 | Checkpoint 1, third |
+| 8 Dey | `feat/maryam-1` | M1: edit and delete, M4 | G1, checkpoint, third |
 | 9 Dey | new: `feat/maryam-2` | M6 | Not needed |
 | 10 Dey, morning | `feat/maryam-2` | Bring the new `main` into your branch. It has S4 | You only take, you do not merge |
-| 10 Dey | `feat/maryam-2` | M2 | Checkpoint 2, second |
+| 10 Dey | `feat/maryam-2` | M2 | G3, checkpoint, second |
 | 11 Dey | new: `feat/maryam-3` | M8, M9 | Not needed |
 | 12 Dey, morning | `feat/maryam-3` | Bring the new `main` into your branch. It has A12 | You only take, you do not merge |
-| 12 Dey | `feat/maryam-3` | M10, M3 | Checkpoint 3, first |
+| 12 Dey | `feat/maryam-3` | M10, M3 | G5, checkpoint, first |
 | 13 Dey | `fix/...` | Bugs, keyboard, empty and error states | Each fix when it is ready |
-| 14 Dey | | Final version and practice | Last merge at 18:00 |
+| 14 Dey | | Final version and practice | G6 at 18:00 |
 
 ## Checkpoints
 
@@ -90,7 +119,7 @@ Press the reset button in the footer before testing.
 
 The last person usually gets the most conflicts, so it is a different person each time.
 
-### Checkpoint 1: 8 Dey
+### G1, checkpoint 1: 8 Dey
 
 Order: Arman, Sina, Maryam.
 
@@ -101,7 +130,7 @@ Order: Arman, Sina, Maryam.
 - [ ] A seller adds a product and it shows on the home page
 - [ ] The admin rejects a seller and the reason shows in the history
 
-### Checkpoint 2: 10 Dey
+### G3, checkpoint 2: 10 Dey
 
 Order: Sina, Maryam, Arman.
 
@@ -112,7 +141,7 @@ Order: Sina, Maryam, Arman.
 - [ ] A seller sees only their own package and marks it as delivered
 - [ ] The customer sees the new status in the orders
 
-### Checkpoint 3: 12 Dey
+### G5, checkpoint 3: 12 Dey
 
 Order: Maryam, Arman, Sina.
 
@@ -124,7 +153,7 @@ Order: Maryam, Arman, Sina.
 - [ ] All three roles write in one ticket
 - [ ] A new notification arrives and can be marked as seen
 
-### Final version: 13 and 14 Dey
+### G6, final version: 13 and 14 Dey
 
 - [ ] At least 10 tests cover the important behaviour
 - [ ] The project installs and runs from zero on another computer
@@ -132,8 +161,11 @@ Order: Maryam, Arman, Sina.
 
 On 15 Dey we only deliver. No code changes.
 
-## If someone is late
+## If the work is early or late
 
-- Merge only the finished part. The rest moves to the next stage.
+- Early: if all three are ready, hold the checkpoint sooner. If only you are ready, open
+  your PR and help the others. Do not go past a point that has no tag yet.
+- Late: merge only the finished part. The rest moves to the next merge point, and the PR
+  title uses the number of the point where it is really merged.
 - Whoever has less work left helps. 13 Dey is also for catching up.
-- When a date changes, update this file and tell the group.
+- When a date changes, change it in this file and tell the group. The numbers never change.

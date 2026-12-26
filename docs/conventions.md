@@ -125,4 +125,5 @@ still has the old data.
 - Branches, merging and conflicts: `workflow.md`.
 - Never push directly to `main`.
 - Keep commits small, one change each.
-- Commits and PR titles start with `feat:`, `fix:`, `docs:`, `chore:` or `test:`.
+- Commits and PR titles start with `feat:`, `fix:`, `docs:`, `chore:` or `test:`, and end
+  with the task number, such as `(S4)`. The exact form is in `workflow.md`.

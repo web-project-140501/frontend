@@ -6,6 +6,7 @@ Dates, branches and merge times are in `schedule.md`.
 - The person is the owner, not the letter: `M5` belongs to Arman.
 - Work only on your own tasks. If you need a change in another person's task, ask them.
 - The points come from the spec.
+- The task number never changes. It goes in every commit, such as `(S4)`.
 - When a task is finished, change its status to `Done` in the same PR.
   Change only the rows of your own tasks.
 

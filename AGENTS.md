@@ -45,5 +45,5 @@ A task is done when:
 
 - Ask before deleting files.
 - Never commit passwords, keys or `.env` files.
-- Never push to `main` and never force push. A person reviews and merges.
+- Never push to `main`, never force push, and never add a `G` tag yourself. A person reviews and merges.
 - Do not mention AI tools in commits or pull requests.

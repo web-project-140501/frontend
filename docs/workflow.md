@@ -22,13 +22,35 @@ How we work on branches without breaking each other's work.
 - Other types: `docs`, `chore`, `test`.
 - Start from the latest `main`, never from another person's branch.
 - Create only branches for your own tasks. Keep one open, two at most.
-- Make a separate commit for each task, so the reviewer can follow it.
+- Never put two tasks in one commit.
 - Delete the branch after it is merged.
 
 ```sh
 git switch main
 git pull
 git switch -c feat/sina-1
+```
+
+## Names of commits and PRs
+
+People and agents find the work by its number, not by its date. So the number is always
+there, in the same form.
+
+| What | Form | Example |
+|---|---|---|
+| Commit | type, what changed, task number | `feat: add checkout form (S4)` |
+| Bug fix | the same, with the task that had the bug | `fix: correct price filter (A8)` |
+| Work outside the tasks | without a number | `docs: explain the reset button` |
+| PR | type, what changed, merge point and its tasks | `feat: add cart and profile (G1: S1, S2, S3, S6)` |
+| Finished merge point | a tag on `main` | `G1` |
+
+To find something later:
+
+```sh
+git fetch --tags
+git tag -l "G*"                              # merge points that are finished
+git log origin/main --oneline --grep="(S4)"  # commits of one task
+git log origin/main --merges --grep="G1:"    # PRs of one merge point
 ```
 
 ## Shared files
@@ -38,11 +60,12 @@ These files are used by everyone: `src/shared`, `src/app/routes.tsx`, `src/index
 
 ## Merge
 
-We do not merge every day. There are three kinds of merges, and `schedule.md` says
-which one is on which day:
+We do not merge every day. The merge points are numbered from G0 to G6 in
+`schedule.md`. There are three kinds of merges:
 
 - **Checkpoint**: at the end of each stage, all three merge in the given order and then
   test the whole site together. Nobody starts the next stage before it works.
+- After each merge point the last person adds its tag, as `schedule.md` explains.
 - **Needed merge**: one person merges on a normal day, because someone needs that work
   the next day.
 - **Fix**: a small bug fix is merged when it is ready.
@@ -59,7 +82,7 @@ Rules for every merge:
   branch, runs the checks and then merges.
 - If `main` is broken, nobody merges anything else until it is fixed. If it cannot be
   fixed quickly, use the Revert button of that PR.
-- PR title: `feat: add cart, coupon and profile (S1, S2, S3, S6)`.
+- Keep the PR title in the merge commit. GitHub adds it by itself.
 - Use a merge commit, not squash.
 - Reviewers: Sina for Arman, Maryam for Sina, Arman for Maryam. If there is no answer by
   21:00 on a merge day, or in 6 hours on other days, the third person reviews.
