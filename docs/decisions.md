@@ -21,14 +21,14 @@ Owners and dates are proposals until the team agrees.
 | Reference pages | Home, product list, seller products | Current home page | All | 8 Dey |
 | Font version | Vazirmatn, or Vazirmatn Soft | Vazirmatn Soft | Sina | 6 Dey |
 | Task division | The task PDF | The task PDF | Arman | 6 Dey |
-| Schedule | Day by day plan up to 12 Dey | None | Arman | 6 Dey |
+| Schedule | Day by day plan up to 14 Dey | None | Arman | 6 Dey |
 | Extra credit | Related products, live tracking, stock alerts | Not in phase 1 | All | After phase 1 |
 
 ## Decided
 
 | Date | Decision | Reason |
 |---|---|---|
-| 5 Dey | Finish phase 1 by 12 Dey. The deadline is 15 Dey | Leaves time for problems |
+| 5 Dey | Finish phase 1 by 14 Dey. The deadline is 15 Dey | Leaves one day for problems |
 | 5 Dey | Font family is Vazirmatn | All three voted for it |
 | 5 Dey | Cart items point to a product variant | Each variant has its own price and stock |
 | 5 Dey | Merge commits, not squash | Keeps each person's commits visible |
