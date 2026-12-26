@@ -1,6 +1,6 @@
 # Plans
 
-Write one short file here before starting a feature, such as `S3-cart.md`.
+Write one short file here before starting a feature, such as `S1-cart.md`.
 The number is the task number.
 
 Copy this:

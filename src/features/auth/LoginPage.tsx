@@ -11,7 +11,7 @@ const demoAccounts = [
   { email: 'admin@example.com', label: 'ورود با حساب مدیر' },
 ]
 
-// Task A4 adds the real form. The demo buttons stay, so every role can be checked.
+// Task A5 adds the real form. The demo buttons stay, so every role can be checked.
 export function LoginPage() {
   const { user, isLoading, login, loginError } = useAuth()
   const location = useLocation()

@@ -5,6 +5,7 @@ import { Button } from '@/shared/ui/Button'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { Spinner } from '@/shared/ui/Spinner'
 import styles from './HomePage.module.css'
+import { getDiscountPercent, getMainVariant } from './mainVariant'
 import { ProductCard } from './ProductCard'
 import { useCategories, useProducts } from './useProducts'
 
@@ -12,8 +13,8 @@ const productsPerSection = 4
 
 function getSections(products: Product[]) {
   const newest = products.toSorted((a, b) => b.created_at.localeCompare(a.created_at))
-  const discounted = products.filter(({ variants }) =>
-    variants.some(({ price, original_price }) => original_price !== null && original_price > price),
+  const discounted = products.filter(
+    (product) => getDiscountPercent(getMainVariant(product)) > 0,
   )
 
   return [

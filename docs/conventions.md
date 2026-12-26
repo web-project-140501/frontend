@@ -95,7 +95,7 @@ Use named exports. Letter case matters: the Cloudflare build runs on Linux.
 - One branch per task, from the latest `main`: `feat/cart-coupon`, `fix/login-error`.
 - Merge a branch within one day. Split the task if it takes longer.
 - Keep commits small, one change each.
-- Put the task number in the PR title: `feat: add cart coupon (S5)`.
+- Put the task number in the PR title: `feat: add cart coupon (S3)`.
 - Before merging, bring the latest `main` into the branch and fix conflicts there.
 - Open a small PR. It needs one approval, then use a merge commit, not squash.
 - Reviewers: Sina for Arman, Maryam for Sina, Arman for Maryam. If there is no
