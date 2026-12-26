@@ -21,6 +21,7 @@ npm run dev
 | `npm test` | Run all tests once |
 | `npm run test:watch` | Rerun tests as files change |
 | `npm run lint` | Check the code with Oxlint |
+| `npm run format` | Format the code with Prettier |
 | `npm run build` | Check types and build into `dist/` |
 
 ## Documents

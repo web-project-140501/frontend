@@ -27,7 +27,7 @@ Phase 1 is this React app with mock data. Phase 2 connects it to a Django API.
 
 # Check your work
 
-- Run `npm run lint`, `npm test` and `npm run build`. Report failures honestly.
+- Run `npm run format`, `npm run lint`, `npm test` and `npm run build`. Report failures honestly.
 - Never delete or weaken a test or a lint rule to make a check pass.
 
 A task is done when:
