@@ -1,32 +1,26 @@
-# React + TypeScript + Vite
+# Online shop frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A Persian online marketplace built with React, TypeScript and Vite.
 
-Currently, two official plugins are available:
+Live site: https://web-project-140501.pages.dev/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run
 
-## React Compiler
+Use the Node version in `.node-version`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm test` | Run all tests once |
+| `npm run test:watch` | Rerun tests as files change |
+| `npm run lint` | Check the code with Oxlint |
+| `npm run build` | Check types and build into `dist/` |
+
+Folder structure and team rules are in [docs/conventions.md](docs/conventions.md).
