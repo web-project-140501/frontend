@@ -4,24 +4,31 @@ How we work on branches without breaking each other's work.
 
 ## Who works on what
 
-- Arman has the `A` tasks, Sina the `S` tasks and Maryam the `M` tasks.
+- The owner of each task is in `tasks.md`. The day, branch and merge time are in
+  `schedule.md`.
 - Work only on your own tasks. An agent works only on the tasks of the person it helps,
   and asks when it does not know who that is.
 - Nobody starts a task before the base is merged into `main`.
-- After that, do not wait for each other. Use the mock data until the real part is ready.
+- After that, do not wait for each other. Use the mock data until the real part is
+  ready. The only exceptions are the points in `schedule.md` that nobody goes past.
 
 ## Branches
 
-- Name: type, task number, short name. Examples: `feat/S1-cart`, `fix/A8-price-filter`.
-- Types: `feat`, `fix`, `docs`, `chore`, `test`.
+- One branch for each person in each stage: `feat/arman-1`, `feat/sina-1`,
+  `feat/maryam-1`. The exact names are in `schedule.md`.
+- Work that must be merged earlier has its own branch: `feat/S4-order` and
+  `feat/A12-questions`.
+- A bug fix has its own small branch: `fix/A8-price-filter`.
+- Other types: `docs`, `chore`, `test`.
 - Start from the latest `main`, never from another person's branch.
 - Create only branches for your own tasks. Keep one open, two at most.
+- Make a separate commit for each task, so the reviewer can follow it.
 - Delete the branch after it is merged.
 
 ```sh
 git switch main
 git pull
-git switch -c feat/S1-cart
+git switch -c feat/sina-1
 ```
 
 ## Shared files
@@ -31,28 +38,31 @@ These files are used by everyone: `src/shared`, `src/app/routes.tsx`, `src/index
 
 ## Merge
 
-There are two kinds of merge times: small merges whenever a piece is ready, and a shared
-checkpoint at the end of each stage.
+We do not merge every day. There are three kinds of merges, and `schedule.md` says
+which one is on which day:
 
-Small merges:
+- **Checkpoint**: at the end of each stage, all three merge in the given order and then
+  test the whole site together. Nobody starts the next stage before it works.
+- **Needed merge**: one person merges on a normal day, because someone needs that work
+  the next day.
+- **Fix**: a small bug fix is merged when it is ready.
 
-- Every change reaches `main` through a small PR with one approval.
-- Split a task into pieces of one day. Each piece is one branch and one PR.
-- Open the PR on the day the piece is ready. Do not keep finished work on your computer.
-- Merge one PR at a time. After each merge, the others bring the new `main` into
-  their branches.
+On all other days, stay on your own branch. Commit in small steps and push every day, so
+your work is not only on your computer.
+
+Rules for every merge:
+
+- Every change reaches `main` through a PR with one approval.
+- The PR is ready at 20:00 on a merge day. Open it earlier as a draft if you want
+  comments sooner.
+- Merge one PR at a time. The next person first brings the new `main` into their
+  branch, runs the checks and then merges.
 - If `main` is broken, nobody merges anything else until it is fixed. If it cannot be
   fixed quickly, use the Revert button of that PR.
-- PR title: `feat: add cart page (S1)`.
+- PR title: `feat: add cart, coupon and profile (S1, S2, S3, S6)`.
 - Use a merge commit, not squash.
-- Reviewers: Sina for Arman, Maryam for Sina, Arman for Maryam. If there is no
-  answer in 6 hours, the third person reviews.
-
-Shared checkpoints:
-
-- All finished PRs are merged, then the three of us try the whole site together.
-- Nobody starts the next stage before the checkpoint works and all checks pass.
-- The dates and what to test are added after the task division is approved.
+- Reviewers: Sina for Arman, Maryam for Sina, Arman for Maryam. If there is no answer by
+  21:00 on a merge day, or in 6 hours on other days, the third person reviews.
 
 Before the PR, bring the latest `main` into your branch:
 

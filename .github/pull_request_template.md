@@ -1,6 +1,6 @@
 ## Task
 
-Number and name, such as S1 cart:
+Numbers and names, such as S1 cart, S2 totals:
 
 ## What changed
 
@@ -14,4 +14,5 @@ Number and name, such as S1 cart:
 - [ ] Loading, empty and error states work
 - [ ] It works on a phone and with only a keyboard
 - [ ] Only files of this task changed, or the group knows
+- [ ] The status in `docs/tasks.md` is updated
 - [ ] I can explain this code
