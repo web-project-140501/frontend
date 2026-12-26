@@ -8,6 +8,26 @@
   gap: var(--space-4);
 }
 
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-3);
+}
+
+.category {
+  display: grid;
+  place-items: center;
+  min-height: 4rem;
+  border-radius: var(--radius-card);
+  background: var(--color-secondary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.category:hover {
+  background: var(--color-secondary-hover);
+}
+
 .products {
   display: grid;
   grid-template-columns: repeat(auto-fill, 16.375rem);

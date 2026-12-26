@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useCart } from '@/features/cart/useCart'
 import type { Product } from '@/shared/types/models'
 import { Button } from '@/shared/ui/Button'
@@ -5,7 +6,7 @@ import { EmptyState } from '@/shared/ui/EmptyState'
 import { Spinner } from '@/shared/ui/Spinner'
 import styles from './HomePage.module.css'
 import { ProductCard } from './ProductCard'
-import { useProducts } from './useProducts'
+import { useCategories, useProducts } from './useProducts'
 
 const productsPerSection = 4
 
@@ -28,6 +29,7 @@ function getSections(products: Product[]) {
 
 export function HomePage() {
   const { data: products, isPending, isError, refetch } = useProducts()
+  const { data: categories = [] } = useCategories()
   const { getQuantity, addToCart } = useCart()
 
   if (isPending) return <Spinner />
@@ -45,6 +47,19 @@ export function HomePage() {
   return (
     <div className={styles.page}>
       <h1>خانه</h1>
+
+      <section aria-labelledby="categories" className={styles.section}>
+        <h2 id="categories">دسته‌ها</h2>
+        <ul className={styles.categories}>
+          {categories.map((category) => (
+            <li key={category.id}>
+              <Link to={`/products?category=${category.id}`} className={styles.category}>
+                {category.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {getSections(products).map((section) => (
         <section key={section.id} aria-labelledby={section.id} className={styles.section}>
