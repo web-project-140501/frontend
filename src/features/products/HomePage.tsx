@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
 import { useCart } from '@/features/cart/useCart'
 import type { Product } from '@/shared/types/models'
-import { Button } from '@/shared/ui/Button'
 import { EmptyState } from '@/shared/ui/EmptyState'
+import { ErrorState } from '@/shared/ui/ErrorState'
 import { Spinner } from '@/shared/ui/Spinner'
 import styles from './HomePage.module.css'
 import { getDiscountPercent, getMainVariant } from './mainVariant'
@@ -34,13 +34,7 @@ export function HomePage() {
   const { getQuantity, addToCart } = useCart()
 
   if (isPending) return <Spinner />
-  if (isError) {
-    return (
-      <EmptyState title="کالاها بارگذاری نشد" description="اتصال را بررسی کنید و دوباره امتحان کنید.">
-        <Button onClick={() => refetch()}>تلاش دوباره</Button>
-      </EmptyState>
-    )
-  }
+  if (isError) return <ErrorState onRetry={refetch} />
   if (products.length === 0) {
     return <EmptyState title="هنوز کالایی نیست" description="به‌زودی کالاها اضافه می‌شوند." />
   }

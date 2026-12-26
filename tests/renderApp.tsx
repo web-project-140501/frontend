@@ -6,9 +6,10 @@ import { routes } from '@/app/routes'
 
 export function renderApp(path = '/') {
   window.scrollTo = vi.fn()
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
 
   return render(
-    <QueryClientProvider client={new QueryClient()}>
+    <QueryClientProvider client={queryClient}>
       <RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />
     </QueryClientProvider>,
   )
