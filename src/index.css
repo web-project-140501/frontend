@@ -50,12 +50,12 @@
 }
 
 html {
-  scroll-padding-block-start: 6rem;
+  scroll-padding-block-start: 9rem;
 }
 
 @media (max-width: 52rem) {
   html {
-    scroll-padding-block-start: 9rem;
+    scroll-padding-block-start: 12rem;
   }
 }
 

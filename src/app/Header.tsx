@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router'
 import { useAuth } from '@/features/auth/useAuth'
 import { CartLink } from '@/features/cart/CartLink'
 import styles from './Header.module.css'
+import { SearchForm } from './SearchForm'
 
 // The last menu link depends on the user's role.
 const roleLinks = {
@@ -34,6 +35,9 @@ export function Header() {
             className={styles.logoImage}
           />
         </Link>
+        <div className={styles.search}>
+          <SearchForm />
+        </div>
         <nav aria-label="منوی اصلی" className={styles.navigation}>
           <ul className={styles.links}>
             <li>
