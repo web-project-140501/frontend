@@ -17,7 +17,6 @@ style are only a sample to start with. They can still change at the end of the p
 | Name | Beloma, or one from the poll | Beloma | Arman | 13 Dey |
 | Logo | Drawn after the name is chosen | Beloma logo in the primary color | Sina | 13 Dey |
 | Colors | Turquoise palettes 1 to 8 | Turquoise and navy, palette 1, in `index.css` | Arman | 13 Dey |
-| Product type | Digital, or mixed goods | Digital | Arman | In the base PR |
 | Page style | Styles 1 to 4 | Calm style with thin borders, in `design-sample.png` | Sina | 13 Dey |
 | Reference pages | Home, product list, seller products | Home page and `design-sample.png` | All | 8 Dey |
 | Schedule | Keep it, or move a day | `schedule.md`, approved by Arman | All | In the base PR |
@@ -39,3 +38,4 @@ style are only a sample to start with. They can still change at the end of the p
 | 5 Dey | The task division in `tasks.md`, with M5 moved to Arman | All three agreed. The work is more even |
 | 5 Dey | Campaigns are only managed in phase 1. They do not change the price in the shop | The phase 1 spec asks only for the admin page |
 | 5 Dey | The six rules in `conventions.md`, Ready for phase 2 | Connecting Django changes only the `*Api.ts` files |
+| 6 Dey | A general shop: mobile, audio, clothing and home | Shows both color and size, and fits a marketplace. No special fields for each kind of product |
