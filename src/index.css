@@ -36,6 +36,7 @@
   --radius-control: 0.25rem;
   --radius-card: 0.5rem;
   --page-width: 72rem;
+  --shadow-floating: 0 0.25rem 1rem rgb(0 0 0 / 12%);
 }
 
 *,
@@ -46,6 +47,10 @@
 
 * {
   margin: 0;
+}
+
+html {
+  scroll-padding-block-start: 6rem;
 }
 
 body {
