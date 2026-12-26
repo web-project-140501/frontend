@@ -1,3 +1,4 @@
+import { Cable, Headphones, Package, Smartphone, Watch } from 'lucide-react'
 import { Link } from 'react-router'
 import { useCart } from '@/features/cart/useCart'
 import type { Product } from '@/shared/types/models'
@@ -10,6 +11,14 @@ import { ProductCard } from './ProductCard'
 import { useCategories, useProducts } from './useProducts'
 
 const productsPerSection = 4
+
+const categoryIcons = { phone: Smartphone, audio: Headphones, watch: Watch, accessory: Cable }
+
+function CategoryIcon({ id }: { id: string }) {
+  // Categories added later by the admin get the general icon.
+  const Icon = categoryIcons[id as keyof typeof categoryIcons] ?? Package
+  return <Icon size={26} aria-hidden="true" />
+}
 
 function getSections(products: Product[]) {
   const newest = products.toSorted((a, b) => b.created_at.localeCompare(a.created_at))
@@ -47,6 +56,7 @@ export function HomePage() {
           {categories.map((category) => (
             <li key={category.id}>
               <Link to={`/products?category=${category.id}`} className={styles.category}>
+                <CategoryIcon id={category.id} />
                 {category.name}
               </Link>
             </li>

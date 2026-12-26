@@ -84,6 +84,7 @@
 
 .link[aria-current='page'] {
   background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 @media (max-width: 52rem) {

@@ -1,7 +1,5 @@
 import type { Category, Product } from '@/shared/types/models'
 
-const placeholder = '/product-placeholder.svg'
-
 export const mockCategories: Category[] = [
   { id: 'phone', name: 'گوشی' },
   { id: 'audio', name: 'صوتی' },
@@ -17,7 +15,7 @@ export const mockProducts: Product[] = [
     category_id: 'audio',
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
-    images: [placeholder],
+    images: ['/product-images/headphone.svg'],
     variants: [
       {
         id: 'headphone-1',
@@ -44,7 +42,7 @@ export const mockProducts: Product[] = [
     category_id: 'phone',
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
-    images: [placeholder],
+    images: ['/product-images/phone.svg'],
     variants: [
       {
         id: 'phone-1',
@@ -78,7 +76,7 @@ export const mockProducts: Product[] = [
     category_id: 'accessory',
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
-    images: [placeholder],
+    images: ['/product-images/keyboard.svg'],
     variants: [
       {
         id: 'keyboard-1',
@@ -98,7 +96,7 @@ export const mockProducts: Product[] = [
     category_id: 'accessory',
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
-    images: [placeholder],
+    images: ['/product-images/mouse.svg'],
     variants: [
       {
         id: 'mouse-1',
@@ -118,7 +116,7 @@ export const mockProducts: Product[] = [
     category_id: 'watch',
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
-    images: [placeholder],
+    images: ['/product-images/watch.svg'],
     variants: [
       {
         id: 'watch-1',
@@ -145,7 +143,7 @@ export const mockProducts: Product[] = [
     category_id: 'accessory',
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
-    images: [placeholder],
+    images: ['/product-images/charger.svg'],
     variants: [
       {
         id: 'charger-1',
@@ -165,7 +163,7 @@ export const mockProducts: Product[] = [
     category_id: 'accessory',
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
-    images: [placeholder],
+    images: ['/product-images/powerbank.svg'],
     variants: [
       {
         id: 'powerbank-1',
@@ -185,7 +183,7 @@ export const mockProducts: Product[] = [
     category_id: 'accessory',
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
-    images: [placeholder],
+    images: ['/product-images/stand.svg'],
     variants: [
       {
         id: 'stand-1',
@@ -205,7 +203,7 @@ export const mockProducts: Product[] = [
     category_id: 'audio',
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
-    images: [placeholder],
+    images: ['/product-images/speaker.svg'],
     variants: [
       {
         id: 'speaker-1',
@@ -225,7 +223,7 @@ export const mockProducts: Product[] = [
     category_id: 'audio',
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
-    images: [placeholder],
+    images: ['/product-images/earbuds.svg'],
     variants: [
       {
         id: 'earbuds-1',
@@ -245,7 +243,7 @@ export const mockProducts: Product[] = [
     category_id: 'watch',
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
-    images: [placeholder],
+    images: ['/product-images/band.svg'],
     variants: [
       {
         id: 'band-1',
@@ -265,7 +263,7 @@ export const mockProducts: Product[] = [
     category_id: 'audio',
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
-    images: [placeholder],
+    images: ['/product-images/microphone.svg'],
     variants: [
       {
         id: 'microphone-1',

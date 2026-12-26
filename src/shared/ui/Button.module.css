@@ -15,6 +15,7 @@
 
 .primary {
   background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .primary:hover {

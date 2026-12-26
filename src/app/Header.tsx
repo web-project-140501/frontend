@@ -28,10 +28,10 @@ export function Header() {
             className={styles.logoSymbol}
           />
           <img
-            src="/beloma-logo.svg"
+            src="/beloma-logo-no-kasra.svg"
             alt="بلوما"
             width={450}
-            height={294}
+            height={270}
             className={styles.logoImage}
           />
         </Link>
