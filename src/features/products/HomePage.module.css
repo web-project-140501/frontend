@@ -10,7 +10,7 @@
 
 .products {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, 16.375rem);
   gap: var(--space-6);
 }
 
@@ -18,4 +18,10 @@
   display: grid;
   gap: var(--space-4);
   max-width: 24rem;
+}
+
+@media (max-width: 40rem) {
+  .products {
+    justify-content: center;
+  }
 }

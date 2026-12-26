@@ -1,3 +1,5 @@
+import styles from './Price.module.css'
+
 type PriceProps = {
   amount: number
   originalAmount?: number
@@ -9,15 +11,15 @@ function formatToman(amount: number) {
 
 export function Price({ amount, originalAmount }: PriceProps) {
   return (
-    <p>
+    <p className={styles.price}>
       {originalAmount !== undefined && (
         <>
           <span className="visually-hidden">قیمت پیش از تخفیف: </span>
-          <del>{formatToman(originalAmount)}</del>{' '}
+          <del className={styles.original}>{formatToman(originalAmount)}</del>
           <span className="visually-hidden">قیمت با تخفیف: </span>
         </>
       )}
-      <strong>{formatToman(amount)}</strong>
+      <strong className={styles.current}>{formatToman(amount)}</strong>
     </p>
   )
 }

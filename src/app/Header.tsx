@@ -1,12 +1,6 @@
+import { ShoppingBag, UserRound } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
 import styles from './Header.module.css'
-
-const links = [
-  { to: '/products', label: 'کالاها' },
-  { to: '/cart', label: 'سبد خرید' },
-  { to: '/account', label: 'حساب من' },
-  { to: '/login', label: 'ورود' },
-]
 
 export function Header() {
   return (
@@ -17,13 +11,26 @@ export function Header() {
         </Link>
         <nav aria-label="منوی اصلی">
           <ul className={styles.links}>
-            {links.map((link) => (
-              <li key={link.to}>
-                <NavLink to={link.to} className={styles.link}>
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
+            <li>
+              <NavLink to="/products" className={styles.link}>
+                کالاها
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/login" className={styles.link}>
+                ورود
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/cart" aria-label="سبد خرید" className={styles.link}>
+                <ShoppingBag size={22} aria-hidden="true" />
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/account" aria-label="حساب من" className={styles.link}>
+                <UserRound size={22} aria-hidden="true" />
+              </NavLink>
+            </li>
           </ul>
         </nav>
       </div>

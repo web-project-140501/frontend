@@ -1,0 +1,17 @@
+.price {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 3.25rem;
+}
+
+.original {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.current {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
