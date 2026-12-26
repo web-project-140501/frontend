@@ -58,7 +58,10 @@
   min-width: 2.75rem;
   min-height: 2.75rem;
   padding-inline: var(--space-2);
+  border: none;
   border-radius: var(--radius-control);
+  background: none;
+  cursor: pointer;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;

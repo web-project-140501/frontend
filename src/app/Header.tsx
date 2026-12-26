@@ -1,9 +1,20 @@
 import { UserRound } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
+import { useAuth } from '@/features/auth/useAuth'
 import { CartLink } from '@/features/cart/CartLink'
 import styles from './Header.module.css'
 
+// The last menu link depends on the user's role.
+const roleLinks = {
+  customer: { to: '/seller-application', label: 'فروشنده شوید' },
+  seller: { to: '/seller', label: 'پنل فروشنده' },
+  admin: { to: '/admin', label: 'پنل مدیر' },
+}
+
 export function Header() {
+  const { user, logout } = useAuth()
+  const roleLink = roleLinks[user?.role ?? 'customer']
+
   return (
     <header className={styles.header}>
       <div className={styles.content}>
@@ -46,16 +57,22 @@ export function Header() {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/seller" className={styles.link}>
-                فروشنده شوید
+              <NavLink to={roleLink.to} className={styles.link}>
+                {roleLink.label}
               </NavLink>
             </li>
           </ul>
         </nav>
         <div className={styles.actions}>
-          <NavLink to="/login" className={styles.link}>
-            ورود
-          </NavLink>
+          {user ? (
+            <button type="button" onClick={() => logout()} className={styles.link}>
+              خروج
+            </button>
+          ) : (
+            <NavLink to="/login" className={styles.link}>
+              ورود
+            </NavLink>
+          )}
           <NavLink to="/account" aria-label="حساب من" className={styles.link}>
             <UserRound size={24} aria-hidden="true" />
           </NavLink>

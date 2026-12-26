@@ -17,6 +17,7 @@ import { AdminUsersPage } from '@/features/admin/AdminUsersPage'
 import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage'
 import { LoginPage } from '@/features/auth/LoginPage'
 import { RegisterPage } from '@/features/auth/RegisterPage'
+import { RequireUser } from '@/features/auth/RequireUser'
 import { CartPage } from '@/features/cart/CartPage'
 import { CheckoutPage } from '@/features/checkout/CheckoutPage'
 import { OrderCompletePage } from '@/features/checkout/OrderCompletePage'
@@ -55,40 +56,55 @@ export const routes: RouteObject[] = [
       { path: 'register', element: <RegisterPage /> },
       { path: 'forgot-password', element: <ForgotPasswordPage /> },
 
-      // Customer
-      { path: 'checkout', element: <CheckoutPage /> },
-      { path: 'checkout/complete/:orderId', element: <OrderCompletePage /> },
-      { path: 'account', element: <AccountPage /> },
-      { path: 'account/addresses', element: <AddressesPage /> },
-      { path: 'account/orders', element: <OrdersPage /> },
-      { path: 'account/orders/:orderId', element: <OrderPage /> },
-      { path: 'account/wishlist', element: <WishlistPage /> },
-      { path: 'account/notifications', element: <NotificationsPage /> },
-      { path: 'returns', element: <ReturnsPage /> },
-      { path: 'returns/new', element: <NewReturnPage /> },
-      { path: 'tickets', element: <TicketsPage /> },
-      { path: 'tickets/:ticketId', element: <TicketPage /> },
-      { path: 'seller-application', element: <SellerApplicationPage /> },
+      // Any signed-in user
+      {
+        element: <RequireUser />,
+        children: [
+          { path: 'checkout', element: <CheckoutPage /> },
+          { path: 'checkout/complete/:orderId', element: <OrderCompletePage /> },
+          { path: 'account', element: <AccountPage /> },
+          { path: 'account/addresses', element: <AddressesPage /> },
+          { path: 'account/orders', element: <OrdersPage /> },
+          { path: 'account/orders/:orderId', element: <OrderPage /> },
+          { path: 'account/wishlist', element: <WishlistPage /> },
+          { path: 'account/notifications', element: <NotificationsPage /> },
+          { path: 'returns', element: <ReturnsPage /> },
+          { path: 'returns/new', element: <NewReturnPage /> },
+          { path: 'tickets', element: <TicketsPage /> },
+          { path: 'tickets/:ticketId', element: <TicketPage /> },
+          { path: 'seller-application', element: <SellerApplicationPage /> },
+        ],
+      },
 
-      // Seller
-      { path: 'seller', element: <SellerPage /> },
-      { path: 'seller/products', element: <SellerProductsPage /> },
-      { path: 'seller/products/new', element: <SellerProductFormPage /> },
-      { path: 'seller/orders', element: <SellerOrdersPage /> },
-      { path: 'seller/returns', element: <SellerReturnsPage /> },
-      { path: 'seller/questions', element: <SellerQuestionsPage /> },
-      { path: 'seller/products/:productId', element: <SellerProductFormPage /> },
+      // Seller only
+      {
+        element: <RequireUser role="seller" />,
+        children: [
+          { path: 'seller', element: <SellerPage /> },
+          { path: 'seller/products', element: <SellerProductsPage /> },
+          { path: 'seller/products/new', element: <SellerProductFormPage /> },
+          { path: 'seller/orders', element: <SellerOrdersPage /> },
+          { path: 'seller/returns', element: <SellerReturnsPage /> },
+          { path: 'seller/questions', element: <SellerQuestionsPage /> },
+          { path: 'seller/products/:productId', element: <SellerProductFormPage /> },
+        ],
+      },
 
-      // Admin
-      { path: 'admin', element: <AdminPage /> },
-      { path: 'admin/users', element: <AdminUsersPage /> },
-      { path: 'admin/categories', element: <AdminCategoriesPage /> },
-      { path: 'admin/reports', element: <AdminReportsPage /> },
-      { path: 'admin/applications', element: <AdminApplicationsPage /> },
-      { path: 'admin/discounts', element: <AdminDiscountsPage /> },
-      { path: 'admin/campaigns', element: <AdminCampaignsPage /> },
-      { path: 'admin/tickets', element: <AdminTicketsPage /> },
-      { path: 'admin/history', element: <AdminHistoryPage /> },
+      // Admin only
+      {
+        element: <RequireUser role="admin" />,
+        children: [
+          { path: 'admin', element: <AdminPage /> },
+          { path: 'admin/users', element: <AdminUsersPage /> },
+          { path: 'admin/categories', element: <AdminCategoriesPage /> },
+          { path: 'admin/reports', element: <AdminReportsPage /> },
+          { path: 'admin/applications', element: <AdminApplicationsPage /> },
+          { path: 'admin/discounts', element: <AdminDiscountsPage /> },
+          { path: 'admin/campaigns', element: <AdminCampaignsPage /> },
+          { path: 'admin/tickets', element: <AdminTicketsPage /> },
+          { path: 'admin/history', element: <AdminHistoryPage /> },
+        ],
+      },
 
       { path: '*', element: <NotFoundPage /> },
     ],
