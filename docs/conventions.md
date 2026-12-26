@@ -66,10 +66,10 @@ different keys, the change of one person never shows up for the others.
 
 | Data | Storage key | Changed by | Also read by |
 |---|---|---|---|
-| Users | `users` | Arman (register), Sina (profile), Maryam (admin) | |
+| Users | `users` | Arman (register and admin), Sina (profile) | |
 | Seller applications | `seller_applications` | Maryam | |
 | Products | `products` | Maryam, and Sina lowers the stock after an order | Arman |
-| Categories | `categories` | Maryam | Arman |
+| Categories | `categories` | Arman | Maryam |
 | Cart | `cart-guest`, `cart-<user id>` | Sina, through `cartApi.ts` | Arman |
 | Addresses | `addresses` | Sina | |
 | Wishlist | `wishlist` | Sina | Arman |
@@ -78,11 +78,14 @@ different keys, the change of one person never shows up for the others.
 | Campaigns | `campaigns` | Maryam | Arman, Sina |
 | Reviews | `reviews` | Sina | Arman |
 | Questions | `questions` | Arman asks, Maryam answers | |
-| Product reports | `product_reports` | Arman creates, Maryam resolves | |
+| Product reports | `product_reports` | Arman | |
 | Returns | `return_requests` | Maryam | |
 | Tickets | `tickets` | Maryam | |
-| Notifications | `notifications` | Each person, for the events of their part | Sina |
-| Admin history | `admin_events` | Maryam | |
+| Notifications | `notifications` | Each person, for the events of their part, through the function from S4 | Sina |
+| Admin history | `admin_events` | Maryam, and Arman in M5, through the function from M7 | |
+
+When two people use the same data, each one writes functions in the `*Api.ts` of their
+own feature, with the same storage key and the same query key.
 
 After changing the shape of any data, use the reset button in the footer. The browser
 still has the old data.
