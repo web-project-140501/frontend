@@ -59,6 +59,34 @@ Use named exports. Letter case matters: the Cloudflare build runs on Linux.
 - Order totals are calculated in one function. The server does this in phase 2.
 - Uploaded images have a type and size limit, because `localStorage` is small.
 
+### Who owns which data
+
+Each kind of data has one storage key, used by every `*Api.ts` that needs it. With two
+different keys, the change of one person never shows up for the others.
+
+| Data | Storage key | Changed by | Also read by |
+|---|---|---|---|
+| Users | `users` | Arman (register), Sina (profile), Maryam (admin) | |
+| Seller applications | `seller_applications` | Maryam | |
+| Products | `products` | Maryam, and Sina lowers the stock after an order | Arman |
+| Categories | `categories` | Maryam | Arman |
+| Cart | `cart-guest`, `cart-<user id>` | Sina, through `cartApi.ts` | Arman |
+| Addresses | `addresses` | Sina | |
+| Wishlist | `wishlist` | Sina | Arman |
+| Orders | `orders` | Sina creates, Maryam changes the package status | |
+| Discount codes | `discount_codes` | Maryam | Sina |
+| Campaigns | `campaigns` | Maryam | Arman, Sina |
+| Reviews | `reviews` | Sina | Arman |
+| Questions | `questions` | Arman asks, Maryam answers | |
+| Product reports | `product_reports` | Arman creates, Maryam resolves | |
+| Returns | `return_requests` | Maryam | |
+| Tickets | `tickets` | Maryam | |
+| Notifications | `notifications` | Each person, for the events of their part | Sina |
+| Admin history | `admin_events` | Maryam | |
+
+After changing the shape of any data, use the reset button in the footer. The browser
+still has the old data.
+
 ## Behaviour
 
 - A guest can add to the cart, but must sign in to check out.
@@ -91,15 +119,7 @@ Use named exports. Letter case matters: the Cloudflare build runs on Linux.
 
 ## Git
 
+- Branches, merging and conflicts: `workflow.md`.
 - Never push directly to `main`.
-- One branch per task, from the latest `main`: `feat/cart-coupon`, `fix/login-error`.
-- Merge a branch within one day. Split the task if it takes longer.
 - Keep commits small, one change each.
-- Put the task number in the PR title: `feat: add cart coupon (S3)`.
-- Before merging, bring the latest `main` into the branch and fix conflicts there.
-- Open a small PR. It needs one approval, then use a merge commit, not squash.
-- Reviewers: Sina for Arman, Maryam for Sina, Arman for Maryam. If there is no
-  answer in 6 hours, the third person reviews.
-- Change `shared`, routes or `index.css` in a small separate PR.
-- Before a PR: `npm run lint`, `npm test`, `npm run build`.
-- Commits and PR titles: `feat:`, `fix:`, `docs:`, `chore:`, `test:`.
+- Commits and PR titles start with `feat:`, `fix:`, `docs:`, `chore:` or `test:`.

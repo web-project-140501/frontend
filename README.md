@@ -26,6 +26,7 @@ npm run dev
 ## Documents
 
 - [Team and code rules](docs/conventions.md)
+- [Branches, merging and conflicts](docs/workflow.md)
 - [Design](docs/design.md)
 - [Open and closed decisions](docs/decisions.md)
 - [Plans for each task](docs/plans/README.md)

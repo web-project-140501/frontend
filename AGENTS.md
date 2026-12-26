@@ -5,6 +5,7 @@ Phase 1 is this React app with mock data. Phase 2 connects it to a Django API.
 
 - Spec: `docs/WP-F2026-PROJ.pdf`. It has the final say.
 - Code and Git rules: @docs/conventions.md
+- Branches, merging and conflicts: @docs/workflow.md
 - Look and components: @docs/design.md
 - Open and closed decisions: @docs/decisions.md
 
