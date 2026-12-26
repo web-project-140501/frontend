@@ -1,7 +1,21 @@
 # Design
 
-The name, logo and colors are not final. Their values live in one place, so they
-can change without touching the pages. See `decisions.md`.
+The current look is temporary. We work with it now and can still change it, even at the
+end of the project. See `decisions.md`.
+
+![Sample of the home page, the phone size and a panel](design-sample.png)
+
+The picture is a sample. New pages, tables and panels should look like it.
+
+## To change the look later
+
+| What | Where |
+|---|---|
+| Colors, spacing, corners, shadow | The variables in `src/index.css` |
+| Logo | `public/beloma-v8-right-angle.svg` and `public/beloma-logo-no-kasra.svg`, used in `src/app/Header.tsx` |
+| Browser tab icon | `public/favicon.svg` |
+| Name | `index.html`, `src/app/Header.tsx`, `src/features/products/HomePage.tsx` |
+| Product pictures | `public/product-images/`. They have their own colors inside |
 
 ## To fill in
 
@@ -20,7 +34,8 @@ Do not delete a line before it is done.
 
 - Colors, spacing and corner sizes: the variables in `src/index.css`.
 - Font: Vazirmatn Soft, stored in `public/fonts`.
-- One primary color for main actions. The accent color is for discounts and counts.
+- One primary color for main actions, with `--color-on-primary` for the text on it.
+- The accent color is for discounts and counts.
 - Text must be easy to read on its background: contrast of at least 4.5 to 1.
 - Icons: `lucide-react`. An icon without text needs an `aria-label`.
 
