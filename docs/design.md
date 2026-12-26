@@ -33,7 +33,7 @@ Do not delete a line before it is done.
 ## Basics
 
 - Colors, spacing and corner sizes: the variables in `src/index.css`.
-- Font: Vazirmatn Soft, stored in `public/fonts`.
+- Font: Vazirmatn, stored in `public/fonts`.
 - One primary color for main actions, with `--color-on-primary` for the text on it.
 - The accent color is for discounts and counts.
 - Text must be easy to read on its background: contrast of at least 4.5 to 1.

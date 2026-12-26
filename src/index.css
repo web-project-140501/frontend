@@ -1,6 +1,6 @@
 @font-face {
-  font-family: 'Vazirmatn Soft';
-  src: url('/fonts/VazirmatnSoft.woff2') format('woff2');
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
@@ -63,7 +63,7 @@ html {
 body {
   background: var(--color-background);
   color: var(--color-text);
-  font-family: 'Vazirmatn Soft', system-ui, sans-serif;
+  font-family: 'Vazirmatn', system-ui, sans-serif;
   line-height: 1.6;
 }
 
