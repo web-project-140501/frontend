@@ -1,0 +1,21 @@
+.page {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 16.375rem);
+  gap: var(--space-6);
+}
+
+@media (max-width: 40rem) {
+  .products {
+    justify-content: center;
+  }
+}
