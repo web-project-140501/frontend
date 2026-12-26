@@ -26,6 +26,10 @@ The names are in merge order. In a checkpoint all three merge and then test the 
 site together. On the other days you stay on your own branch: commit and push there, and
 do not merge.
 
+Right after G0, before anyone starts a task, Arman changes the GitHub settings of this
+repository: `main` accepts only a PR with one approval and passed checks, and only merge
+commits are allowed. Squash would remove the task numbers.
+
 ### How to see where we are
 
 When a merge point is finished and works, the last person of that row puts its number as

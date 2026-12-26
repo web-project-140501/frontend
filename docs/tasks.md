@@ -72,6 +72,7 @@ Points: 950, without the `M5` part.
 | M9 Return status | From the request to accepted, rejected or refunded | To do |
 | M10 Tickets | List, create for an order, messages between customer, seller and admin | To do |
 
+- M6 only manages campaigns. They do not change the price in the shop.
 - M7 also includes one small function that saves an admin change with its reason.
   M4, M5 and M6 use it, so build it first.
 - M1 also includes the shared layout of the seller and admin panels. Arman uses it in M5.
