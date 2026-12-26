@@ -1,0 +1,29 @@
+# Basic components
+
+- Button
+- Input
+- Textarea
+- Select
+- Checkbox
+- RadioGroup
+- QuantityInput
+- FileInput
+- Badge
+- Alert
+- Spinner
+- EmptyState
+- ErrorState
+- Card
+- Dialog
+- Tabs
+- Table
+- Pagination
+- Breadcrumbs
+- Timeline
+- Price
+- Rating
+- SearchBar
+- ProductCard
+- CategoryCard
+- VariantPicker
+- ImageGallery
