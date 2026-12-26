@@ -23,4 +23,10 @@ npm run dev
 | `npm run lint` | Check the code with Oxlint |
 | `npm run build` | Check types and build into `dist/` |
 
-Folder structure and team rules are in [docs/conventions.md](docs/conventions.md).
+## Documents
+
+- [Team and code rules](docs/conventions.md)
+- [Design](docs/design.md)
+- [Open and closed decisions](docs/decisions.md)
+- [Plans for each task](docs/plans/README.md)
+- [Project spec](docs/WP-F2026-PROJ.pdf)
