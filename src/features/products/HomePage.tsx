@@ -1,12 +1,10 @@
 import { Cable, Headphones, Package, Smartphone, Watch } from 'lucide-react'
 import { Link } from 'react-router'
 import { useCart } from '@/features/cart/useCart'
-import type { Product } from '@/shared/types/models'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Spinner } from '@/shared/ui/Spinner'
 import styles from './HomePage.module.css'
-import { getDiscountPercent, getMainVariant } from './mainVariant'
 import { ProductCard } from './ProductCard'
 import { useCategories, useProducts } from './useProducts'
 
@@ -20,29 +18,25 @@ function CategoryIcon({ id }: { id: string }) {
   return <Icon size={26} aria-hidden="true" />
 }
 
-function getSections(products: Product[]) {
-  const newest = products.toSorted((a, b) => b.created_at.localeCompare(a.created_at))
-  const discounted = products.filter((product) => getDiscountPercent(getMainVariant(product)) > 0)
-
-  return [
-    {
-      id: 'suggested',
-      title: 'پیشنهاد بلوما',
-      products: products.filter((product) => product.is_suggested),
-    },
-    { id: 'new', title: 'کالاهای تازه', products: newest },
-    { id: 'discounted', title: 'تخفیف‌دارها', products: discounted },
-  ]
-}
-
 export function HomePage() {
-  const { data: products, isPending, isError, refetch } = useProducts()
+  const suggested = useProducts({ is_suggested: true, page_size: productsPerSection })
+  const newest = useProducts({ ordering: '-created_at', page_size: productsPerSection })
+  const discounted = useProducts({ has_discount: true, page_size: productsPerSection })
   const { data: categories = [] } = useCategories()
   const { getQuantity, addToCart } = useCart()
 
-  if (isPending) return <Spinner />
-  if (isError) return <ErrorState onRetry={refetch} />
-  if (products.length === 0) {
+  const sections = [
+    { id: 'suggested', title: 'پیشنهاد بلوما', query: suggested },
+    { id: 'new', title: 'کالاهای تازه', query: newest },
+    { id: 'discounted', title: 'تخفیف‌دارها', query: discounted },
+  ]
+  const failed = sections.filter(({ query }) => query.isError)
+
+  if (failed.length > 0) {
+    return <ErrorState onRetry={() => failed.forEach(({ query }) => query.refetch())} />
+  }
+  if (sections.some(({ query }) => query.isPending)) return <Spinner />
+  if (newest.data?.count === 0) {
     return <EmptyState title="هنوز کالایی نیست" description="به‌زودی کالاها اضافه می‌شوند." />
   }
 
@@ -64,11 +58,11 @@ export function HomePage() {
         </ul>
       </section>
 
-      {getSections(products).map((section) => (
-        <section key={section.id} aria-labelledby={section.id} className={styles.section}>
-          <h2 id={section.id}>{section.title}</h2>
+      {sections.map(({ id, title, query }) => (
+        <section key={id} aria-labelledby={id} className={styles.section}>
+          <h2 id={id}>{title}</h2>
           <ul className={styles.products}>
-            {section.products.slice(0, productsPerSection).map((product) => (
+            {query.data?.results.map((product) => (
               <li key={product.id}>
                 <ProductCard product={product} getQuantity={getQuantity} onAddToCart={addToCart} />
               </li>

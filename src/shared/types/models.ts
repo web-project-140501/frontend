@@ -101,9 +101,23 @@ export type ProductReport = {
 
 // Cart and orders
 
+// What the browser stores.
 export type CartItem = {
   variant_id: string
   quantity: number
+}
+
+// What the pages get: the item with all the details they show.
+export type CartLine = CartItem & {
+  product_id: string
+  title: string
+  variant_name: string
+  image: string
+  seller_id: string
+  seller_name: string
+  price: number
+  original_price: number | null
+  stock: number
 }
 
 export type DiscountCode = {

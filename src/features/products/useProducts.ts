@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
-import { getCategories, getProducts } from './productsApi'
+import { getCategories, getProducts, type ProductFilters } from './productsApi'
 
-export function useProducts() {
-  return useQuery({ queryKey: ['products'], queryFn: getProducts })
+// Invalidating ['products'] reloads the lists of all filters.
+export function useProducts(filters: ProductFilters = {}) {
+  return useQuery({ queryKey: ['products', filters], queryFn: () => getProducts(filters) })
 }
 
 export function useCategories() {
