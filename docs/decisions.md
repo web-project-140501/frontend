@@ -23,6 +23,7 @@ style are only a sample to start with. They can still change at the end of the p
 | Font version | Vazirmatn, or Vazirmatn Soft | Vazirmatn Soft | Sina | In the base PR |
 | Schedule | Keep it, or move a day | `schedule.md`, approved by Arman | All | In the base PR |
 | Prettier | Keep it, or remove it | Installed in the base branch | All | In the base PR |
+| Campaign discount | Only manage campaigns, or also lower the price in the shop | Only manage them. The price does not change | Maryam | Before M6 starts |
 | Extra credit | Related products, live tracking, stock alerts | Not in phase 1 | All | After phase 1 |
 
 ## Decided

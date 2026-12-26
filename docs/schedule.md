@@ -41,6 +41,11 @@ git push origin G1
 - The last tag is where the team is now. No `G1` tag means checkpoint 1 is not finished,
   whatever the date is.
 - For G6 the last person is Arman.
+- If a checkpoint test fails, there is no tag yet. The owner of that part fixes it first,
+  and the others help or review. The next stage starts after the tag.
+- If S4 is late and is merged at G3, put both tags, `G2` and `G3`, after G3 works. The
+  same is true for A12 with `G4` and `G5`.
+- If the last person is not there, the one before them adds the tag.
 - A tag is never moved or deleted. A bug found later is fixed in a `fix` branch.
 
 ## Overview
@@ -167,5 +172,9 @@ On 15 Dey we only deliver. No code changes.
   your PR and help the others. Do not go past a point that has no tag yet.
 - Late: merge only the finished part. The rest moves to the next merge point, and the PR
   title uses the number of the point where it is really merged.
+- A late task does not stop a checkpoint if nobody needs it in the next stage. All three
+  must agree, and the task stays `To do`.
+- If someone cannot work for a day or more, the group gives the task to another person and
+  changes `tasks.md`. The task number stays the same.
 - Whoever has less work left helps. 13 Dey is also for catching up.
 - When a date changes, change it in this file and tell the group. The numbers never change.

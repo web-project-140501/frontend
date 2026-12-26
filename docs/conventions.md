@@ -66,9 +66,9 @@ different keys, the change of one person never shows up for the others.
 
 | Data | Storage key | Changed by | Also read by |
 |---|---|---|---|
-| Users | `users` | Arman (register and admin), Sina (profile) | |
+| Users | `users` | Arman (register and admin), Sina (profile), Maryam (M4 makes a user a seller) | |
 | Seller applications | `seller_applications` | Maryam | |
-| Products | `products` | Maryam, and Sina lowers the stock after an order | Arman |
+| Products | `products` | Maryam, Sina lowers the stock after an order, Arman removes a reported product | Arman |
 | Categories | `categories` | Arman | Maryam |
 | Cart | `cart-guest`, `cart-<user id>` | Sina, through `cartApi.ts` | Arman |
 | Addresses | `addresses` | Sina | |
@@ -85,7 +85,8 @@ different keys, the change of one person never shows up for the others.
 | Admin history | `admin_events` | Maryam, and Arman in M5, through the function from M7 | |
 
 When two people use the same data, each one writes functions in the `*Api.ts` of their
-own feature, with the same storage key and the same query key.
+own feature, with the same storage key. The query key is the name of the data, such as `['products']`, and
+everyone uses the same one.
 
 After changing the shape of any data, use the reset button in the footer. The browser
 still has the old data.

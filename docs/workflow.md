@@ -44,6 +44,9 @@ there, in the same form.
 | PR | type, what changed, merge point and its tasks | `feat: add cart and profile (G1: S1, S2, S3, S6)` |
 | Finished merge point | a tag on `main` | `G1` |
 
+If a number in a pushed commit is wrong, leave it. Never rewrite pushed commits. Write the
+correct numbers in the PR title.
+
 To find something later:
 
 ```sh
@@ -55,20 +58,38 @@ git log origin/main --merges --grep="G1:"    # PRs of one merge point
 
 ## Shared files
 
-These files are used by everyone: `src/shared`, `src/app/routes.tsx`, `src/index.css` and
-`package.json`. Tell the group first, then change them in a small separate PR.
+These files are used by everyone: `src/shared`, `src/app`, `src/index.css`,
+`package.json` and the documents. Tell the group first, then change them in a small
+separate PR. The status of your own tasks in `tasks.md` is the only exception.
+
+### Small parts in another person's page
+
+Some tasks need a button or a link in a page of someone else. The person in the first
+column builds it as a component in their own feature. Then they tell the page owner and
+add only that one line to the page, in their own branch.
+
+| Who and task | What | Page | Page owner |
+|---|---|---|---|
+| Sina, S10 | Wishlist button | `ProductCard`, `ProductPage` | Arman |
+| Sina, S9 | Notifications link with the unread count | `Header` | Shared |
+| Maryam, M8 | Return button for a delivered item | `OrderPage` | Sina |
+| Maryam, M10 | New ticket button for the order | `OrderPage` | Sina |
+| Maryam, M9 and M10 | Links to returns and tickets | `AccountPage` | Sina |
 
 ## Merge
 
 We do not merge every day. The merge points are numbered from G0 to G6 in
-`schedule.md`. There are three kinds of merges:
+`schedule.md`. There are four kinds of merges:
 
 - **Checkpoint**: at the end of each stage, all three merge in the given order and then
   test the whole site together. Nobody starts the next stage before it works.
-- After each merge point the last person adds its tag, as `schedule.md` explains.
 - **Needed merge**: one person merges on a normal day, because someone needs that work
   the next day.
 - **Fix**: a small bug fix is merged when it is ready.
+- **Shared change**: a small change in a shared file is merged when it is ready, on any
+  day. The others then bring the new `main` into their branches.
+
+After each merge point the last person adds its tag, as `schedule.md` explains.
 
 On all other days, stay on your own branch. Commit in small steps and push every day, so
 your work is not only on your computer.
