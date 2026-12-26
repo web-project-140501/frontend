@@ -22,7 +22,6 @@ Owners and dates are proposals until the team agrees.
 | Font version | Vazirmatn, or Vazirmatn Soft | Vazirmatn Soft | Sina | 6 Dey |
 | Task division | The task PDF | The task PDF | Arman | 6 Dey |
 | Schedule | Task order for each person, merge times, and what to test together at each merge, up to 14 Dey | None | Arman | Right after the task division is approved |
-| Merge rules | Merge the same day, one merge at a time, test together at each stage | The rules in `workflow.md` | Arman | 6 Dey |
 | Prettier | Keep it, or remove it | Installed in the base branch | All | In the base PR |
 | Extra credit | Related products, live tracking, stock alerts | Not in phase 1 | All | After phase 1 |
 
@@ -38,3 +37,4 @@ Owners and dates are proposals until the team agrees.
 | 5 Dey | No new library without the team's agreement | Keeps the project simple |
 | 5 Dey | Each kind of data has one storage key and clear owners | Different keys break the site without a conflict |
 | 5 Dey | Guests can use the cart and sign in before checkout | Works like real shops and needs little code |
+| 5 Dey | Small daily merges, plus a shared checkpoint after each stage | Small merges have fewer conflicts |
