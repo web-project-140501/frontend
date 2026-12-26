@@ -11,10 +11,10 @@ export const mockOrders: Order[] = [
     payment_status: 'paid',
     address: mockAddresses[0],
     discount_code: 'YALDA10',
-    items_total: 6770000,
-    discount_total: 677000,
+    items_total: 4880000,
+    discount_total: 488000,
     shipping_total: 150000,
-    total: 6243000,
+    total: 4542000,
     packages: [
       {
         id: 'package-1',
@@ -27,11 +27,11 @@ export const mockOrders: Order[] = [
         items: [
           {
             id: 'order-item-1',
-            product_id: 'mouse',
-            variant_id: 'mouse-1',
-            title: 'ماوس بی‌سیم',
+            product_id: 'mugs',
+            variant_id: 'mugs-1',
+            title: 'ست ماگ چهارتایی',
             variant_name: 'استاندارد',
-            price: 1290000,
+            price: 690000,
             quantity: 1,
           },
         ],
@@ -82,12 +82,12 @@ export const mockOrders: Order[] = [
           },
           {
             id: 'order-item-3',
-            product_id: 'band',
-            variant_id: 'band-1',
-            title: 'مچ‌بند سلامت',
+            product_id: 'earbuds',
+            variant_id: 'earbuds-1',
+            title: 'ایرباد بی‌سیم',
             variant_name: 'استاندارد',
-            price: 1590000,
-            quantity: 2,
+            price: 1890000,
+            quantity: 1,
           },
         ],
         history: [
@@ -116,7 +116,7 @@ export const mockReturnRequests: ReturnRequest[] = [
     order_id: 'order-1',
     order_item_id: 'order-item-1',
     reason: 'کالا معیوب است',
-    description: 'دکمهٔ راست ماوس کار نمی‌کند.',
+    description: 'یکی از ماگ‌ها ترک دارد.',
     images: [],
     status: 'requested',
     history: [

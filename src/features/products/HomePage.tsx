@@ -1,4 +1,4 @@
-import { Cable, Headphones, Package, Smartphone, Watch } from 'lucide-react'
+import { Headphones, House, Package, Shirt, Smartphone } from 'lucide-react'
 import { Link } from 'react-router'
 import { useCart } from '@/features/cart/useCart'
 import { EmptyState } from '@/shared/ui/EmptyState'
@@ -10,7 +10,7 @@ import { useCategories, useProducts } from './useProducts'
 
 const productsPerSection = 4
 
-const categoryIcons = { phone: Smartphone, audio: Headphones, watch: Watch, accessory: Cable }
+const categoryIcons = { mobile: Smartphone, audio: Headphones, clothing: Shirt, home: House }
 
 function CategoryIcon({ id }: { id: string }) {
   // Categories added later by the admin get the general icon.

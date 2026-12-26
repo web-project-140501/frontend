@@ -7,7 +7,7 @@ test('increases the cart count when products are added', async () => {
   const user = userEvent.setup()
   renderApp()
 
-  await user.click(await screen.findByRole('button', { name: 'افزودن به سبد: ماوس بی‌سیم' }))
+  await user.click(await screen.findByRole('button', { name: 'افزودن به سبد: ست ماگ چهارتایی' }))
   expect(await screen.findByRole('link', { name: 'سبد خرید، ۱ کالا' })).toBeInTheDocument()
 
   await user.click(screen.getByRole('button', { name: 'افزودن به سبد: شارژر دیواری ۶۵ وات' }))
@@ -18,7 +18,7 @@ test('keeps the cart count after the app is reopened', async () => {
   const user = userEvent.setup()
   const { unmount } = renderApp()
 
-  await user.click(await screen.findByRole('button', { name: 'افزودن به سبد: ماوس بی‌سیم' }))
+  await user.click(await screen.findByRole('button', { name: 'افزودن به سبد: ست ماگ چهارتایی' }))
   await screen.findByRole('link', { name: 'سبد خرید، ۱ کالا' })
   unmount()
   renderApp()
@@ -29,7 +29,7 @@ test('keeps the cart count after the app is reopened', async () => {
 test('stops adding a product when its stock is reached', async () => {
   const user = userEvent.setup()
   renderApp()
-  const title = 'پایهٔ تاشوی لپ‌تاپ برای میز کار و سفر'
+  const title = 'چراغ مطالعهٔ رومیزی با نور قابل تنظیم'
 
   await user.click(await screen.findByRole('button', { name: `افزودن به سبد: ${title}` }))
   await screen.findByRole('link', { name: 'سبد خرید، ۱ کالا' })
@@ -42,7 +42,7 @@ test('stops adding a product when its stock is reached', async () => {
 test('does not allow adding an unavailable product', async () => {
   renderApp()
 
-  expect(await screen.findByRole('button', { name: 'ناموجود: کیبورد مکانیکی' })).toBeDisabled()
+  expect(await screen.findByRole('button', { name: 'ناموجود: قهوه‌ساز خانگی' })).toBeDisabled()
 })
 
 test('opens the product page when a product has several variants', async () => {

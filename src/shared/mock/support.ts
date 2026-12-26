@@ -10,11 +10,11 @@ import type {
 export const mockReviews: Review[] = [
   {
     id: 'review-1',
-    product_id: 'mouse',
+    product_id: 'mugs',
     user_id: 'customer-1',
     user_name: 'نگار صالحی',
     rating: 4,
-    text: 'سبک و خوش‌دست است، ولی کلیدهایش کمی صدا دارد.',
+    text: 'خوش‌دست و محکم است، ولی رنگش کمی با عکس فرق دارد.',
     created_at: '2026-12-18T10:00:00Z',
   },
 ]
@@ -32,10 +32,10 @@ export const mockQuestions: Question[] = [
   },
   {
     id: 'question-2',
-    product_id: 'phone',
+    product_id: 'hoodie',
     user_id: 'customer-1',
     user_name: 'نگار صالحی',
-    text: 'شارژر داخل جعبه هست؟',
+    text: 'قد هودی در سایز L چند سانتی‌متر است؟',
     answer: null,
     created_at: '2026-12-21T10:00:00Z',
   },
@@ -44,7 +44,7 @@ export const mockQuestions: Question[] = [
 export const mockProductReports: ProductReport[] = [
   {
     id: 'report-1',
-    product_id: 'microphone',
+    product_id: 'speaker',
     user_id: 'customer-1',
     reason: 'توضیح کالا با عکس یکی نیست.',
     is_resolved: false,
@@ -100,7 +100,7 @@ export const mockNotifications: Notification[] = [
     id: 'notification-3',
     user_id: 'seller-ava',
     kind: 'stock',
-    text: 'از ساعت هوشمند، بند سبز فقط یک عدد مانده است.',
+    text: 'از هودی کلاه‌دار، طوسی سایز L فقط یک عدد مانده است.',
     is_read: false,
     created_at: '2026-12-22T08:00:00Z',
   },

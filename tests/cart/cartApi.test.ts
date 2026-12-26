@@ -10,7 +10,7 @@ test('returns the product details the cart page needs', async () => {
       quantity: 1,
       title: 'هدفون بی‌سیم',
       variant_name: 'مشکی',
-      seller_name: 'فروشگاه آوا',
+      seller_name: 'دیجینو',
       price: 4250000,
       stock: 5,
     }),

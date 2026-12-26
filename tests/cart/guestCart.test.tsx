@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { renderApp } from '../renderApp'
 
-const title = 'پایهٔ تاشوی لپ‌تاپ برای میز کار و سفر'
+const title = 'چراغ مطالعهٔ رومیزی با نور قابل تنظیم'
 
-async function addStand(user: ReturnType<typeof userEvent.setup>) {
+async function addLamp(user: ReturnType<typeof userEvent.setup>) {
   await user.click(await screen.findByRole('button', { name: `افزودن به سبد: ${title}` }))
 }
 
@@ -19,7 +19,7 @@ test('moves the guest cart to the customer after login and empties it for guests
   const user = userEvent.setup()
   renderApp()
 
-  await addStand(user)
+  await addLamp(user)
   await screen.findByRole('link', { name: 'سبد خرید، ۱ کالا' })
   await loginAsCustomer(user)
   expect(await screen.findByRole('link', { name: 'سبد خرید، ۱ کالا' })).toBeInTheDocument()
@@ -30,10 +30,10 @@ test('moves the guest cart to the customer after login and empties it for guests
 
 test('does not go over the stock when both carts have the same product', async () => {
   const user = userEvent.setup()
-  localStorage.setItem('cart-customer-1', '[{"variant_id":"stand-1","quantity":2}]')
+  localStorage.setItem('cart-customer-1', '[{"variant_id":"lamp-1","quantity":2}]')
   renderApp()
 
-  await addStand(user)
+  await addLamp(user)
   await screen.findByRole('link', { name: 'سبد خرید، ۱ کالا' })
   await loginAsCustomer(user)
 

@@ -7,7 +7,7 @@ test('opens the product list when the user searches', async () => {
   const user = userEvent.setup()
   renderApp()
 
-  await user.type(screen.getByRole('searchbox', { name: 'جستجوی کالا' }), 'ماوس{Enter}')
+  await user.type(screen.getByRole('searchbox', { name: 'جستجوی کالا' }), 'هدفون{Enter}')
 
   expect(await screen.findByRole('heading', { name: 'کالاها' })).toBeInTheDocument()
 })

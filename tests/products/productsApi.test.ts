@@ -13,5 +13,5 @@ test('returns one page of products and the count of all of them', async () => {
 test('returns only discounted products', async () => {
   const { results } = await getProducts({ has_discount: true })
 
-  expect(results.map((product) => product.id)).toEqual(['speaker', 'earbuds', 'band', 'microphone'])
+  expect(results.map((product) => product.id)).toEqual(['phone', 'speaker', 'earbuds', 'shoes'])
 })

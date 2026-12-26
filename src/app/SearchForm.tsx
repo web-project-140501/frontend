@@ -2,7 +2,7 @@ import { Search } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import styles from './SearchForm.module.css'
 
-// Opens the product list with the search text in the address, such as /products?q=ماوس
+// Opens the product list with the search text in the address, such as /products?q=هدفون
 export function SearchForm() {
   const navigate = useNavigate()
 
