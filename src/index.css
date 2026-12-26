@@ -15,6 +15,7 @@
   --color-background: #f9fafb;
   --color-surface: #ffffff;
   --color-surface-hover: #f3f4f6;
+  --color-surface-muted: #e5e7eb;
   --color-border: #d1d5db;
 
   --space-1: 0.25rem;
@@ -25,7 +26,8 @@
   --space-8: 2rem;
   --space-16: 4rem;
 
-  --radius: 0.5rem;
+  --radius-control: 0.25rem;
+  --radius-card: 0.5rem;
   --page-width: 72rem;
 }
 

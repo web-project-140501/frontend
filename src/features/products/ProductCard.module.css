@@ -1,0 +1,14 @@
+.card {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+}
+
+.content {
+  padding: var(--space-4);
+}
