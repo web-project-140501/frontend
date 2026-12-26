@@ -17,9 +17,20 @@
 }
 
 .logo {
-  font-size: 1.25rem;
-  font-weight: 900;
-  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-control);
+}
+
+.logoSymbol {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.logoImage {
+  width: auto;
+  height: 2.625rem;
 }
 
 .links {

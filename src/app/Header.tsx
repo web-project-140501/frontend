@@ -7,7 +7,20 @@ export function Header() {
     <header className={styles.header}>
       <div className={styles.content}>
         <Link to="/" className={styles.logo}>
-          آنلاین‌شاپ
+          <img
+            src="/beloma-v8-right-angle.svg"
+            alt=""
+            width={256}
+            height={256}
+            className={styles.logoSymbol}
+          />
+          <img
+            src="/beloma-logo.svg"
+            alt="بلوما"
+            width={450}
+            height={294}
+            className={styles.logoImage}
+          />
         </Link>
         <nav aria-label="منوی اصلی">
           <ul className={styles.links}>
