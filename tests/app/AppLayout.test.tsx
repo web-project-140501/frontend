@@ -1,18 +1,13 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { createMemoryRouter, RouterProvider } from 'react-router'
-import { expect, test, vi } from 'vitest'
-import { routes } from '@/app/routes'
+import { expect, test } from 'vitest'
+import { renderApp } from '../renderApp'
 
-window.scrollTo = vi.fn()
-
-test('opens the cart page from the main menu', async () => {
+test('opens the cart page from the navbar', async () => {
   const user = userEvent.setup()
-  render(<RouterProvider router={createMemoryRouter(routes)} />)
+  renderApp()
 
   await user.click(screen.getByRole('link', { name: 'سبد خرید' }))
 
-  expect(
-    await screen.findByRole('heading', { name: 'سبد خرید' }),
-  ).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'سبد خرید' })).toBeInTheDocument()
 })

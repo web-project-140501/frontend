@@ -1,5 +1,6 @@
 import { useId, type ComponentProps } from 'react'
-import styles from './Input.module.css'
+import { Field } from './Field'
+import styles from './Field.module.css'
 
 type InputProps = ComponentProps<'input'> & {
   label: string
@@ -8,26 +9,17 @@ type InputProps = ComponentProps<'input'> & {
 
 export function Input({ label, error, id, className = '', ...props }: InputProps) {
   const generatedId = useId()
-  const inputId = id ?? generatedId
-  const errorId = `${inputId}-error`
+  const fieldId = id ?? generatedId
 
   return (
-    <div className={styles.field}>
-      <label htmlFor={inputId} className={styles.label}>
-        {label}
-      </label>
+    <Field id={fieldId} label={label} error={error}>
       <input
-        id={inputId}
+        id={fieldId}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
+        aria-describedby={error ? `${fieldId}-error` : undefined}
         className={`${styles.input} ${className}`}
         {...props}
       />
-      {error && (
-        <p id={errorId} className={styles.error}>
-          {error}
-        </p>
-      )}
-    </div>
+    </Field>
   )
 }

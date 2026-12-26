@@ -1,0 +1,30 @@
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-control);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.accent {
+  background: var(--color-accent);
+}
+
+.neutral {
+  background: var(--color-surface);
+}
+
+.success {
+  background: var(--color-success-surface);
+  color: var(--color-success);
+}
+
+.warning {
+  background: var(--color-warning-surface);
+  color: var(--color-warning);
+}
+
+.danger {
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+}
