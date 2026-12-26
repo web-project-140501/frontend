@@ -3,7 +3,10 @@
 A Persian, right-to-left online marketplace with three roles: customer, seller and admin.
 Phase 1 is this React app with mock data. Phase 2 connects it to a Django API.
 
+- New chat? Read `START.md` first. It says what to read and what to report.
 - Spec: `docs/WP-F2026-PROJ.pdf`. It has the final say.
+- Tasks of each person: @docs/tasks.md
+- Dates, merge times and checkpoints: @docs/schedule.md
 - Code and Git rules: @docs/conventions.md
 - Branches, merging and conflicts: @docs/workflow.md
 - Look and components: @docs/design.md

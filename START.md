@@ -1,0 +1,83 @@
+# Start here
+
+This file prepares an AI agent for one person of the team: Arman (آرمان), Sina (سینا)
+or Maryam (مریم). Do the steps in order. Do not change anything until step 5 is done.
+
+## 1. Know who you help
+
+Use the name in the person's message. If there is no name, ask and wait.
+You work only on the tasks of that person.
+
+## 2. Read these files, in this order
+
+1. `AGENTS.md`: the main rules
+2. `docs/tasks.md`: the section of your person, then a quick look at the other two
+3. `docs/schedule.md`: the overview, the points nobody goes past, and the steps of
+   your person
+4. `docs/workflow.md`: branches, merging and conflicts
+5. `docs/conventions.md`: code rules and who owns which data
+6. `docs/design.md`: the look and the ready components
+7. `docs/decisions.md`: what is decided and what is still open
+
+## 3. Look at the real state
+
+The schedule is the plan. Git shows what really happened. These commands change none
+of the files:
+
+```sh
+date
+git fetch
+git status
+git branch -a
+git log --oneline -15 origin/main
+gh pr list
+```
+
+If `gh` is not installed, skip it and say so.
+
+Then find out:
+
+- Is the base in `main`? If not, no task can start.
+- Which step of the schedule is today, and is your person on time, ahead or late?
+- Which work is finished in `main`, and which is only on a branch?
+- Is the work that today's task needs already in `main`?
+- Is the current branch the right one? Are there changes that are not committed?
+
+If the documents and Git do not match, say so. Do not guess.
+
+## 4. Read about today's task
+
+- The part of the spec for this task: `docs/WP-F2026-PROJ.pdf`
+- The plan in `docs/plans/`, if there is one
+- The code this task touches
+
+## 5. Report, then wait
+
+Answer in simple Persian, short, in this order:
+
+1. The name of the person and their part of the project
+2. What is done and what is left
+3. Today's task and its branch
+4. Whether a merge is needed today, and when
+5. Anything that blocks the work, or an open decision that affects it
+6. The first step you suggest
+
+Then wait for the person to say yes. Do not create a branch, edit a file, commit or
+push before that.
+
+## While you work
+
+- Follow `AGENTS.md` for every task: plan first, then code, then checks.
+- Explain the code in simple words. The person must be able to explain it on
+  delivery day.
+- Commit, push and open a PR only when the person asks. A person merges, never you.
+- When a task is finished, set its status in `docs/tasks.md`.
+- Before the chat ends, say what is done, what is left and what is not committed.
+
+## The message to send
+
+Open the agent in the `frontend` folder and send this, with your own name:
+
+```
+من آرمانم. فایل START.md را بخوان و مرحله‌هایش را به ترتیب انجام بده. بعد به من گزارش بده و تا تأیید نکرده‌ام چیزی را تغییر نده.
+```

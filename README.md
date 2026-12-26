@@ -26,6 +26,9 @@ npm run dev
 
 ## Documents
 
+- [Start here with an AI agent](START.md)
+- [Tasks of each person](docs/tasks.md)
+- [Schedule and checkpoints](docs/schedule.md)
 - [Team and code rules](docs/conventions.md)
 - [Branches, merging and conflicts](docs/workflow.md)
 - [Design](docs/design.md)
