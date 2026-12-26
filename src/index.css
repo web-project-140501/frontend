@@ -53,6 +53,12 @@ html {
   scroll-padding-block-start: 6rem;
 }
 
+@media (max-width: 52rem) {
+  html {
+    scroll-padding-block-start: 9rem;
+  }
+}
+
 body {
   background: var(--color-background);
   color: var(--color-text);

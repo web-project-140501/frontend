@@ -1,4 +1,4 @@
-import { ShoppingBag } from 'lucide-react'
+import { ShoppingCart } from 'lucide-react'
 import { Link } from 'react-router'
 import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
@@ -17,6 +17,7 @@ export type ProductSummary = {
 
 type ProductCardProps = {
   product: ProductSummary
+  quantityInCart?: number
   onAddToCart?: () => void
 }
 
@@ -25,8 +26,10 @@ function getDiscountPercent({ price, originalPrice }: ProductSummary) {
   return Math.round((1 - price / originalPrice) * 100)
 }
 
-export function ProductCard({ product, onAddToCart }: ProductCardProps) {
+export function ProductCard({ product, quantityInCart = 0, onAddToCart }: ProductCardProps) {
   const isAvailable = product.stock > 0
+  const hasReachedStock = isAvailable && quantityInCart >= product.stock
+  const actionLabel = hasReachedStock ? 'حداکثر موجودی' : 'افزودن به سبد'
   const discount = getDiscountPercent(product)
 
   return (
@@ -55,13 +58,13 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
         <p className={styles.seller}>{product.seller}</p>
         <Price amount={product.price} originalAmount={product.originalPrice} />
         <Button
-          disabled={!isAvailable}
+          disabled={!isAvailable || hasReachedStock}
           onClick={onAddToCart}
-          aria-label={`افزودن به سبد: ${product.title}`}
+          aria-label={`${actionLabel}: ${product.title}`}
           className={styles.action}
         >
-          <ShoppingBag size={18} aria-hidden="true" />
-          افزودن به سبد
+          <ShoppingCart size={18} aria-hidden="true" />
+          {actionLabel}
         </Button>
       </div>
     </article>

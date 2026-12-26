@@ -1,8 +1,11 @@
+import { useCart } from '@/features/cart/useCart'
 import styles from './HomePage.module.css'
 import { ProductCard } from './ProductCard'
 import { sampleSections } from './sampleSections'
 
 export function HomePage() {
+  const { getQuantity, addToCart } = useCart()
+
   return (
     <div className={styles.page}>
       <h1>خانه</h1>
@@ -13,7 +16,11 @@ export function HomePage() {
           <ul className={styles.products}>
             {section.products.map((product) => (
               <li key={product.id}>
-                <ProductCard product={product} />
+                <ProductCard
+                  product={product}
+                  quantityInCart={getQuantity(product.id)}
+                  onAddToCart={() => addToCart({ productId: product.id, stock: product.stock })}
+                />
               </li>
             ))}
           </ul>

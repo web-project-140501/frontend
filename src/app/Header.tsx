@@ -1,5 +1,6 @@
-import { ShoppingBag, UserRound } from 'lucide-react'
+import { UserRound } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
+import { CartLink } from '@/features/cart/CartLink'
 import styles from './Header.module.css'
 
 export function Header() {
@@ -22,7 +23,7 @@ export function Header() {
             className={styles.logoImage}
           />
         </Link>
-        <nav aria-label="منوی اصلی">
+        <nav aria-label="منوی اصلی" className={styles.navigation}>
           <ul className={styles.links}>
             <li>
               <NavLink to="/products" className={styles.link}>
@@ -30,22 +31,36 @@ export function Header() {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/login" className={styles.link}>
-                ورود
+              <Link to="/#new" className={styles.link}>
+                تازه‌ها
+              </Link>
+            </li>
+            <li>
+              <Link to="/#discounted" className={styles.link}>
+                تخفیف‌ها
+              </Link>
+            </li>
+            <li>
+              <NavLink to="/tickets" className={styles.link}>
+                پشتیبانی
               </NavLink>
             </li>
             <li>
-              <NavLink to="/cart" aria-label="سبد خرید" className={styles.link}>
-                <ShoppingBag size={22} aria-hidden="true" />
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/account" aria-label="حساب من" className={styles.link}>
-                <UserRound size={22} aria-hidden="true" />
+              <NavLink to="/seller" className={styles.link}>
+                فروشنده شوید
               </NavLink>
             </li>
           </ul>
         </nav>
+        <div className={styles.actions}>
+          <NavLink to="/login" className={styles.link}>
+            ورود
+          </NavLink>
+          <NavLink to="/account" aria-label="حساب من" className={styles.link}>
+            <UserRound size={24} aria-hidden="true" />
+          </NavLink>
+          <CartLink />
+        </div>
       </div>
     </header>
   )
