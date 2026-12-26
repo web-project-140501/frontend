@@ -26,13 +26,7 @@ export function ProductCard({ product, getQuantity, onAddToCart }: ProductCardPr
   return (
     <article className={styles.card}>
       <div className={styles.media}>
-        <img
-          src={product.images[0]}
-          alt=""
-          width={400}
-          height={400}
-          className={styles.image}
-        />
+        <img src={product.images[0]} alt="" width={400} height={400} className={styles.image} />
         <div className={styles.badges}>
           {discount > 0 && (
             <Badge variant="accent">{discount.toLocaleString('fa-IR')}٪ تخفیف</Badge>

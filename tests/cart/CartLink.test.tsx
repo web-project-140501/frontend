@@ -42,9 +42,7 @@ test('stops adding a product when its stock is reached', async () => {
 test('does not allow adding an unavailable product', async () => {
   renderApp()
 
-  expect(
-    await screen.findByRole('button', { name: 'ناموجود: کیبورد مکانیکی' }),
-  ).toBeDisabled()
+  expect(await screen.findByRole('button', { name: 'ناموجود: کیبورد مکانیکی' })).toBeDisabled()
 })
 
 test('opens the product page when a product has several variants', async () => {

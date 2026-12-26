@@ -13,9 +13,7 @@ const productsPerSection = 4
 
 function getSections(products: Product[]) {
   const newest = products.toSorted((a, b) => b.created_at.localeCompare(a.created_at))
-  const discounted = products.filter(
-    (product) => getDiscountPercent(getMainVariant(product)) > 0,
-  )
+  const discounted = products.filter((product) => getDiscountPercent(getMainVariant(product)) > 0)
 
   return [
     {

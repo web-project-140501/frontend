@@ -9,7 +9,5 @@ test('opens the cart page from the navbar', async () => {
 
   await user.click(screen.getByRole('link', { name: 'سبد خرید' }))
 
-  expect(
-    await screen.findByRole('heading', { name: 'سبد خرید' }),
-  ).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'سبد خرید' })).toBeInTheDocument()
 })
