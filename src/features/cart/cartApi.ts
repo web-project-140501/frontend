@@ -1,20 +1,40 @@
 import { findVariant } from '@/features/products/productsApi'
 import type { CartItem } from '@/shared/types/models'
+import { getCurrentUserId } from '@/shared/utils/session'
 import { readStorage, writeStorage } from '@/shared/utils/storage'
 
-const storageKey = 'cart'
+const guestCartKey = 'cart-guest'
 
-export async function getCart(): Promise<CartItem[]> {
-  return readStorage<CartItem[]>(storageKey, [])
+// Each user has a cart of their own. A guest uses the guest cart.
+function getCartKey() {
+  const userId = getCurrentUserId()
+  return userId ? `cart-${userId}` : guestCartKey
 }
 
-// Adds one item, but never more than the stock.
-export async function addToCart(variantId: string): Promise<void> {
+export async function getCart(): Promise<CartItem[]> {
+  return readStorage<CartItem[]>(getCartKey(), [])
+}
+
+// Adds to the current cart, but never more than the stock.
+export async function addToCart(variantId: string, addedQuantity = 1): Promise<void> {
   const variant = await findVariant(variantId)
+  if (!variant) return
+
   const items = await getCart()
-  const quantity = items.find((item) => item.variant_id === variantId)?.quantity ?? 0
-  if (!variant || quantity >= variant.stock) return
+  const oldQuantity = items.find((item) => item.variant_id === variantId)?.quantity ?? 0
+  const quantity = Math.min(oldQuantity + addedQuantity, variant.stock)
+  if (quantity === 0) return
 
   const otherItems = items.filter((item) => item.variant_id !== variantId)
-  writeStorage(storageKey, [...otherItems, { variant_id: variantId, quantity: quantity + 1 }])
+  writeStorage(getCartKey(), [...otherItems, { variant_id: variantId, quantity }])
+}
+
+// Runs right after login: moves the guest cart into the user's cart.
+export async function moveGuestCartToUser(): Promise<void> {
+  const guestItems = readStorage<CartItem[]>(guestCartKey, [])
+  writeStorage(guestCartKey, [])
+
+  for (const item of guestItems) {
+    await addToCart(item.variant_id, item.quantity)
+  }
 }

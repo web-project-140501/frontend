@@ -7,7 +7,7 @@ export function useCart() {
   const queryClient = useQueryClient()
   const { data: items = [] } = useQuery({ queryKey: cartQueryKey, queryFn: getCart })
   const addMutation = useMutation({
-    mutationFn: addToCart,
+    mutationFn: (variantId: string) => addToCart(variantId),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: cartQueryKey }),
   })
 
