@@ -1,26 +1,58 @@
 import { useCart } from '@/features/cart/useCart'
+import type { Product } from '@/shared/types/models'
+import { Button } from '@/shared/ui/Button'
+import { EmptyState } from '@/shared/ui/EmptyState'
+import { Spinner } from '@/shared/ui/Spinner'
 import styles from './HomePage.module.css'
 import { ProductCard } from './ProductCard'
-import { sampleSections } from './sampleSections'
+import { useProducts } from './useProducts'
+
+const productsPerSection = 4
+
+function getSections(products: Product[]) {
+  const newest = products.toSorted((a, b) => b.created_at.localeCompare(a.created_at))
+  const discounted = products.filter(({ variants }) =>
+    variants.some(({ price, original_price }) => original_price !== null && original_price > price),
+  )
+
+  return [
+    {
+      id: 'suggested',
+      title: 'پیشنهاد بلوما',
+      products: products.filter((product) => product.is_suggested),
+    },
+    { id: 'new', title: 'کالاهای تازه', products: newest },
+    { id: 'discounted', title: 'تخفیف‌دارها', products: discounted },
+  ]
+}
 
 export function HomePage() {
+  const { data: products, isPending, isError, refetch } = useProducts()
   const { getQuantity, addToCart } = useCart()
+
+  if (isPending) return <Spinner />
+  if (isError) {
+    return (
+      <EmptyState title="کالاها بارگذاری نشد" description="اتصال را بررسی کنید و دوباره امتحان کنید.">
+        <Button onClick={() => refetch()}>تلاش دوباره</Button>
+      </EmptyState>
+    )
+  }
+  if (products.length === 0) {
+    return <EmptyState title="هنوز کالایی نیست" description="به‌زودی کالاها اضافه می‌شوند." />
+  }
 
   return (
     <div className={styles.page}>
       <h1>خانه</h1>
 
-      {sampleSections.map((section) => (
+      {getSections(products).map((section) => (
         <section key={section.id} aria-labelledby={section.id} className={styles.section}>
           <h2 id={section.id}>{section.title}</h2>
           <ul className={styles.products}>
-            {section.products.map((product) => (
+            {section.products.slice(0, productsPerSection).map((product) => (
               <li key={product.id}>
-                <ProductCard
-                  product={product}
-                  quantityInCart={getQuantity(product.id)}
-                  onAddToCart={() => addToCart({ productId: product.id, stock: product.stock })}
-                />
+                <ProductCard product={product} getQuantity={getQuantity} onAddToCart={addToCart} />
               </li>
             ))}
           </ul>

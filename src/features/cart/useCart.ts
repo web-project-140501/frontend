@@ -14,8 +14,8 @@ export function useCart() {
   return {
     items,
     count: items.reduce((total, item) => total + item.quantity, 0),
-    getQuantity: (productId: string) =>
-      items.find((item) => item.productId === productId)?.quantity ?? 0,
+    getQuantity: (variantId: string) =>
+      items.find((item) => item.variant_id === variantId)?.quantity ?? 0,
     addToCart: addMutation.mutate,
   }
 }

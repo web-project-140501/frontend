@@ -1,42 +1,39 @@
 import { ShoppingCart } from 'lucide-react'
 import { Link } from 'react-router'
+import type { Product, ProductVariant } from '@/shared/types/models'
 import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
+import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { Price } from './Price'
 import styles from './ProductCard.module.css'
 
-export type ProductSummary = {
-  id: string
-  title: string
-  seller: string
-  image: string
-  price: number
-  originalPrice?: number
-  stock: number
-}
-
 type ProductCardProps = {
-  product: ProductSummary
-  quantityInCart?: number
-  onAddToCart?: () => void
+  product: Product
+  getQuantity: (variantId: string) => number
+  onAddToCart: (variantId: string) => void
 }
 
-function getDiscountPercent({ price, originalPrice }: ProductSummary) {
-  if (originalPrice === undefined || originalPrice <= price) return 0
-  return Math.round((1 - price / originalPrice) * 100)
+function getDiscountPercent({ price, original_price }: ProductVariant) {
+  if (original_price === null || original_price <= price) return 0
+  return Math.round((1 - price / original_price) * 100)
 }
 
-export function ProductCard({ product, quantityInCart = 0, onAddToCart }: ProductCardProps) {
-  const isAvailable = product.stock > 0
-  const hasReachedStock = isAvailable && quantityInCart >= product.stock
+export function ProductCard({ product, getQuantity, onAddToCart }: ProductCardProps) {
+  // The card shows the cheapest variant, and prefers one that is in stock.
+  const available = product.variants.filter((variant) => variant.stock > 0)
+  const isAvailable = available.length > 0
+  const [variant] = (isAvailable ? available : product.variants).toSorted(
+    (a, b) => a.price - b.price,
+  )
+  const hasReachedStock = isAvailable && getQuantity(variant.id) >= variant.stock
   const actionLabel = hasReachedStock ? 'حداکثر موجودی' : 'افزودن به سبد'
-  const discount = getDiscountPercent(product)
+  const discount = getDiscountPercent(variant)
 
   return (
     <article className={styles.card}>
       <div className={styles.media}>
         <img
-          src={product.image}
+          src={product.images[0]}
           alt=""
           width={400}
           height={400}
@@ -55,17 +52,28 @@ export function ProductCard({ product, quantityInCart = 0, onAddToCart }: Produc
             {product.title}
           </Link>
         </h3>
-        <p className={styles.seller}>{product.seller}</p>
-        <Price amount={product.price} originalAmount={product.originalPrice} />
-        <Button
-          disabled={!isAvailable || hasReachedStock}
-          onClick={onAddToCart}
-          aria-label={`${actionLabel}: ${product.title}`}
-          className={styles.action}
-        >
-          <ShoppingCart size={18} aria-hidden="true" />
-          {actionLabel}
-        </Button>
+        <p className={styles.seller}>{product.seller_name}</p>
+        <Price amount={variant.price} originalAmount={variant.original_price} />
+        {isAvailable && product.variants.length > 1 ? (
+          <ButtonLink
+            to={`/products/${product.id}`}
+            variant="secondary"
+            aria-label={`انتخاب مدل: ${product.title}`}
+            className={styles.action}
+          >
+            انتخاب مدل
+          </ButtonLink>
+        ) : (
+          <Button
+            disabled={!isAvailable || hasReachedStock}
+            onClick={() => onAddToCart(variant.id)}
+            aria-label={`${actionLabel}: ${product.title}`}
+            className={styles.action}
+          >
+            <ShoppingCart size={18} aria-hidden="true" />
+            {actionLabel}
+          </Button>
+        )}
       </div>
     </article>
   )
