@@ -1,5 +1,5 @@
 import { Button } from '@/shared/ui/Button'
-import { useAuth } from './useAuth'
+import { useAuth } from '@/features/auth/api/useAuth'
 
 export function LogoutButton() {
   const { logout } = useAuth()

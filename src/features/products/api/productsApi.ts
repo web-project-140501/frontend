@@ -3,7 +3,7 @@ import type { Page } from '@/shared/types/api'
 import type { Category, Product, ProductVariant } from '@/shared/types/models'
 import { paginate } from '@/shared/utils/paginate'
 import { readStorage } from '@/shared/utils/storage'
-import { getDiscountPercent, getMainVariant } from './mainVariant'
+import { getDiscountPercent, getMainVariant } from '@/features/products/utils/mainVariant'
 
 // Task A8 adds search, category, price range and the other orders here.
 export type ProductFilters = {

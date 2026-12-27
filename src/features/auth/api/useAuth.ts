@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { moveGuestCartToUser } from '@/features/cart/cartApi'
+import { moveGuestCartToUser } from '@/features/cart/api/cartApi'
 import { getCurrentUser, login, logout } from './authApi'
 
 export function useAuth() {

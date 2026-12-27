@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { useCart } from '@/features/cart/useCart'
+import { useCart } from '@/features/cart/api/useCart'
 import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
@@ -14,7 +14,7 @@ import { Textarea } from '@/shared/ui/Textarea'
 import styles from './ComponentShowcase.module.css'
 import { Price } from './Price'
 import { ProductCard } from './ProductCard'
-import { useProducts } from './useProducts'
+import { useProducts } from '@/features/products/api/useProducts'
 
 function Sample({ name, children }: { name: string; children: ReactNode }) {
   return (

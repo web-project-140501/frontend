@@ -7,15 +7,29 @@ src/
   app/          routes, layout, providers
   features/     auth, products, cart, checkout, account,
                 returns, tickets, seller, admin
-  shared/       ui, utils, types, mock data
+  shared/       ui, hooks, utils, types, mock data
 tests/          same feature names as src/features
 docs/plans/     AI work plans
 ```
 
-- Each feature holds its own pages, components, hooks and data functions.
+- Each feature holds its own pages, components, hooks and data functions:
+
+```
+features/cart/
+  api/          cartApi.ts, useCart.ts
+  components/   CartLink.tsx
+  hooks/        only hooks that do not load data
+  utils/        small helper functions
+  CartPage.tsx
+```
+
+- Pages stay in the root of the feature. Create only the folders the feature needs.
 - `shared` never imports from `features` or `app`.
 - A component goes in `shared/ui` only if a different app could use it unchanged.
   Otherwise it stays in its feature until a second feature needs to own it too.
+- A hook goes in `shared/hooks` only if a different app could use it unchanged.
+  Data hooks such as `useCart` stay in the `api` folder of their feature, next to their
+  `*Api.ts`. Other hooks of a feature go in its `hooks` folder.
 - A feature may use another feature's component, such as `ProductCard`.
 - Tell the team before changing anything in `shared`.
 - Import across folders with `@/`, for example `@/shared/ui/Button`.

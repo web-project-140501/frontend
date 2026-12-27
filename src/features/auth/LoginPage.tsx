@@ -3,7 +3,7 @@ import { mockUsers } from '@/shared/mock/users'
 import { Button } from '@/shared/ui/Button'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { Spinner } from '@/shared/ui/Spinner'
-import { useAuth } from './useAuth'
+import { useAuth } from './api/useAuth'
 
 const demoAccounts = [
   { email: 'customer@example.com', label: 'ورود با حساب مشتری' },

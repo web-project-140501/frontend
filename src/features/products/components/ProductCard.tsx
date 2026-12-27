@@ -4,7 +4,7 @@ import type { Product } from '@/shared/types/models'
 import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
-import { getDiscountPercent, getMainVariant } from './mainVariant'
+import { getDiscountPercent, getMainVariant } from '@/features/products/utils/mainVariant'
 import { Price } from './Price'
 import styles from './ProductCard.module.css'
 

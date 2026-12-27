@@ -1,10 +1,10 @@
 import { LogIn, UserRound } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
-import { useAuth } from '@/features/auth/useAuth'
-import { CartLink } from '@/features/cart/CartLink'
+import { useAuth } from '@/features/auth/api/useAuth'
+import { CartLink } from '@/features/cart/components/CartLink'
+import { useScrollingDown } from '@/shared/hooks/useScrollingDown'
 import styles from './Header.module.css'
 import { SearchForm } from './SearchForm'
-import { useScrollingDown } from './useScrollingDown'
 
 // The last menu link depends on the user's role.
 const roleLinks = {

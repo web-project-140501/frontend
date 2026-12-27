@@ -1,10 +1,10 @@
-import { useCart } from '@/features/cart/useCart'
+import { useCart } from '@/features/cart/api/useCart'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Spinner } from '@/shared/ui/Spinner'
 import styles from './HomePage.module.css'
-import { ProductCard } from './ProductCard'
-import { useProducts } from './useProducts'
+import { ProductCard } from './components/ProductCard'
+import { useProducts } from './api/useProducts'
 
 const productsPerSection = 4
 

@@ -1,4 +1,4 @@
-import { LogoutButton } from '@/features/auth/LogoutButton'
+import { LogoutButton } from '@/features/auth/components/LogoutButton'
 import { EmptyState } from '@/shared/ui/EmptyState'
 
 export function AccountPage() {

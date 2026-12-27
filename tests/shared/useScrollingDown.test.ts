@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react'
 import { MemoryRouter, useNavigate } from 'react-router'
 import { afterEach, expect, test } from 'vitest'
-import { useScrollingDown } from '@/app/useScrollingDown'
+import { useScrollingDown } from '@/shared/hooks/useScrollingDown'
 
 function scrollTo(position: number) {
   act(() => {

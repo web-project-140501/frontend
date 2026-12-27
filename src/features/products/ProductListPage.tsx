@@ -1,4 +1,4 @@
-import { ComponentShowcase } from './ComponentShowcase'
+import { ComponentShowcase } from './components/ComponentShowcase'
 
 export function ProductListPage() {
   return (

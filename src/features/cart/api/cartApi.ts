@@ -1,4 +1,4 @@
-import { findVariant } from '@/features/products/productsApi'
+import { findVariant } from '@/features/products/api/productsApi'
 import type { CartItem, CartLine } from '@/shared/types/models'
 import { getCurrentUserId } from '@/shared/utils/session'
 import { readStorage, writeStorage } from '@/shared/utils/storage'
