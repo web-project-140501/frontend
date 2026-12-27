@@ -76,7 +76,7 @@ Some are built and some will be built progressively.
 - [x] ConfirmDialog
 - [x] RadioGroup
 - [x] QuantityInput
-- [ ] Card
+- [x] Card
 - [ ] FileInput
 - [ ] Alert
 - [ ] Pagination

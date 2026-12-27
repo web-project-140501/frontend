@@ -3,6 +3,7 @@ import { useCart } from '@/features/cart/api/useCart'
 import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
+import { Card } from '@/shared/ui/Card'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
@@ -154,6 +155,22 @@ export function ComponentShowcase() {
             onChange={() => {}}
             error="حداکثر موجودی ۵ عدد است."
           />
+        </div>
+      </Sample>
+
+      <Sample name="Card">
+        <div className={styles.fields}>
+          <Card as="section" aria-labelledby="sample-card-info">
+            <h3 id="sample-card-info">خلاصهٔ سفارش</h3>
+            <p>ارسال عادی برای سفارش‌های بالای ۱٬۰۰۰٬۰۰۰ تومان رایگان است.</p>
+            <div className={styles.row} style={{ marginBlockStart: 'var(--space-4)' }}>
+              <Button variant="secondary">مشاهدهٔ جزئیات</Button>
+            </div>
+          </Card>
+          <Card as="article">
+            <h3>آدرس پیش‌فرض</h3>
+            <p>تهران، خیابان ولیعصر، پلاک ۱۲۰، واحد ۴</p>
+          </Card>
         </div>
       </Sample>
 
