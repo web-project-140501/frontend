@@ -7,6 +7,7 @@ import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { Card } from '@/shared/ui/Card'
+import { Carousel } from '@/shared/ui/Carousel'
 import { Checkbox } from '@/shared/ui/Checkbox'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { Dialog } from '@/shared/ui/Dialog'
@@ -661,6 +662,54 @@ export function ComponentShowcase() {
 
       <Sample name="ErrorState">
         <ErrorState onRetry={() => {}} />
+      </Sample>
+
+      <Sample name="Carousel">
+        <Carousel label="پیشنهادهای ویژه">
+          {[
+            {
+              title: 'تخفیف هدفون‌های بی‌سیم',
+              description: 'تا ۲۰٪ تخفیف روی مدل‌های منتخب این هفته.',
+              image: '/product-images/headphone.svg',
+            },
+            {
+              title: 'ارسال رایگان سفارش‌های بالای ۱ میلیون',
+              description: 'بدون نیاز به کد تخفیف برای ارسال عادی.',
+              image: '/product-images/coffee-maker.svg',
+            },
+            {
+              title: 'مجموعه جدید ماگ و سفال',
+              description: 'محصولات دست‌ساز با بسته‌بندی مطمئن.',
+              image: '/product-images/mugs.svg',
+            },
+            {
+              title: 'کفش‌های راحت روزمره',
+              description: 'مناسب استفادهٔ طولانی با ضمانت تعویض سایز.',
+              image: '/product-images/shoes.svg',
+            },
+          ].map((slide) => (
+            <Card key={slide.title}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 'var(--space-4)',
+                  paddingInline: 'var(--space-8)',
+                }}
+              >
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  style={{ width: '5rem', height: '5rem', objectFit: 'contain', flexShrink: 0 }}
+                />
+                <div style={{ display: 'grid', gap: 'var(--space-1)', minWidth: 0 }}>
+                  <h3>{slide.title}</h3>
+                  <p style={{ color: 'var(--color-text-muted)' }}>{slide.description}</p>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </Carousel>
       </Sample>
 
       <Sample name="Sidebar">
