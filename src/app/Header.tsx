@@ -4,6 +4,7 @@ import { useAuth } from '@/features/auth/useAuth'
 import { CartLink } from '@/features/cart/CartLink'
 import styles from './Header.module.css'
 import { SearchForm } from './SearchForm'
+import { useScrollingDown } from './useScrollingDown'
 
 // The last menu link depends on the user's role.
 const roleLinks = {
@@ -14,21 +15,22 @@ const roleLinks = {
 
 export function Header() {
   const { user, logout } = useAuth()
+  const isScrollingDown = useScrollingDown()
   const roleLink = roleLinks[user?.role ?? 'customer']
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${isScrollingDown ? styles.collapsed : ''}`}>
       <div className={styles.content}>
         <Link to="/" className={styles.logo}>
           <img
-            src="/beloma-v8-right-angle.svg"
+            src="/logomark/beloma-v8-right-angle.svg"
             alt=""
             width={256}
             height={256}
             className={styles.logoSymbol}
           />
           <img
-            src="/beloma-logo-no-kasra.svg"
+            src="/wordmark/beloma-logo-no-kasra.svg"
             alt="بلوما"
             width={450}
             height={270}
@@ -38,35 +40,6 @@ export function Header() {
         <div className={styles.search}>
           <SearchForm />
         </div>
-        <nav aria-label="منوی اصلی" className={styles.navigation}>
-          <ul className={styles.links}>
-            <li>
-              <NavLink to="/products" className={styles.link}>
-                کالاها
-              </NavLink>
-            </li>
-            <li>
-              <Link to="/#new" className={styles.link}>
-                تازه‌ها
-              </Link>
-            </li>
-            <li>
-              <Link to="/#discounted" className={styles.link}>
-                تخفیف‌ها
-              </Link>
-            </li>
-            <li>
-              <NavLink to="/tickets" className={styles.link}>
-                پشتیبانی
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to={roleLink.to} className={styles.link}>
-                {roleLink.label}
-              </NavLink>
-            </li>
-          </ul>
-        </nav>
         <div className={styles.actions}>
           {user ? (
             <button type="button" onClick={() => logout()} className={styles.link}>
@@ -83,6 +56,35 @@ export function Header() {
           <CartLink />
         </div>
       </div>
+      <nav aria-label="منوی اصلی" className={styles.navigation}>
+        <ul className={styles.links}>
+          <li>
+            <NavLink to="/products" className={styles.navigationLink}>
+              کالاها
+            </NavLink>
+          </li>
+          <li>
+            <Link to="/#new" className={styles.navigationLink}>
+              تازه‌ها
+            </Link>
+          </li>
+          <li>
+            <Link to="/#discounted" className={styles.navigationLink}>
+              تخفیف‌ها
+            </Link>
+          </li>
+          <li>
+            <NavLink to="/tickets" className={styles.navigationLink}>
+              پشتیبانی
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to={roleLink.to} className={styles.navigationLink}>
+              {roleLink.label}
+            </NavLink>
+          </li>
+        </ul>
+      </nav>
     </header>
   )
 }
