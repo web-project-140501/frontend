@@ -78,7 +78,7 @@ Some are built and some will be built progressively.
 - [x] QuantityInput
 - [x] Card
 - [x] FileInput
-- [ ] Alert
+- [x] Alert
 - [ ] Pagination
 - [ ] Timeline
 - [ ] Rating

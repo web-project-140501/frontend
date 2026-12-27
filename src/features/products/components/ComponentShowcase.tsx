@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { useCart } from '@/features/cart/api/useCart'
+import { Alert } from '@/shared/ui/Alert'
 import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
@@ -32,6 +33,7 @@ function Sample({ name, children }: { name: string; children: ReactNode }) {
 // Temporary: shows every shared component with sample content, to design them together.
 export function ComponentShowcase() {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [showAlert, setShowAlert] = useState(true)
   const [shippingMethod, setShippingMethod] = useState('standard')
   const [quantity, setQuantity] = useState(2)
   const products = useProducts({ page_size: 4 })
@@ -65,6 +67,29 @@ export function ComponentShowcase() {
           <Badge variant="warning">در انتظار</Badge>
           <Badge variant="danger">رد شد</Badge>
         </div>
+      </Sample>
+
+      <Sample name="Alert">
+        <Alert title="ارسال رایگان">
+          برای سفارش‌های بالای ۱٬۰۰۰٬۰۰۰ تومان، ارسال عادی رایگان است.
+        </Alert>
+        <Alert variant="success" title="سفارش ثبت شد">
+          کد پیگیری شما ۱۰۰۴۲ است و از بخش سفارش‌ها قابل مشاهده خواهد بود.
+        </Alert>
+        <Alert variant="warning" title="موجودی محدود">
+          تنها ۲ عدد از این کالا در انبار باقی مانده است.
+        </Alert>
+        {showAlert ? (
+          <Alert variant="danger" title="پرداخت ناموفق" onDismiss={() => setShowAlert(false)}>
+            تراکنش انجام نشد. اگر مبلغی کسر شده، تا ۷۲ ساعت آینده برگردانده می‌شود.
+          </Alert>
+        ) : (
+          <div className={styles.row}>
+            <Button variant="secondary" onClick={() => setShowAlert(true)}>
+              نمایش دوبارهٔ پیام خطا
+            </Button>
+          </div>
+        )}
       </Sample>
 
       <Sample name="Price">
