@@ -12,6 +12,7 @@ import { ErrorState } from '@/shared/ui/ErrorState'
 import { FileInput } from '@/shared/ui/FileInput'
 import { Input } from '@/shared/ui/Input'
 import { Pagination } from '@/shared/ui/Pagination'
+import { Progress } from '@/shared/ui/Progress'
 import { QuantityInput } from '@/shared/ui/QuantityInput'
 import { RadioGroup } from '@/shared/ui/RadioGroup'
 import { Rating } from '@/shared/ui/Rating'
@@ -411,6 +412,19 @@ export function ComponentShowcase() {
             <Skeleton lines={4} />
           </Card>
         </div>
+      </Sample>
+
+      <Sample name="Progress">
+        <Card>
+          <div className={styles.fields}>
+            <Progress label="تکمیل اطلاعات فروشگاه" value={65} showValue />
+            <Progress label="بارگذاری تصاویر" value={100} variant="success" showValue />
+            <Progress label="موجودی انبار" value={25} variant="warning" showValue />
+            <Progress label="درصد خطای ارسال" value={12} variant="danger" showValue />
+            <Progress label="شروع نشده" value={0} showValue />
+            <Progress label="در حال آماده‌سازی سفارش..." />
+          </div>
+        </Card>
       </Sample>
 
       <Sample name="EmptyState">
