@@ -22,7 +22,6 @@
   background: var(--color-surface);
   box-shadow: var(--shadow-floating);
   pointer-events: auto;
-  transition: border-radius 200ms ease-out;
 }
 
 .logo {
@@ -56,6 +55,13 @@
   color: var(--color-on-primary);
   box-shadow: var(--shadow-floating);
   pointer-events: auto;
+}
+
+.animated .content {
+  transition: border-radius 200ms ease-out;
+}
+
+.animated .navigation {
   transition: transform 200ms ease-out;
 }
 
@@ -158,8 +164,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .content,
-  .navigation {
+  .animated .content,
+  .animated .navigation {
     transition: none;
   }
 }

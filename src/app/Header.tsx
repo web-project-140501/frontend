@@ -15,11 +15,17 @@ const roleLinks = {
 
 export function Header() {
   const { user } = useAuth()
-  const isScrollingDown = useScrollingDown()
+  const { isScrollingDown, hasTurnedHere } = useScrollingDown()
   const roleLink = roleLinks[user?.role ?? 'customer']
 
+  const headerClasses = [
+    styles.header,
+    isScrollingDown && styles.collapsed,
+    hasTurnedHere && styles.animated,
+  ]
+
   return (
-    <header className={`${styles.header} ${isScrollingDown ? styles.collapsed : ''}`}>
+    <header className={headerClasses.filter(Boolean).join(' ')}>
       <div className={styles.content}>
         <Link to="/" className={styles.logo}>
           <img

@@ -52,6 +52,7 @@
 
 html {
   scroll-padding-block-start: 9rem;
+  scrollbar-gutter: stable;
 }
 
 @media (max-width: 52rem) {

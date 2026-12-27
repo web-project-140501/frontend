@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router'
 
 const hideDistance = 300
 const showDistance = 8
 
 export function useScrollingDown() {
-  const [isScrollingDown, setIsScrollingDown] = useState(false)
+  const { key } = useLocation()
+  const [lastTurn, setLastTurn] = useState({ isDown: false, locationKey: '' })
 
   useEffect(() => {
     let isDown = false
@@ -22,12 +24,13 @@ export function useScrollingDown() {
 
       isDown = !isDown
       turningPoint = position
-      setIsScrollingDown(isDown)
+      setLastTurn({ isDown, locationKey: key })
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [key])
 
-  return isScrollingDown
+  const hasTurnedHere = lastTurn.locationKey === key
+  return { isScrollingDown: hasTurnedHere && lastTurn.isDown, hasTurnedHere }
 }
