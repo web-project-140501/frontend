@@ -77,7 +77,7 @@ Some are built and some will be built progressively.
 - [x] RadioGroup
 - [x] QuantityInput
 - [x] Card
-- [ ] FileInput
+- [x] FileInput
 - [ ] Alert
 - [ ] Pagination
 - [ ] Timeline

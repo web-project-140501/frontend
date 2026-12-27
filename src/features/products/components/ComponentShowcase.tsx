@@ -7,6 +7,7 @@ import { Card } from '@/shared/ui/Card'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
+import { FileInput } from '@/shared/ui/FileInput'
 import { Input } from '@/shared/ui/Input'
 import { QuantityInput } from '@/shared/ui/QuantityInput'
 import { RadioGroup } from '@/shared/ui/RadioGroup'
@@ -99,6 +100,32 @@ export function ComponentShowcase() {
         <div className={styles.fields}>
           <Textarea label="توضیحات" placeholder="توضیح کوتاهی بنویسید" />
           <Textarea label="دلیل" error="دلیل را بنویسید." />
+        </div>
+      </Sample>
+
+      <Sample name="FileInput">
+        <div className={styles.fields}>
+          <FileInput
+            label="تصویر کالا"
+            accept="image/*"
+            maxSizeBytes={2 * 1024 * 1024}
+            hint="فرمت مجاز: تصویر، حداکثر حجم ۲ مگابایت"
+            onFilesChange={() => {}}
+          />
+          <FileInput
+            label="تصاویر گالری"
+            accept="image/*"
+            multiple
+            maxFiles={3}
+            hint="حداکثر ۳ تصویر"
+            onFilesChange={() => {}}
+          />
+          <FileInput label="مدرک (غیرفعال)" disabled onFilesChange={() => {}} />
+          <FileInput
+            label="تصویر رسید"
+            error="بارگذاری تصویر رسید الزامی است."
+            onFilesChange={() => {}}
+          />
         </div>
       </Sample>
 
