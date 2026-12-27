@@ -76,33 +76,33 @@ Some are built and some will be built progressively.
 - [x] ConfirmDialog
 - [ ] RadioGroup
 - [ ] QuantityInput
-- [ ] FileInput
 - [ ] Card
-- [ ] Rating
-- [ ] Timeline
+- [ ] FileInput
 - [ ] Alert
 - [ ] Pagination
-- [ ] Checkbox
-- [ ] Dialog
-- [ ] Tabs
-- [ ] Skeleton
-- [ ] Toast
-- [ ] Switch
-- [ ] Slider
-- [ ] Toggle
-- [ ] ToggleGroup
-- [ ] DatePicker
-- [ ] Combobox
-- [ ] Avatar
-- [ ] Separator
-- [ ] Progress
-- [ ] Chart
-- [ ] Carousel
-- [ ] AspectRatio
-- [ ] Tooltip
-- [ ] Drawer
-- [ ] Popover
-- [ ] DropdownMenu
-- [ ] Breadcrumbs
-- [ ] Accordion
-- [ ] Sidebar
+- [ ] Timeline
+- [ ] Rating
+- [ ] Checkbox (optional)
+- [ ] Dialog (optional)
+- [ ] Tabs (optional)
+- [ ] Skeleton (optional)
+- [ ] Toast (optional)
+- [ ] Switch (optional)
+- [ ] Slider (optional)
+- [ ] Toggle (optional)
+- [ ] ToggleGroup (optional)
+- [ ] DatePicker (optional)
+- [ ] Combobox (optional)
+- [ ] Avatar (optional)
+- [ ] Separator (optional)
+- [ ] Progress (optional)
+- [ ] Chart (optional)
+- [ ] Carousel (optional)
+- [ ] AspectRatio (optional)
+- [ ] Tooltip (optional)
+- [ ] Drawer (optional)
+- [ ] Popover (optional)
+- [ ] DropdownMenu (optional)
+- [ ] Breadcrumbs (optional)
+- [ ] Accordion (optional)
+- [ ] Sidebar (optional)
