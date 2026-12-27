@@ -79,7 +79,7 @@ Some are built and some will be built progressively.
 - [x] Card
 - [x] FileInput
 - [x] Alert
-- [ ] Pagination
+- [x] Pagination
 - [ ] Timeline
 - [ ] Rating
 - [ ] Checkbox (optional)

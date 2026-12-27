@@ -10,6 +10,7 @@ import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { FileInput } from '@/shared/ui/FileInput'
 import { Input } from '@/shared/ui/Input'
+import { Pagination } from '@/shared/ui/Pagination'
 import { QuantityInput } from '@/shared/ui/QuantityInput'
 import { RadioGroup } from '@/shared/ui/RadioGroup'
 import { Select } from '@/shared/ui/Select'
@@ -36,6 +37,8 @@ export function ComponentShowcase() {
   const [showAlert, setShowAlert] = useState(true)
   const [shippingMethod, setShippingMethod] = useState('standard')
   const [quantity, setQuantity] = useState(2)
+  const [page, setPage] = useState(4)
+  const [smallPage, setSmallPage] = useState(1)
   const products = useProducts({ page_size: 4 })
   const { getQuantity, addToCart } = useCart()
 
@@ -245,6 +248,16 @@ export function ComponentShowcase() {
             </td>
           </tr>
         </Table>
+      </Sample>
+
+      <Sample name="Pagination">
+        <Pagination page={page} totalPages={12} onPageChange={setPage} />
+        <Pagination
+          label="صفحه‌بندی نمونهٔ کوچک"
+          page={smallPage}
+          totalPages={3}
+          onPageChange={setSmallPage}
+        />
       </Sample>
 
       <Sample name="ProductCard">
