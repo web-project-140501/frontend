@@ -1,3 +1,4 @@
+import { LayoutDashboard, Menu, Package, Settings, ShoppingBag } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { useCart } from '@/features/cart/api/useCart'
 import { Alert } from '@/shared/ui/Alert'
@@ -19,6 +20,7 @@ import { QuantityInput } from '@/shared/ui/QuantityInput'
 import { RadioGroup } from '@/shared/ui/RadioGroup'
 import { Rating } from '@/shared/ui/Rating'
 import { Select } from '@/shared/ui/Select'
+import { Sidebar } from '@/shared/ui/Sidebar'
 import { Skeleton } from '@/shared/ui/Skeleton'
 import { Slider } from '@/shared/ui/Slider'
 import { Spinner } from '@/shared/ui/Spinner'
@@ -125,6 +127,8 @@ export function ComponentShowcase() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['mobile'])
   const [maxPrice, setMaxPrice] = useState(2500000)
   const [discountPercent, setDiscountPercent] = useState(20)
+  const [activeSidebarItem, setActiveSidebarItem] = useState('orders')
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const products = useProducts({ page_size: 4 })
   const { getQuantity, addToCart } = useCart()
 
@@ -657,6 +661,79 @@ export function ComponentShowcase() {
 
       <Sample name="ErrorState">
         <ErrorState onRetry={() => {}} />
+      </Sample>
+
+      <Sample name="Sidebar">
+        <div
+          style={{
+            display: 'flex',
+            minBlockSize: '18rem',
+            overflow: 'hidden',
+            border: '1px solid var(--color-border)',
+            borderRadius: 'var(--radius-card)',
+            background: 'var(--color-surface)',
+          }}
+        >
+          <Sidebar
+            title="پنل فروشنده"
+            open={isSidebarOpen}
+            onOpenChange={setIsSidebarOpen}
+            items={[
+              {
+                id: 'dashboard',
+                label: 'پیشخوان',
+                icon: <LayoutDashboard size={18} />,
+                active: activeSidebarItem === 'dashboard',
+                onSelect: () => setActiveSidebarItem('dashboard'),
+              },
+              {
+                id: 'orders',
+                label: 'سفارش‌ها',
+                icon: <ShoppingBag size={18} />,
+                badge: 5,
+                active: activeSidebarItem === 'orders',
+                onSelect: () => setActiveSidebarItem('orders'),
+              },
+              {
+                id: 'products',
+                label: 'کالاها',
+                icon: <Package size={18} />,
+                badge: 24,
+                active: activeSidebarItem === 'products',
+                onSelect: () => setActiveSidebarItem('products'),
+              },
+              {
+                id: 'settings',
+                label: 'تنظیمات',
+                icon: <Settings size={18} />,
+                disabled: true,
+              },
+            ]}
+            footer={
+              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem' }}>
+                فروشگاه نمونه
+              </p>
+            }
+          />
+          <div style={{ flex: 1, minWidth: 0, padding: 'var(--space-4)' }}>
+            <div className={styles.row} style={{ marginBlockEnd: 'var(--space-3)' }}>
+              <Button variant="secondary" onClick={() => setIsSidebarOpen(true)}>
+                <Menu size={18} aria-hidden="true" />
+                <span>باز کردن منوی موبایل</span>
+              </Button>
+            </div>
+            <p>
+              بخش فعال:{' '}
+              <strong>
+                {activeSidebarItem === 'dashboard'
+                  ? 'پیشخوان'
+                  : activeSidebarItem === 'orders'
+                    ? 'سفارش‌ها'
+                    : 'کالاها'}
+              </strong>
+            </p>
+          </div>
+        </div>
       </Sample>
     </div>
   )

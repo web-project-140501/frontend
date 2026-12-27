@@ -105,4 +105,4 @@ Some are built and some will be built progressively.
 - [ ] DropdownMenu (optional)
 - [ ] Breadcrumbs (optional)
 - [ ] Accordion (optional)
-- [ ] Sidebar (optional)
+- [x] Sidebar (optional)
