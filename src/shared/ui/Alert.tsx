@@ -37,16 +37,10 @@ export function Alert({
         <div className={styles.body}>{children}</div>
       </div>
       {onDismiss && (
-        <button
-          type="button"
-          aria-label="بستن پیام"
-          onClick={onDismiss}
-          className={styles.dismiss}
-        >
+        <button type="button" aria-label="بستن پیام" onClick={onDismiss} className={styles.dismiss}>
           <X size={18} aria-hidden="true" />
         </button>
       )}
     </div>
   )
 }
-
