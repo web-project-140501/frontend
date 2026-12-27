@@ -88,7 +88,7 @@ Some are built and some will be built progressively.
 - [x] Skeleton (optional)
 - [ ] Toast (optional)
 - [ ] Switch (optional)
-- [ ] Slider (optional)
+- [x] Slider (optional)
 - [ ] Toggle (optional)
 - [ ] ToggleGroup (optional)
 - [ ] DatePicker (optional)

@@ -19,6 +19,7 @@ import { RadioGroup } from '@/shared/ui/RadioGroup'
 import { Rating } from '@/shared/ui/Rating'
 import { Select } from '@/shared/ui/Select'
 import { Skeleton } from '@/shared/ui/Skeleton'
+import { Slider } from '@/shared/ui/Slider'
 import { Spinner } from '@/shared/ui/Spinner'
 import { Table } from '@/shared/ui/Table'
 import { Textarea } from '@/shared/ui/Textarea'
@@ -48,6 +49,8 @@ export function ComponentShowcase() {
   const [rating, setRating] = useState(3)
   const [inStockOnly, setInStockOnly] = useState(true)
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['mobile'])
+  const [maxPrice, setMaxPrice] = useState(2500000)
+  const [discountPercent, setDiscountPercent] = useState(20)
   const products = useProducts({ page_size: 4 })
   const { getQuantity, addToCart } = useCart()
 
@@ -316,6 +319,38 @@ export function ComponentShowcase() {
             error="حداکثر موجودی ۵ عدد است."
           />
         </div>
+      </Sample>
+
+      <Sample name="Slider">
+        <Card>
+          <div className={styles.fields}>
+            <Slider
+              label="حداکثر قیمت"
+              value={maxPrice}
+              min={100000}
+              max={5000000}
+              step={100000}
+              formatValue={(value) => `${value.toLocaleString('fa-IR')} تومان`}
+              onChange={setMaxPrice}
+            />
+            <Slider
+              label="درصد تخفیف"
+              value={discountPercent}
+              min={0}
+              max={100}
+              step={10}
+              formatValue={(value) => `${value.toLocaleString('fa-IR')}٪`}
+              onChange={setDiscountPercent}
+            />
+            <Slider label="بازهٔ ارسال (غیرفعال)" value={40} disabled onChange={() => {}} />
+            <Slider
+              label="حد بودجه"
+              value={10}
+              onChange={() => {}}
+              error="حداقل مبلغ باید بیشتر از ۲۰ باشد."
+            />
+          </div>
+        </Card>
       </Sample>
 
       <Sample name="Card">
