@@ -54,10 +54,6 @@
   text-decoration: underline;
 }
 
-.link:focus-visible {
-  outline-offset: -2px;
-}
-
 .seller {
   overflow: hidden;
   color: var(--color-text-muted);
