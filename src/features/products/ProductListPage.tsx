@@ -1,5 +1,11 @@
-import { EmptyState } from '@/shared/ui/EmptyState'
+import { ComponentShowcase } from './ComponentShowcase'
 
 export function ProductListPage() {
-  return <EmptyState title="کالاها" description="این صفحه هنوز ساخته نشده است." />
+  return (
+    <>
+      <h1>کالاها</h1>
+      {/* Temporary: remove it when the product list is built (A8). */}
+      <ComponentShowcase />
+    </>
+  )
 }
