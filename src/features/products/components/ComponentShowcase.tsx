@@ -10,6 +10,7 @@ import { Card } from '@/shared/ui/Card'
 import { Carousel } from '@/shared/ui/Carousel'
 import { Checkbox } from '@/shared/ui/Checkbox'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
+import { DatePicker } from '@/shared/ui/DatePicker'
 import { Dialog } from '@/shared/ui/Dialog'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
@@ -130,6 +131,7 @@ export function ComponentShowcase() {
   const [discountPercent, setDiscountPercent] = useState(20)
   const [activeSidebarItem, setActiveSidebarItem] = useState('orders')
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const [deliveryDate, setDeliveryDate] = useState('2026-12-27')
   const products = useProducts({ page_size: 4 })
   const { getQuantity, addToCart } = useCart()
 
@@ -253,6 +255,32 @@ export function ComponentShowcase() {
         <div className={styles.fields}>
           <Textarea label="توضیحات" placeholder="توضیح کوتاهی بنویسید" />
           <Textarea label="دلیل" error="دلیل را بنویسید." />
+        </div>
+      </Sample>
+
+      <Sample name="DatePicker">
+        <div className={styles.fields}>
+          <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
+            <DatePicker
+              label="تاریخ تحویل"
+              value={deliveryDate}
+              min="2026-12-20"
+              max="2027-01-20"
+              onChange={setDeliveryDate}
+            />
+            <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem' }}>
+              مقدار ISO:{' '}
+              <span dir="ltr" style={{ display: 'inline-block' }}>
+                {deliveryDate || '—'}
+              </span>
+            </p>
+          </div>
+          <DatePicker label="تاریخ (غیرفعال)" value="2026-12-27" disabled onChange={() => {}} />
+          <DatePicker
+            label="تاریخ ارسال"
+            onChange={() => {}}
+            error="انتخاب تاریخ ارسال الزامی است."
+          />
         </div>
       </Sample>
 

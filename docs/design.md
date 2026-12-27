@@ -91,7 +91,7 @@ Some are built and some will be built progressively.
 - [x] Slider (optional)
 - [ ] Toggle (optional)
 - [ ] ToggleGroup (optional)
-- [ ] DatePicker (optional)
+- [x] DatePicker (optional)
 - [ ] Combobox (optional)
 - [x] Avatar (optional)
 - [ ] Separator (optional)
