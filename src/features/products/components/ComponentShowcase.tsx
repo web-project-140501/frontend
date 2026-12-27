@@ -8,6 +8,7 @@ import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { Card } from '@/shared/ui/Card'
 import { Carousel } from '@/shared/ui/Carousel'
+import { Chart } from '@/shared/ui/Chart'
 import { Checkbox } from '@/shared/ui/Checkbox'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { DatePicker } from '@/shared/ui/DatePicker'
@@ -690,6 +691,45 @@ export function ComponentShowcase() {
 
       <Sample name="ErrorState">
         <ErrorState onRetry={() => {}} />
+      </Sample>
+
+      <Sample name="Chart">
+        <div className={styles.fields}>
+          <Card>
+            <Chart
+              title="فروش هفتگی"
+              type="bar"
+              unit="هزار تومان"
+              data={[
+                { label: 'شنبه', value: 420 },
+                { label: 'یکشنبه', value: 680 },
+                { label: 'دوشنبه', value: 510 },
+                { label: 'سه‌شنبه', value: 890 },
+                { label: 'چهارشنبه', value: 740 },
+                { label: 'پنج‌شنبه', value: 960 },
+                { label: 'جمعه', value: 610 },
+              ]}
+            />
+          </Card>
+          <Card>
+            <Chart
+              title="تعداد سفارش‌های ماهانه"
+              type="line"
+              unit="سفارش"
+              data={[
+                { label: 'مهر', value: 38 },
+                { label: 'آبان', value: 52 },
+                { label: 'آذر', value: 64 },
+                { label: 'دی', value: 58 },
+                { label: 'بهمن', value: 79 },
+                { label: 'اسفند', value: 94 },
+              ]}
+            />
+          </Card>
+          <Card>
+            <Chart title="گزارش بدون داده" data={[]} />
+          </Card>
+        </div>
       </Sample>
 
       <Sample name="Carousel">

@@ -96,7 +96,7 @@ Some are built and some will be built progressively.
 - [x] Avatar (optional)
 - [ ] Separator (optional)
 - [x] Progress (optional)
-- [ ] Chart (optional)
+- [x] Chart (optional)
 - [x] Carousel (optional)
 - [ ] AspectRatio (optional)
 - [ ] Tooltip (optional)
