@@ -81,7 +81,7 @@ Some are built and some will be built progressively.
 - [x] Alert
 - [x] Pagination
 - [x] Timeline
-- [ ] Rating
+- [x] Rating
 - [ ] Checkbox (optional)
 - [ ] Dialog (optional)
 - [ ] Tabs (optional)

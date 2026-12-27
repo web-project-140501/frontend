@@ -13,6 +13,7 @@ import { Input } from '@/shared/ui/Input'
 import { Pagination } from '@/shared/ui/Pagination'
 import { QuantityInput } from '@/shared/ui/QuantityInput'
 import { RadioGroup } from '@/shared/ui/RadioGroup'
+import { Rating } from '@/shared/ui/Rating'
 import { Select } from '@/shared/ui/Select'
 import { Spinner } from '@/shared/ui/Spinner'
 import { Table } from '@/shared/ui/Table'
@@ -40,6 +41,7 @@ export function ComponentShowcase() {
   const [quantity, setQuantity] = useState(2)
   const [page, setPage] = useState(4)
   const [smallPage, setSmallPage] = useState(1)
+  const [rating, setRating] = useState(3)
   const products = useProducts({ page_size: 4 })
   const { getQuantity, addToCart } = useCart()
 
@@ -70,6 +72,27 @@ export function ComponentShowcase() {
           <Badge variant="success">تحویل شد</Badge>
           <Badge variant="warning">در انتظار</Badge>
           <Badge variant="danger">رد شد</Badge>
+        </div>
+      </Sample>
+
+      <Sample name="Rating">
+        <div className={styles.fields}>
+          <Card>
+            <div className={styles.row}>
+              <Rating value={4.5} count={24} />
+              <Rating value={0} label="امتیاز بدون نظر" />
+            </div>
+          </Card>
+          <Card>
+            <div className={styles.fields}>
+              <Rating
+                label={`امتیاز شما (${rating.toLocaleString('fa-IR')} از ۵)`}
+                value={rating}
+                onChange={setRating}
+              />
+              <Rating label="امتیاز (غیرفعال)" value={4} onChange={() => {}} disabled />
+            </div>
+          </Card>
         </div>
       </Sample>
 
