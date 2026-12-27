@@ -16,10 +16,15 @@
   cursor: pointer;
 }
 
-.option:has(.checkbox:checked),
-.option:has(.checkbox:indeterminate) {
+.option:has(.checkbox:checked) {
   border-color: var(--color-primary);
   background: var(--color-secondary);
+}
+
+.option:has(.checkbox:indeterminate) {
+  border-color: var(--color-primary);
+  border-style: dashed;
+  background: var(--color-background);
 }
 
 .optionDisabled,

@@ -127,12 +127,14 @@ export function ComponentShowcase() {
   const [smallPage, setSmallPage] = useState(1)
   const [rating, setRating] = useState(3)
   const [inStockOnly, setInStockOnly] = useState(true)
+  const [termsAccepted, setTermsAccepted] = useState(false)
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['mobile'])
   const [maxPrice, setMaxPrice] = useState(2500000)
   const [discountPercent, setDiscountPercent] = useState(20)
   const [activeSidebarItem, setActiveSidebarItem] = useState('orders')
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const [deliveryDate, setDeliveryDate] = useState('2026-12-27')
+  const [shipDate, setShipDate] = useState('')
   const products = useProducts({ page_size: 4 })
   const { getQuantity, addToCart } = useCart()
 
@@ -279,8 +281,9 @@ export function ComponentShowcase() {
           <DatePicker label="تاریخ (غیرفعال)" value="2026-12-27" disabled onChange={() => {}} />
           <DatePicker
             label="تاریخ ارسال"
-            onChange={() => {}}
-            error="انتخاب تاریخ ارسال الزامی است."
+            value={shipDate}
+            onChange={setShipDate}
+            error={shipDate ? undefined : 'انتخاب تاریخ ارسال الزامی است.'}
           />
         </div>
       </Sample>
@@ -360,7 +363,9 @@ export function ComponentShowcase() {
               <Checkbox label="گزینهٔ غیرفعال" disabled defaultChecked />
               <Checkbox
                 label="قوانین و مقررات را می‌پذیرم"
-                error="برای ادامه، پذیرش قوانین الزامی است."
+                checked={termsAccepted}
+                onChange={(event) => setTermsAccepted(event.target.checked)}
+                error={termsAccepted ? undefined : 'برای ادامه، پذیرش قوانین الزامی است.'}
               />
             </div>
           </Card>
@@ -370,8 +375,10 @@ export function ComponentShowcase() {
                 label="انتخاب همهٔ دسته‌ها"
                 checked={selectedCategories.length === 2}
                 indeterminate={selectedCategories.length === 1}
-                onChange={(event) =>
-                  setSelectedCategories(event.target.checked ? ['mobile', 'audio'] : [])
+                onChange={() =>
+                  setSelectedCategories((current) =>
+                    current.length === 2 ? [] : ['mobile', 'audio'],
+                  )
                 }
               />
               <div
@@ -652,7 +659,7 @@ export function ComponentShowcase() {
       </Sample>
 
       <Sample name="Skeleton">
-        <div className={styles.fields}>
+        <div className={styles.fields} style={{ alignItems: 'stretch' }}>
           <Card aria-busy="true">
             <span className="visually-hidden">در حال بارگذاری اطلاعات فروشنده...</span>
             <div className={styles.row} style={{ marginBlockEnd: 'var(--space-4)' }}>
@@ -665,7 +672,21 @@ export function ComponentShowcase() {
           </Card>
           <Card aria-busy="true">
             <span className="visually-hidden">در حال بارگذاری متن...</span>
-            <Skeleton lines={4} />
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: 'var(--space-4)',
+                blockSize: '100%',
+              }}
+            >
+              <div style={{ display: 'grid', gap: 'var(--space-3)' }}>
+                <Skeleton width="45%" height="1.25rem" />
+                <Skeleton lines={4} />
+              </div>
+              <Skeleton width="8rem" height="2.75rem" />
+            </div>
           </Card>
         </div>
       </Sample>
