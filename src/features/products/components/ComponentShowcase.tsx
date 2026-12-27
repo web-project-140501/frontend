@@ -7,6 +7,7 @@ import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Input } from '@/shared/ui/Input'
+import { RadioGroup } from '@/shared/ui/RadioGroup'
 import { Select } from '@/shared/ui/Select'
 import { Spinner } from '@/shared/ui/Spinner'
 import { Table } from '@/shared/ui/Table'
@@ -28,6 +29,7 @@ function Sample({ name, children }: { name: string; children: ReactNode }) {
 // Temporary: shows every shared component with sample content, to design them together.
 export function ComponentShowcase() {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [shippingMethod, setShippingMethod] = useState('standard')
   const products = useProducts({ page_size: 4 })
   const { getQuantity, addToCart } = useCart()
 
@@ -94,6 +96,42 @@ export function ComponentShowcase() {
         <div className={styles.fields}>
           <Textarea label="توضیحات" placeholder="توضیح کوتاهی بنویسید" />
           <Textarea label="دلیل" error="دلیل را بنویسید." />
+        </div>
+      </Sample>
+
+      <Sample name="RadioGroup">
+        <div className={styles.fields}>
+          <RadioGroup
+            label="روش ارسال"
+            value={shippingMethod}
+            onChange={setShippingMethod}
+            options={[
+              {
+                value: 'standard',
+                label: 'ارسال عادی',
+                description: '۳ تا ۵ روز کاری',
+              },
+              {
+                value: 'express',
+                label: 'ارسال سریع',
+                description: '۱ تا ۲ روز کاری',
+              },
+              {
+                value: 'pickup',
+                label: 'تحویل حضوری',
+                description: 'در حال حاضر در دسترس نیست',
+                disabled: true,
+              },
+            ]}
+          />
+          <RadioGroup
+            label="بازهٔ زمانی تحویل"
+            error="یک بازهٔ زمانی را انتخاب کنید."
+            options={[
+              { value: 'morning', label: 'صبح (۹ تا ۱۳)' },
+              { value: 'evening', label: 'عصر (۱۴ تا ۱۹)' },
+            ]}
+          />
         </div>
       </Sample>
 
