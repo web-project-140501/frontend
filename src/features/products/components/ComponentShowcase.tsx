@@ -1,16 +1,24 @@
 import { useState, type ReactNode } from 'react'
 import { useCart } from '@/features/cart/api/useCart'
+import { Alert } from '@/shared/ui/Alert'
 import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
+import { Card } from '@/shared/ui/Card'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
+import { FileInput } from '@/shared/ui/FileInput'
 import { Input } from '@/shared/ui/Input'
+import { Pagination } from '@/shared/ui/Pagination'
+import { QuantityInput } from '@/shared/ui/QuantityInput'
+import { RadioGroup } from '@/shared/ui/RadioGroup'
+import { Rating } from '@/shared/ui/Rating'
 import { Select } from '@/shared/ui/Select'
 import { Spinner } from '@/shared/ui/Spinner'
 import { Table } from '@/shared/ui/Table'
 import { Textarea } from '@/shared/ui/Textarea'
+import { Timeline } from '@/shared/ui/Timeline'
 import styles from './ComponentShowcase.module.css'
 import { Price } from './Price'
 import { ProductCard } from './ProductCard'
@@ -28,6 +36,12 @@ function Sample({ name, children }: { name: string; children: ReactNode }) {
 // Temporary: shows every shared component with sample content, to design them together.
 export function ComponentShowcase() {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [showAlert, setShowAlert] = useState(true)
+  const [shippingMethod, setShippingMethod] = useState('standard')
+  const [quantity, setQuantity] = useState(2)
+  const [page, setPage] = useState(4)
+  const [smallPage, setSmallPage] = useState(1)
+  const [rating, setRating] = useState(3)
   const products = useProducts({ page_size: 4 })
   const { getQuantity, addToCart } = useCart()
 
@@ -59,6 +73,50 @@ export function ComponentShowcase() {
           <Badge variant="warning">در انتظار</Badge>
           <Badge variant="danger">رد شد</Badge>
         </div>
+      </Sample>
+
+      <Sample name="Rating">
+        <div className={styles.fields}>
+          <Card>
+            <div className={styles.row}>
+              <Rating value={4.5} count={24} />
+              <Rating value={0} label="امتیاز بدون نظر" />
+            </div>
+          </Card>
+          <Card>
+            <div className={styles.fields}>
+              <Rating
+                label={`امتیاز شما (${rating.toLocaleString('fa-IR')} از ۵)`}
+                value={rating}
+                onChange={setRating}
+              />
+              <Rating label="امتیاز (غیرفعال)" value={4} onChange={() => {}} disabled />
+            </div>
+          </Card>
+        </div>
+      </Sample>
+
+      <Sample name="Alert">
+        <Alert title="ارسال رایگان">
+          برای سفارش‌های بالای ۱٬۰۰۰٬۰۰۰ تومان، ارسال عادی رایگان است.
+        </Alert>
+        <Alert variant="success" title="سفارش ثبت شد">
+          کد پیگیری شما ۱۰۰۴۲ است و از بخش سفارش‌ها قابل مشاهده خواهد بود.
+        </Alert>
+        <Alert variant="warning" title="موجودی محدود">
+          تنها ۲ عدد از این کالا در انبار باقی مانده است.
+        </Alert>
+        {showAlert ? (
+          <Alert variant="danger" title="پرداخت ناموفق" onDismiss={() => setShowAlert(false)}>
+            تراکنش انجام نشد. اگر مبلغی کسر شده، تا ۷۲ ساعت آینده برگردانده می‌شود.
+          </Alert>
+        ) : (
+          <div className={styles.row}>
+            <Button variant="secondary" onClick={() => setShowAlert(true)}>
+              نمایش دوبارهٔ پیام خطا
+            </Button>
+          </div>
+        )}
       </Sample>
 
       <Sample name="Price">
@@ -97,6 +155,104 @@ export function ComponentShowcase() {
         </div>
       </Sample>
 
+      <Sample name="FileInput">
+        <div className={styles.fields}>
+          <FileInput
+            label="تصویر کالا"
+            accept="image/*"
+            maxSizeBytes={2 * 1024 * 1024}
+            hint="فرمت مجاز: تصویر، حداکثر حجم ۲ مگابایت"
+            onFilesChange={() => {}}
+          />
+          <FileInput
+            label="تصاویر گالری"
+            accept="image/*"
+            multiple
+            maxFiles={3}
+            hint="حداکثر ۳ تصویر"
+            onFilesChange={() => {}}
+          />
+          <FileInput label="مدرک (غیرفعال)" disabled onFilesChange={() => {}} />
+          <FileInput
+            label="تصویر رسید"
+            error="بارگذاری تصویر رسید الزامی است."
+            onFilesChange={() => {}}
+          />
+        </div>
+      </Sample>
+
+      <Sample name="RadioGroup">
+        <div className={styles.fields}>
+          <RadioGroup
+            label="روش ارسال"
+            value={shippingMethod}
+            onChange={setShippingMethod}
+            options={[
+              {
+                value: 'standard',
+                label: 'ارسال عادی',
+                description: '۳ تا ۵ روز کاری',
+              },
+              {
+                value: 'express',
+                label: 'ارسال سریع',
+                description: '۱ تا ۲ روز کاری',
+              },
+              {
+                value: 'pickup',
+                label: 'تحویل حضوری',
+                description: 'در حال حاضر در دسترس نیست',
+                disabled: true,
+              },
+            ]}
+          />
+          <RadioGroup
+            label="بازهٔ زمانی تحویل"
+            error="یک بازهٔ زمانی را انتخاب کنید."
+            options={[
+              { value: 'morning', label: 'صبح (۹ تا ۱۳)' },
+              { value: 'evening', label: 'عصر (۱۴ تا ۱۹)' },
+            ]}
+          />
+        </div>
+      </Sample>
+
+      <Sample name="QuantityInput">
+        <div className={styles.fields}>
+          <QuantityInput
+            label={`تعداد (انتخاب‌شده: ${quantity.toLocaleString('fa-IR')} از ۵)`}
+            value={quantity}
+            min={1}
+            max={5}
+            onChange={setQuantity}
+          />
+          <QuantityInput label="تعداد (غیرفعال)" value={1} onChange={() => {}} disabled />
+          <QuantityInput
+            label="تعداد (خطا)"
+            value={6}
+            max={5}
+            onChange={() => {}}
+            error="حداکثر موجودی ۵ عدد است."
+          />
+        </div>
+      </Sample>
+
+      <Sample name="Card">
+        <div className={styles.fields}>
+          <Card as="section" aria-labelledby="sample-card-info">
+            <h3 id="sample-card-info">خلاصهٔ سفارش</h3>
+            <p>ارسال عادی برای سفارش‌های بالای ۱٬۰۰۰٬۰۰۰ تومان رایگان است.</p>
+            <div className={styles.row} style={{ marginBlockStart: 'var(--space-4)' }}>
+              <Button variant="secondary">مشاهدهٔ جزئیات</Button>
+            </div>
+          </Card>
+          <Card as="article">
+            <h3>آدرس پیش‌فرض</h3>
+            <p>تهران، خیابان ولیعصر، پلاک ۱۲۰، واحد ۴</p>
+          </Card>
+        </div>
+      </Sample>
+
       <Sample name="Table">
         <Table label="سفارش‌های نمونه" headers={['شماره', 'تاریخ', 'مبلغ', 'وضعیت']}>
           <tr>
@@ -116,6 +272,78 @@ export function ComponentShowcase() {
             </td>
           </tr>
         </Table>
+      </Sample>
+
+      <Sample name="Pagination">
+        <Pagination page={page} totalPages={12} onPageChange={setPage} />
+        <Pagination
+          label="صفحه‌بندی نمونهٔ کوچک"
+          page={smallPage}
+          totalPages={3}
+          onPageChange={setSmallPage}
+        />
+      </Sample>
+
+      <Sample name="Timeline">
+        <div className={styles.fields}>
+          <Card>
+            <Timeline
+              label="وضعیت سفارش"
+              items={[
+                {
+                  id: 'placed',
+                  title: 'ثبت سفارش',
+                  date: '۵ دی ۱۴۰۵',
+                  description: 'سفارش شما با کد ۱۰۰۴۲ ثبت شد.',
+                  status: 'done',
+                },
+                {
+                  id: 'paid',
+                  title: 'پرداخت موفق',
+                  date: '۵ دی ۱۴۰۵',
+                  status: 'done',
+                },
+                {
+                  id: 'preparing',
+                  title: 'در حال آماده‌سازی',
+                  date: '۶ دی ۱۴۰۵',
+                  description: 'فروشنده در حال بسته‌بندی کالا است.',
+                  status: 'current',
+                },
+                {
+                  id: 'shipped',
+                  title: 'تحویل به پست',
+                  status: 'upcoming',
+                },
+                {
+                  id: 'delivered',
+                  title: 'تحویل به مشتری',
+                  status: 'upcoming',
+                },
+              ]}
+            />
+          </Card>
+          <Card>
+            <Timeline
+              label="وضعیت درخواست مرجوعی"
+              items={[
+                {
+                  id: 'request',
+                  title: 'ثبت درخواست مرجوعی',
+                  date: '۳ دی ۱۴۰۵',
+                  status: 'done',
+                },
+                {
+                  id: 'rejected',
+                  title: 'درخواست رد شد',
+                  date: '۴ دی ۱۴۰۵',
+                  description: 'بسته‌بندی اصلی کالا باز شده بود.',
+                  status: 'error',
+                },
+              ]}
+            />
+          </Card>
+        </div>
       </Sample>
 
       <Sample name="ProductCard">

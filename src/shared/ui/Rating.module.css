@@ -1,0 +1,94 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fieldset {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  padding: 0;
+  font-weight: 500;
+}
+
+.interactiveRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.star {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.emptyStar {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-border);
+}
+
+.fillMask {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+}
+
+.filledStar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  max-width: none;
+  color: var(--color-warning);
+  fill: currentColor;
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.emptyStarInteractive {
+  color: var(--color-border);
+}
+
+.filledStarInteractive {
+  color: var(--color-warning);
+  fill: currentColor;
+}
+
+.disabled .option {
+  cursor: not-allowed;
+}
+
+.disabled .filledStarInteractive {
+  color: var(--color-text-muted);
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}

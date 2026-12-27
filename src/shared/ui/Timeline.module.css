@@ -1,0 +1,88 @@
+.timeline {
+  display: grid;
+  min-width: 0;
+}
+
+.item {
+  position: relative;
+  padding-inline-start: var(--space-6);
+}
+
+.item:not(:last-child) {
+  padding-block-end: var(--space-4);
+}
+
+.item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(0.4375rem - 1px);
+  inset-block-start: 1.275rem;
+  inset-block-end: -0.4rem;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.done:not(:last-child)::before {
+  background: var(--color-primary);
+}
+
+.dot {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.4rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.current .dot {
+  box-shadow: 0 0 0 4px var(--color-secondary);
+}
+
+.upcoming .dot {
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.error .dot {
+  background: var(--color-danger);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.title {
+  font-weight: 700;
+}
+
+.upcoming .title {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.error .title {
+  color: var(--color-danger);
+}
+
+.date {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.description {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}

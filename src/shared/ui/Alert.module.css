@@ -1,0 +1,75 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: 4px solid transparent;
+  border-radius: var(--radius-control);
+}
+
+.info {
+  border-inline-start-color: var(--color-primary);
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.success {
+  border-inline-start-color: var(--color-success);
+  background: var(--color-success-surface);
+  color: var(--color-success);
+}
+
+.warning {
+  border-inline-start-color: var(--color-warning);
+  background: var(--color-warning-surface);
+  color: var(--color-warning);
+}
+
+.danger {
+  border-inline-start-color: var(--color-danger);
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-block-start: 0.15rem;
+}
+
+.content {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.title {
+  font-weight: 700;
+}
+
+.body {
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.dismiss {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  margin-block: -0.25rem;
+  margin-inline-end: -0.25rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dismiss:hover {
+  background: rgb(0 0 0 / 8%);
+}
