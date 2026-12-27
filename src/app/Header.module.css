@@ -131,6 +131,16 @@
   color: var(--color-on-primary);
 }
 
+.loginLink {
+  gap: var(--space-2);
+  font-weight: 700;
+}
+
+/* The arrow is drawn for left-to-right pages. */
+.loginIcon {
+  transform: scaleX(-1);
+}
+
 @media (max-width: 52rem) {
   .content {
     grid-template-columns: 1fr auto;

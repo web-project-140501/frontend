@@ -1,4 +1,4 @@
-import { UserRound } from 'lucide-react'
+import { LogIn, UserRound } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
 import { useAuth } from '@/features/auth/useAuth'
 import { CartLink } from '@/features/cart/CartLink'
@@ -14,7 +14,7 @@ const roleLinks = {
 }
 
 export function Header() {
-  const { user, logout } = useAuth()
+  const { user } = useAuth()
   const isScrollingDown = useScrollingDown()
   const roleLink = roleLinks[user?.role ?? 'customer']
 
@@ -42,17 +42,15 @@ export function Header() {
         </div>
         <div className={styles.actions}>
           {user ? (
-            <button type="button" onClick={() => logout()} className={styles.link}>
-              خروج
-            </button>
+            <NavLink to="/account" aria-label="حساب من" title="حساب من" className={styles.link}>
+              <UserRound size={24} aria-hidden="true" />
+            </NavLink>
           ) : (
-            <NavLink to="/login" className={styles.link}>
+            <NavLink to="/login" className={`${styles.link} ${styles.loginLink}`}>
+              <LogIn size={24} aria-hidden="true" className={styles.loginIcon} />
               ورود
             </NavLink>
           )}
-          <NavLink to="/account" aria-label="حساب من" className={styles.link}>
-            <UserRound size={24} aria-hidden="true" />
-          </NavLink>
           <CartLink />
         </div>
       </div>
