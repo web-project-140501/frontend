@@ -85,7 +85,7 @@ Some are built and some will be built progressively.
 - [ ] Checkbox (optional)
 - [ ] Dialog (optional)
 - [ ] Tabs (optional)
-- [ ] Skeleton (optional)
+- [x] Skeleton (optional)
 - [ ] Toast (optional)
 - [ ] Switch (optional)
 - [ ] Slider (optional)

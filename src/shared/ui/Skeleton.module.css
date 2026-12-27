@@ -1,0 +1,52 @@
+.skeleton {
+  display: block;
+  flex-shrink: 0;
+  background: var(--color-surface-muted);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.text {
+  inline-size: 100%;
+  block-size: 1rem;
+  border-radius: var(--radius-control);
+}
+
+.rect {
+  inline-size: 100%;
+  block-size: 8rem;
+  border-radius: var(--radius-control);
+}
+
+.circle {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 50%;
+}
+
+.lines {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+.lastLine {
+  inline-size: 70%;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

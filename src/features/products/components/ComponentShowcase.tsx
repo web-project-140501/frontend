@@ -16,6 +16,7 @@ import { QuantityInput } from '@/shared/ui/QuantityInput'
 import { RadioGroup } from '@/shared/ui/RadioGroup'
 import { Rating } from '@/shared/ui/Rating'
 import { Select } from '@/shared/ui/Select'
+import { Skeleton } from '@/shared/ui/Skeleton'
 import { Spinner } from '@/shared/ui/Spinner'
 import { Table } from '@/shared/ui/Table'
 import { Textarea } from '@/shared/ui/Textarea'
@@ -391,6 +392,25 @@ export function ComponentShowcase() {
 
       <Sample name="Spinner">
         <Spinner />
+      </Sample>
+
+      <Sample name="Skeleton">
+        <div className={styles.fields}>
+          <Card aria-busy="true">
+            <span className="visually-hidden">در حال بارگذاری اطلاعات فروشنده...</span>
+            <div className={styles.row} style={{ marginBlockEnd: 'var(--space-4)' }}>
+              <Skeleton variant="circle" width="3rem" height="3rem" />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <Skeleton lines={2} />
+              </div>
+            </div>
+            <Skeleton variant="rect" height="7rem" />
+          </Card>
+          <Card aria-busy="true">
+            <span className="visually-hidden">در حال بارگذاری متن...</span>
+            <Skeleton lines={4} />
+          </Card>
+        </div>
       </Sample>
 
       <Sample name="EmptyState">
