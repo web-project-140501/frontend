@@ -75,7 +75,7 @@ Some are built and some will be built progressively.
 - [x] ErrorState
 - [x] ConfirmDialog
 - [x] RadioGroup
-- [ ] QuantityInput
+- [x] QuantityInput
 - [ ] Card
 - [ ] FileInput
 - [ ] Alert

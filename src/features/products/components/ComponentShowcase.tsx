@@ -7,6 +7,7 @@ import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Input } from '@/shared/ui/Input'
+import { QuantityInput } from '@/shared/ui/QuantityInput'
 import { RadioGroup } from '@/shared/ui/RadioGroup'
 import { Select } from '@/shared/ui/Select'
 import { Spinner } from '@/shared/ui/Spinner'
@@ -30,6 +31,7 @@ function Sample({ name, children }: { name: string; children: ReactNode }) {
 export function ComponentShowcase() {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [shippingMethod, setShippingMethod] = useState('standard')
+  const [quantity, setQuantity] = useState(2)
   const products = useProducts({ page_size: 4 })
   const { getQuantity, addToCart } = useCart()
 
@@ -131,6 +133,26 @@ export function ComponentShowcase() {
               { value: 'morning', label: 'صبح (۹ تا ۱۳)' },
               { value: 'evening', label: 'عصر (۱۴ تا ۱۹)' },
             ]}
+          />
+        </div>
+      </Sample>
+
+      <Sample name="QuantityInput">
+        <div className={styles.fields}>
+          <QuantityInput
+            label={`تعداد (انتخاب‌شده: ${quantity.toLocaleString('fa-IR')} از ۵)`}
+            value={quantity}
+            min={1}
+            max={5}
+            onChange={setQuantity}
+          />
+          <QuantityInput label="تعداد (غیرفعال)" value={1} onChange={() => {}} disabled />
+          <QuantityInput
+            label="تعداد (خطا)"
+            value={6}
+            max={5}
+            onChange={() => {}}
+            error="حداکثر موجودی ۵ عدد است."
           />
         </div>
       </Sample>

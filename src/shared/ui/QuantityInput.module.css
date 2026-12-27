@@ -1,0 +1,63 @@
+.control {
+  display: inline-flex;
+  align-items: stretch;
+  width: fit-content;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.controlError {
+  border-color: var(--color-danger);
+}
+
+.controlDisabled {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.stepButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.stepButton:hover:not(:disabled) {
+  background: var(--color-secondary);
+}
+
+.stepButton:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.input {
+  width: 3.5rem;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-1);
+  border: none;
+  border-inline: 1px solid var(--color-border);
+  background: transparent;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
