@@ -83,7 +83,7 @@ Some are built and some will be built progressively.
 - [x] Timeline
 - [x] Rating
 - [x] Checkbox (optional)
-- [ ] Dialog (optional)
+- [x] Dialog (optional)
 - [ ] Tabs (optional)
 - [x] Skeleton (optional)
 - [x] Toast (optional)

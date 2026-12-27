@@ -8,6 +8,7 @@ import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { Card } from '@/shared/ui/Card'
 import { Checkbox } from '@/shared/ui/Checkbox'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
+import { Dialog } from '@/shared/ui/Dialog'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { FileInput } from '@/shared/ui/FileInput'
@@ -112,6 +113,8 @@ function ToastDemoButtons() {
 // Temporary: shows every shared component with sample content, to design them together.
 export function ComponentShowcase() {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false)
+  const [isFormDialogOpen, setIsFormDialogOpen] = useState(false)
   const [showAlert, setShowAlert] = useState(true)
   const [shippingMethod, setShippingMethod] = useState('standard')
   const [quantity, setQuantity] = useState(2)
@@ -559,6 +562,48 @@ export function ComponentShowcase() {
           >
             <Textarea name="reason" label="دلیل" required />
           </ConfirmDialog>
+        )}
+      </Sample>
+
+      <Sample name="Dialog">
+        <div className={styles.row}>
+          <Button variant="secondary" onClick={() => setIsDetailsDialogOpen(true)}>
+            باز کردن پنجرهٔ جزئیات
+          </Button>
+          <Button onClick={() => setIsFormDialogOpen(true)}>باز کردن پنجرهٔ فرم</Button>
+        </div>
+        {isDetailsDialogOpen && (
+          <Dialog
+            title="شرایط ارسال و بازگشت کالا"
+            description="پیش از ثبت سفارش این موارد را بررسی کنید."
+            onClose={() => setIsDetailsDialogOpen(false)}
+            footer={<Button onClick={() => setIsDetailsDialogOpen(false)}>متوجه شدم</Button>}
+          >
+            <div style={{ display: 'grid', gap: 'var(--space-3)' }}>
+              <p>سفارش‌ها پس از تأیید پرداخت در بازهٔ ۱ تا ۵ روز کاری ارسال می‌شوند.</p>
+              <p>تا ۷ روز پس از تحویل می‌توانید درخواست مرجوعی خود را ثبت کنید.</p>
+              <p>کالا باید در بسته‌بندی اصلی و بدون آسیب‌دیدگی فیزیکی تحویل داده شود.</p>
+              <p>هزینهٔ ارسال برای سفارش‌های بالای ۱٬۰۰۰٬۰۰۰ تومان رایگان است.</p>
+              <p>در صورت بروز هرگونه مشکل می‌توانید از بخش پشتیبانی تیکت ثبت کنید.</p>
+            </div>
+          </Dialog>
+        )}
+        {isFormDialogOpen && (
+          <Dialog
+            title="افزودن یادداشت سفارش"
+            size="sm"
+            onClose={() => setIsFormDialogOpen(false)}
+            footer={
+              <>
+                <Button variant="secondary" onClick={() => setIsFormDialogOpen(false)}>
+                  انصراف
+                </Button>
+                <Button onClick={() => setIsFormDialogOpen(false)}>ذخیره</Button>
+              </>
+            }
+          >
+            <Textarea label="یادداشت برای پیک" placeholder="مثلاً: زنگ واحد ۴ را بزنید" />
+          </Dialog>
         )}
       </Sample>
 
