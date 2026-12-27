@@ -17,6 +17,7 @@ import { Select } from '@/shared/ui/Select'
 import { Spinner } from '@/shared/ui/Spinner'
 import { Table } from '@/shared/ui/Table'
 import { Textarea } from '@/shared/ui/Textarea'
+import { Timeline } from '@/shared/ui/Timeline'
 import styles from './ComponentShowcase.module.css'
 import { Price } from './Price'
 import { ProductCard } from './ProductCard'
@@ -258,6 +259,68 @@ export function ComponentShowcase() {
           totalPages={3}
           onPageChange={setSmallPage}
         />
+      </Sample>
+
+      <Sample name="Timeline">
+        <div className={styles.fields}>
+          <Card>
+            <Timeline
+              label="وضعیت سفارش"
+              items={[
+                {
+                  id: 'placed',
+                  title: 'ثبت سفارش',
+                  date: '۵ دی ۱۴۰۵',
+                  description: 'سفارش شما با کد ۱۰۰۴۲ ثبت شد.',
+                  status: 'done',
+                },
+                {
+                  id: 'paid',
+                  title: 'پرداخت موفق',
+                  date: '۵ دی ۱۴۰۵',
+                  status: 'done',
+                },
+                {
+                  id: 'preparing',
+                  title: 'در حال آماده‌سازی',
+                  date: '۶ دی ۱۴۰۵',
+                  description: 'فروشنده در حال بسته‌بندی کالا است.',
+                  status: 'current',
+                },
+                {
+                  id: 'shipped',
+                  title: 'تحویل به پست',
+                  status: 'upcoming',
+                },
+                {
+                  id: 'delivered',
+                  title: 'تحویل به مشتری',
+                  status: 'upcoming',
+                },
+              ]}
+            />
+          </Card>
+          <Card>
+            <Timeline
+              label="وضعیت درخواست مرجوعی"
+              items={[
+                {
+                  id: 'request',
+                  title: 'ثبت درخواست مرجوعی',
+                  date: '۳ دی ۱۴۰۵',
+                  status: 'done',
+                },
+                {
+                  id: 'rejected',
+                  title: 'درخواست رد شد',
+                  date: '۴ دی ۱۴۰۵',
+                  description: 'بسته‌بندی اصلی کالا باز شده بود.',
+                  status: 'error',
+                },
+              ]}
+            />
+          </Card>
+        </div>
       </Sample>
 
       <Sample name="ProductCard">

@@ -80,7 +80,7 @@ Some are built and some will be built progressively.
 - [x] FileInput
 - [x] Alert
 - [x] Pagination
-- [ ] Timeline
+- [x] Timeline
 - [ ] Rating
 - [ ] Checkbox (optional)
 - [ ] Dialog (optional)
