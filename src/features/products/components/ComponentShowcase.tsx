@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useCart } from '@/features/cart/api/useCart'
 import { Alert } from '@/shared/ui/Alert'
+import { Avatar } from '@/shared/ui/Avatar'
 import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
@@ -72,6 +73,19 @@ export function ComponentShowcase() {
           <Badge variant="success">تحویل شد</Badge>
           <Badge variant="warning">در انتظار</Badge>
           <Badge variant="danger">رد شد</Badge>
+        </div>
+      </Sample>
+
+      <Sample name="Avatar">
+        <div className={styles.row}>
+          <Avatar size="sm" src="/product-images/headphone.svg" alt="تصویر فروشنده" />
+          <Avatar size="md" src="/product-images/mugs.svg" alt="فروشگاه سفال" />
+          <Avatar size="lg" src="/product-images/shoes.svg" alt="فروشگاه کفش" />
+          <Avatar size="sm" name="سارا احمدی" />
+          <Avatar size="md" name="علی رضایی" />
+          <Avatar size="lg" name="مریم کریمی" />
+          <Avatar size="md" src="/product-images/missing-avatar.svg" name="نازنین محمدی" />
+          <Avatar size="md" />
         </div>
       </Sample>
 

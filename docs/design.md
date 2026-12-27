@@ -93,7 +93,7 @@ Some are built and some will be built progressively.
 - [ ] ToggleGroup (optional)
 - [ ] DatePicker (optional)
 - [ ] Combobox (optional)
-- [ ] Avatar (optional)
+- [x] Avatar (optional)
 - [ ] Separator (optional)
 - [ ] Progress (optional)
 - [ ] Chart (optional)
