@@ -82,7 +82,7 @@ Some are built and some will be built progressively.
 - [x] Pagination
 - [x] Timeline
 - [x] Rating
-- [ ] Checkbox (optional)
+- [x] Checkbox (optional)
 - [ ] Dialog (optional)
 - [ ] Tabs (optional)
 - [x] Skeleton (optional)

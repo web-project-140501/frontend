@@ -6,6 +6,7 @@ import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { Card } from '@/shared/ui/Card'
+import { Checkbox } from '@/shared/ui/Checkbox'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
@@ -45,6 +46,8 @@ export function ComponentShowcase() {
   const [page, setPage] = useState(4)
   const [smallPage, setSmallPage] = useState(1)
   const [rating, setRating] = useState(3)
+  const [inStockOnly, setInStockOnly] = useState(true)
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(['mobile'])
   const products = useProducts({ page_size: 4 })
   const { getQuantity, addToCart } = useCart()
 
@@ -230,6 +233,68 @@ export function ComponentShowcase() {
               { value: 'evening', label: 'عصر (۱۴ تا ۱۹)' },
             ]}
           />
+        </div>
+      </Sample>
+
+      <Sample name="Checkbox">
+        <div className={styles.fields}>
+          <Card>
+            <div className={styles.fields}>
+              <Checkbox
+                label="فقط کالاهای موجود"
+                description="کالاهای ناموجود در لیست نمایش داده نشوند."
+                checked={inStockOnly}
+                onChange={(event) => setInStockOnly(event.target.checked)}
+              />
+              <Checkbox label="گزینهٔ غیرفعال" disabled defaultChecked />
+              <Checkbox
+                label="قوانین و مقررات را می‌پذیرم"
+                error="برای ادامه، پذیرش قوانین الزامی است."
+              />
+            </div>
+          </Card>
+          <Card>
+            <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
+              <Checkbox
+                label="انتخاب همهٔ دسته‌ها"
+                checked={selectedCategories.length === 2}
+                indeterminate={selectedCategories.length === 1}
+                onChange={(event) =>
+                  setSelectedCategories(event.target.checked ? ['mobile', 'audio'] : [])
+                }
+              />
+              <div
+                style={{
+                  display: 'grid',
+                  gap: 'var(--space-2)',
+                  paddingInlineStart: 'var(--space-6)',
+                }}
+              >
+                <Checkbox
+                  label="موبایل"
+                  checked={selectedCategories.includes('mobile')}
+                  onChange={(event) =>
+                    setSelectedCategories((current) =>
+                      event.target.checked
+                        ? [...current, 'mobile']
+                        : current.filter((item) => item !== 'mobile'),
+                    )
+                  }
+                />
+                <Checkbox
+                  label="صوتی و هدفون"
+                  checked={selectedCategories.includes('audio')}
+                  onChange={(event) =>
+                    setSelectedCategories((current) =>
+                      event.target.checked
+                        ? [...current, 'audio']
+                        : current.filter((item) => item !== 'audio'),
+                    )
+                  }
+                />
+              </div>
+            </div>
+          </Card>
         </div>
       </Sample>
 
