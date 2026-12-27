@@ -1,2 +1,16 @@
+## Open
+
+Not decided yet. Use the "for now" value until the team agrees, then write the decision in the
+right file and remove it here. Names and dates are proposals.
+
+- [ ] **Name and logo** (Arman: name, Sina: logo, by 13 Dey): Beloma, or a name from the poll. The logo is drawn after the name is chosen. For now: Beloma, with its logo in the primary color.
+- [ ] **Colors** (Arman, by 13 Dey): primary, accent, background and text. Turquoise (palettes 1 to 8) or coral? For now: turquoise and navy, palette 1, in `src/index.css`.
+- [ ] **Page style** (Sina, by 13 Dey): one of styles 1 to 4. For now: the current look in `design.md`.
+- [ ] **Title and text sizes**: one fixed set of sizes for all pages.
+- [ ] **Reference pages** (all, by 8 Dey): finished pages that the others copy the look from: home, product list and seller products. For now: the home page.
+- [ ] **Product images**: real pictures to replace the mock ones in `public/`.
+- [ ] **Schedule** (all, in the base PR): keep the one in `plan.md`, or move a day. For now: keep it. Arman approved it.
+- [ ] **Prettier** (all, in the base PR): keep it for formatting, or remove it. For now: installed.
+- [ ] **Extra credit** (all): related products, live tracking and stock alerts. For now: not in phase 1, decide after it.
+
 todo: domain models
-Turquoise or Coral ?
