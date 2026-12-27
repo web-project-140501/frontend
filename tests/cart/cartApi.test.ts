@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { addToCart, getCart } from '@/features/cart/cartApi'
+import { addToCart, getCart } from '@/features/cart/api/cartApi'
 
 test('returns the product details the cart page needs', async () => {
   await addToCart('headphone-1')

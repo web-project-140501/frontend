@@ -2,7 +2,7 @@ import { Link, Navigate, Outlet, useLocation } from 'react-router'
 import type { Role } from '@/shared/types/models'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { Spinner } from '@/shared/ui/Spinner'
-import { useAuth } from './useAuth'
+import { useAuth } from '@/features/auth/api/useAuth'
 
 // Wraps routes that need a signed-in user. With `role`, only that role can enter.
 export function RequireUser({ role }: { role?: Role }) {

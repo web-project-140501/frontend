@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { getProducts } from '@/features/products/productsApi'
+import { getProducts } from '@/features/products/api/productsApi'
 
 test('returns one page of products and the count of all of them', async () => {
   const first = await getProducts({ page_size: 5 })

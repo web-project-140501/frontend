@@ -12,7 +12,7 @@ async function addLamp(user: ReturnType<typeof userEvent.setup>) {
 async function loginAsCustomer(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('link', { name: 'ورود' }))
   await user.click(await screen.findByRole('button', { name: 'ورود با حساب مشتری' }))
-  await screen.findByRole('button', { name: 'خروج' })
+  await screen.findByRole('link', { name: 'حساب من' })
 }
 
 test('moves the guest cart to the customer after login and empties it for guests', async () => {
@@ -24,7 +24,8 @@ test('moves the guest cart to the customer after login and empties it for guests
   await loginAsCustomer(user)
   expect(await screen.findByRole('link', { name: 'سبد خرید، ۱ کالا' })).toBeInTheDocument()
 
-  await user.click(screen.getByRole('button', { name: 'خروج' }))
+  await user.click(screen.getByRole('link', { name: 'حساب من' }))
+  await user.click(await screen.findByRole('button', { name: 'خروج' }))
   expect(await screen.findByRole('link', { name: 'سبد خرید' })).toBeInTheDocument()
 })
 

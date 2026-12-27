@@ -1,57 +1,108 @@
 # Design
 
 The current look is temporary. We work with it now and can still change it, even at the
-end of the project. See `decisions.md`.
+end of the project. See `dev.md`.
 
-![Sample of the home page, the phone size and a panel](design-sample.png)
+## Current look
 
-The picture is a sample. New pages, tables and panels should look like it.
+Calm and simple. New pages should look like the home page.
 
-## To change the look later
+- **Colors**: turquoise for main actions, light turquoise for other buttons, light blue for
+  discounts and counts, navy text, and white cards on a very light gray page. The values are
+  in `src/index.css`
+- **Status colors**: green for success, yellow for warnings, red for errors and deleting
+- **Header**: a white bar with the logo, search, account and cart, and a turquoise menu under
+  it. It stays at the top, and the menu hides when scrolling down
+- **Product card**: white with a thin border and round corners. It has a picture, badges, title,
+  seller, price and one button
+- **Tables**: white with round corners and thin lines between the rows
+- **Seller and admin panels**, not built yet: a side menu, then a title and a table or form
 
-| What | Where |
-|---|---|
-| Colors, spacing, corners, shadow | The variables in `src/index.css` |
-| Logo | `public/beloma-v8-right-angle.svg` and `public/beloma-logo-no-kasra.svg`, used in `src/app/Header.tsx` |
-| Browser tab icon | `public/favicon.svg` |
-| Name | `index.html`, `src/app/Header.tsx`, `src/features/products/HomePage.tsx` |
-| Product pictures | `public/product-images/`. They have their own colors inside |
+## Design choices
 
-## To fill in
+### Styling
 
-Do not delete a line before it is done.
+- `src/index.css` holds only shared styles: colors, spacing, reset and base styles
+- Use its variables, such as `var(--color-primary)` and `var(--space-4)`, instead of typing
+  values again
+- Each component has its own CSS Module next to it, used as `className={styles.button}`
+- Class names are camelCase: `.skipLink`
+- Text on the primary color uses `--color-on-primary`
+- Text must be easy to read on its background: contrast of at least 4.5 to 1
 
-- [ ] Final name and logo
-- [ ] Final colors: primary, accent, background, text
-- [ ] Page style
-- [ ] Title sizes and text sizes
-- [ ] Reference page 1: home
-- [ ] Reference page 2: product list
-- [ ] Reference page 3: seller products
-- [ ] Real product images
+### Layout
 
-## Basics
+- Right-to-left: use `margin-inline-start`, `padding-inline-end` and `text-align: start`, not
+  left and right
+- Design the phone size first, then the wide size
+- TBD: Product lists show two cards per row on a phone and four on a wide screen.
 
-- Colors, spacing and corner sizes: the variables in `src/index.css`.
-- Font: Vazirmatn, stored in `public/fonts`.
-- One primary color for main actions, with `--color-on-primary` for the text on it.
-- The accent color is for discounts and counts.
-- Text must be easy to read on its background: contrast of at least 4.5 to 1.
-- Icons: `lucide-react`. An icon without text needs an `aria-label`.
+### Assets
 
-## Layout
+- All assets, including the mock images: `public/`
+- Font: Vazirmatn, the regular version, not Soft, stored in `public/fonts`
+- Icons: `lucide-react`. An icon without text needs an `aria-label`
 
-- Right-to-left. Design the phone size first, then the wide size.
-- Product lists show two cards per row on a phone and four on a wide screen.
-- Each page has one clear title and one main action.
-- Seller and admin pages share one layout: a menu, a title and a table or form.
-- New pages copy the look of the reference pages.
+## Behaviour
+
+- Every page works on a phone and with only a keyboard.
+- Every page that loads data has loading, empty and error states.
+- A guest can add to the cart, but must sign in to check out, like in real shops.
+- After sign-in, the guest cart is added to the customer's cart, up to the stock,
+  and then cleared.
+- A product with several variants opens its page to choose one. It is not added
+  from the card.
+- Destructive actions need a confirmation dialog.
+- Every admin change needs a short reason and is saved in the history.
+- Error messages say what happened and what to do next, near the related field.
 
 ## Components
 
-Ready: Button, ButtonLink, Input, Select, Textarea, Table, Badge, Spinner, EmptyState,
-ErrorState, ConfirmDialog, Price, ProductCard.
+Some are built and some will be built progressively.
 
-Later, when a page needs it: Checkbox, RadioGroup, QuantityInput, FileInput, Alert,
-Card, Tabs, Pagination, Breadcrumbs, Timeline, Rating, CategoryCard, VariantPicker,
-ImageGallery.
+### Basic components
+
+- [x] Button
+- [x] ButtonLink
+- [x] Input
+- [x] Textarea
+- [x] Select
+- [x] Field
+- [x] Table
+- [x] Badge
+- [x] Spinner
+- [x] EmptyState
+- [x] ErrorState
+- [x] ConfirmDialog
+- [ ] RadioGroup
+- [ ] QuantityInput
+- [ ] FileInput
+- [ ] Card
+- [ ] Rating
+- [ ] Timeline
+- [ ] Alert
+- [ ] Pagination
+- [ ] Checkbox
+- [ ] Dialog
+- [ ] Tabs
+- [ ] Skeleton
+- [ ] Toast
+- [ ] Switch
+- [ ] Slider
+- [ ] Toggle
+- [ ] ToggleGroup
+- [ ] DatePicker
+- [ ] Combobox
+- [ ] Avatar
+- [ ] Separator
+- [ ] Progress
+- [ ] Chart
+- [ ] Carousel
+- [ ] AspectRatio
+- [ ] Tooltip
+- [ ] Drawer
+- [ ] Popover
+- [ ] DropdownMenu
+- [ ] Breadcrumbs
+- [ ] Accordion
+- [ ] Sidebar

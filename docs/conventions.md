@@ -7,18 +7,32 @@ src/
   app/          routes, layout, providers
   features/     auth, products, cart, checkout, account,
                 returns, tickets, seller, admin
-  shared/       ui, utils, types, mock data
+  shared/       ui, hooks, utils, types, mock data
 tests/          same feature names as src/features
 docs/plans/     AI work plans
 ```
 
-- Each feature holds its own pages, components, hooks and data functions.
+- Each feature holds its own pages, components, hooks and data functions:
+
+```
+features/cart/
+  api/          cartApi.ts, useCart.ts
+  components/   CartLink.tsx
+  hooks/        only hooks that do not load data
+  utils/        small helper functions
+  CartPage.tsx
+```
+
+- Pages stay in the root of the feature. Create only the folders the feature needs.
 - `shared` never imports from `features` or `app`.
 - A component goes in `shared/ui` only if a different app could use it unchanged.
   Otherwise it stays in its feature until a second feature needs to own it too.
+- A hook goes in `shared/hooks` only if a different app could use it unchanged.
+  Data hooks such as `useCart` stay in the `api` folder of their feature, next to their
+  `*Api.ts`. Other hooks of a feature go in its `hooks` folder.
 - A feature may use another feature's component, such as `ProductCard`.
-- Tell the team before changing anything in `shared`.
 - Import across folders with `@/`, for example `@/shared/ui/Button`.
+- Do not add a library unless the team has agreed.
 
 ## Names
 
@@ -41,14 +55,15 @@ Use named exports. Letter case matters: the Cloudflare build runs on Linux.
 - Do not repeat what the code already says, and do not comment every line.
 - Try clearer names and smaller functions first.
 - Write comments in English and update them with the code.
+- No outside code references are allowed.
 
 ## Data
 
-- Components never touch `localStorage`. They use hooks such as `useCart()`.
+- Only `*Api.ts` files read the mock data, the storage and the current user's id.
+  Components use hooks such as `useCart()`.
 - Hooks use TanStack Query and call async functions from the feature's `*Api.ts`.
-- `*Api.ts` uses `readStorage` and `writeStorage` now, and Django in phase 2.
+- `*Api.ts` uses `readStorage` and `writeStorage`.
 - After a change, invalidate the query keys it affects.
-- Every page that loads data handles loading, empty and error states.
 - Shared types live in `src/shared/types`. Do not use `any`.
 - Field names are `snake_case`, the same as the Django API will send.
 - Store money as an integer in toman and dates as ISO strings. Format them in
@@ -56,7 +71,7 @@ Use named exports. Letter case matters: the Cloudflare build runs on Linux.
 - A cart item points to a product variant, because each variant has its own price
   and stock.
 - Statuses of orders, packages and returns come from one shared list.
-- Order totals are calculated in one function. The server does this in phase 2.
+- Order totals are calculated in one function.
 - Uploaded images have a type and size limit, because `localStorage` is small.
 
 ### Ready for phase 2
@@ -85,79 +100,26 @@ Pages and hooks must not need a change. These rules make that possible:
 
 Also:
 
-- Only `*Api.ts` files read the mock data, the storage and the current user's id.
 - An `id` is a text without meaning. Do not split it, sort by it or do math with it.
 - For an upload the page gives the `File` to the function. Only the function changes it
   to a text for the storage.
 
 `productsApi.ts` and `cartApi.ts` are examples of these rules.
 
-### Who owns which data
+### Storage keys
 
-Each kind of data has one storage key, used by every `*Api.ts` that needs it. With two
-different keys, the change of one person never shows up for the others.
-
-| Data | Storage key | Changed by | Also read by |
-|---|---|---|---|
-| Users | `users` | Arman (register and admin), Sina (profile), Maryam (M4 makes a user a seller) | |
-| Seller applications | `seller_applications` | Maryam | |
-| Products | `products` | Maryam, Sina lowers the stock after an order, Arman removes a reported product | Arman |
-| Categories | `categories` | Arman | Maryam |
-| Cart | `cart-guest`, `cart-<user id>` | Sina, through `cartApi.ts` | Arman |
-| Addresses | `addresses` | Sina | |
-| Wishlist | `wishlist` | Sina | Arman |
-| Orders | `orders` | Sina creates, Maryam changes the package status | |
-| Discount codes | `discount_codes` | Maryam | Sina |
-| Campaigns | `campaigns` | Maryam | Arman, Sina |
-| Reviews | `reviews` | Sina | Arman |
-| Questions | `questions` | Arman asks, Maryam answers | |
-| Product reports | `product_reports` | Arman | |
-| Returns | `return_requests` | Maryam | |
-| Tickets | `tickets` | Maryam | |
-| Notifications | `notifications` | Each person, for the events of their part, through the function from S4 | Sina |
-| Admin history | `admin_events` | Maryam, and Arman in M5, through the function from M7 | |
-
-When two people use the same data, each one writes functions in the `*Api.ts` of their
-own feature, with the same storage key. The query key is the name of the data, such as `['products']`, and
-everyone uses the same one.
-
-After changing the shape of any data, use the reset button in the footer. The browser
-still has the old data.
-
-## Behaviour
-
-- A guest can add to the cart, but must sign in to check out.
-- After sign-in, the guest cart is added to the customer's cart, up to the stock,
-  and then cleared.
-- A product with several variants opens its page to choose one. It is not added
-  from the card.
-- Destructive actions need a confirmation dialog.
-- Every admin change needs a short reason and is saved in the history.
-- Error messages say what happened and what to do next, near the related field.
-
-## Styling
-
-- Each component has its own CSS Module next to it:
-  `import styles from './Button.module.css'`, then `className={styles.button}`.
-- `src/index.css` is the shared main file: colors, spacing, reset and base
-  styles only.
-- Use its variables, such as `var(--color-primary)` and `var(--space-4)`,
-  instead of typing colors again.
-- Class names are camelCase: `.skipLink`.
-- The site is right-to-left: use `margin-inline-start`, `padding-inline-end`
-  and `text-align: start`, not left and right.
-- Everything must work on a phone and with only a keyboard.
+- Each kind of data has one storage key, listed with its owners in `plan.md`. With two
+  different keys, the change of one person never shows up for the others.
+- When two people use the same data, each one writes functions in the `*Api.ts` of their own
+  feature, with the same storage key.
+- The query key is the name of the data, such as `['products']`, and everyone uses the same one.
+- After changing the shape of any data, use the reset button in the footer. The browser still
+  has the old data.
 
 ## Tests
 
-- Test what the user sees and does, not component internals.
+- Test the important behaviour of each task: what the user sees and does, not component
+  internals.
+- Never delete or weaken a test or a lint rule to make a check pass.
 - Find elements by role or label.
 - For an important bug, write a failing test first, then fix it.
-
-## Git
-
-- Branches, merging and conflicts: `workflow.md`.
-- Never push directly to `main`.
-- Keep commits small, one change each.
-- Commits and PR titles start with `feat:`, `fix:`, `docs:`, `chore:` or `test:`, and end
-  with the task number, such as `(S4)`. The exact form is in `workflow.md`.

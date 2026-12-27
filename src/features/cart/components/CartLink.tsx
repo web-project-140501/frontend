@@ -1,7 +1,7 @@
 import { ShoppingCart } from 'lucide-react'
 import { NavLink } from 'react-router'
 import styles from './CartLink.module.css'
-import { useCart } from './useCart'
+import { useCart } from '@/features/cart/api/useCart'
 
 const maxVisibleCount = 99
 

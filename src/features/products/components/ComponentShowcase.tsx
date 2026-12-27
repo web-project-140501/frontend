@@ -1,0 +1,165 @@
+import { useState, type ReactNode } from 'react'
+import { useCart } from '@/features/cart/api/useCart'
+import { Badge } from '@/shared/ui/Badge'
+import { Button } from '@/shared/ui/Button'
+import { ButtonLink } from '@/shared/ui/ButtonLink'
+import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
+import { EmptyState } from '@/shared/ui/EmptyState'
+import { ErrorState } from '@/shared/ui/ErrorState'
+import { Input } from '@/shared/ui/Input'
+import { Select } from '@/shared/ui/Select'
+import { Spinner } from '@/shared/ui/Spinner'
+import { Table } from '@/shared/ui/Table'
+import { Textarea } from '@/shared/ui/Textarea'
+import styles from './ComponentShowcase.module.css'
+import { Price } from './Price'
+import { ProductCard } from './ProductCard'
+import { useProducts } from '@/features/products/api/useProducts'
+
+function Sample({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <section aria-label={name} className={styles.sample}>
+      <h2 className={styles.name}>{name}</h2>
+      {children}
+    </section>
+  )
+}
+
+// Temporary: shows every shared component with sample content, to design them together.
+export function ComponentShowcase() {
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const products = useProducts({ page_size: 4 })
+  const { getQuantity, addToCart } = useCart()
+
+  return (
+    <div className={styles.showcase}>
+      <Sample name="Button">
+        <div className={styles.row}>
+          <Button>ذخیره</Button>
+          <Button variant="secondary">انصراف</Button>
+          <Button variant="danger">حذف</Button>
+          <Button disabled>غیرفعال</Button>
+        </div>
+      </Sample>
+
+      <Sample name="ButtonLink">
+        <div className={styles.row}>
+          <ButtonLink to="/cart">رفتن به سبد خرید</ButtonLink>
+          <ButtonLink to="/" variant="secondary">
+            بازگشت به خانه
+          </ButtonLink>
+        </div>
+      </Sample>
+
+      <Sample name="Badge">
+        <div className={styles.row}>
+          <Badge>ناموجود</Badge>
+          <Badge variant="accent">۲۰٪ تخفیف</Badge>
+          <Badge variant="success">تحویل شد</Badge>
+          <Badge variant="warning">در انتظار</Badge>
+          <Badge variant="danger">رد شد</Badge>
+        </div>
+      </Sample>
+
+      <Sample name="Price">
+        <div className={styles.row}>
+          <Price amount={390000} originalAmount={null} />
+          <Price amount={390000} originalAmount={490000} />
+        </div>
+      </Sample>
+
+      <Sample name="Input">
+        <div className={styles.fields}>
+          <Input label="نام" placeholder="نام خود را بنویسید" />
+          <Input label="ایمیل" defaultValue="ali@" error="ایمیل را کامل بنویسید." />
+        </div>
+      </Sample>
+
+      <Sample name="Select">
+        <div className={styles.fields}>
+          <Select label="مرتب‌سازی">
+            <option>تازه‌ترین</option>
+            <option>ارزان‌ترین</option>
+            <option>گران‌ترین</option>
+          </Select>
+          <Select label="دسته‌بندی" error="یک دسته را انتخاب کنید.">
+            <option>انتخاب کنید</option>
+            <option>موبایل</option>
+            <option>پوشاک</option>
+          </Select>
+        </div>
+      </Sample>
+
+      <Sample name="Textarea">
+        <div className={styles.fields}>
+          <Textarea label="توضیحات" placeholder="توضیح کوتاهی بنویسید" />
+          <Textarea label="دلیل" error="دلیل را بنویسید." />
+        </div>
+      </Sample>
+
+      <Sample name="Table">
+        <Table label="سفارش‌های نمونه" headers={['شماره', 'تاریخ', 'مبلغ', 'وضعیت']}>
+          <tr>
+            <td>۱۰۰۱</td>
+            <td>۵ دی</td>
+            <td>۳۹۰٬۰۰۰ تومان</td>
+            <td>
+              <Badge variant="success">تحویل شد</Badge>
+            </td>
+          </tr>
+          <tr>
+            <td>۱۰۰۲</td>
+            <td>۶ دی</td>
+            <td>۴٬۲۵۰٬۰۰۰ تومان</td>
+            <td>
+              <Badge variant="warning">در انتظار</Badge>
+            </td>
+          </tr>
+        </Table>
+      </Sample>
+
+      <Sample name="ProductCard">
+        <ul className={styles.products}>
+          {products.data?.results.map((product) => (
+            <li key={product.id}>
+              <ProductCard product={product} getQuantity={getQuantity} onAddToCart={addToCart} />
+            </li>
+          ))}
+        </ul>
+      </Sample>
+
+      <Sample name="ConfirmDialog">
+        <div className={styles.row}>
+          <Button variant="danger" onClick={() => setIsDialogOpen(true)}>
+            باز کردن پنجرهٔ تأیید
+          </Button>
+        </div>
+        {isDialogOpen && (
+          <ConfirmDialog
+            title="حذف کالا"
+            description="این کالا حذف می‌شود و دیگر برنمی‌گردد."
+            confirmLabel="حذف"
+            onConfirm={() => setIsDialogOpen(false)}
+            onCancel={() => setIsDialogOpen(false)}
+          >
+            <Textarea name="reason" label="دلیل" required />
+          </ConfirmDialog>
+        )}
+      </Sample>
+
+      <Sample name="Spinner">
+        <Spinner />
+      </Sample>
+
+      <Sample name="EmptyState">
+        <EmptyState title="کالایی پیدا نشد" description="عبارت دیگری را جستجو کنید.">
+          <Button variant="secondary">پاک کردن فیلترها</Button>
+        </EmptyState>
+      </Sample>
+
+      <Sample name="ErrorState">
+        <ErrorState onRetry={() => {}} />
+      </Sample>
+    </div>
+  )
+}
