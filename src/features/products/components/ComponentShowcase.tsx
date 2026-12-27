@@ -24,6 +24,8 @@ import { Spinner } from '@/shared/ui/Spinner'
 import { Table } from '@/shared/ui/Table'
 import { Textarea } from '@/shared/ui/Textarea'
 import { Timeline } from '@/shared/ui/Timeline'
+import { ToastProvider } from '@/shared/ui/Toast'
+import { useToast } from '@/shared/ui/useToast'
 import styles from './ComponentShowcase.module.css'
 import { Price } from './Price'
 import { ProductCard } from './ProductCard'
@@ -35,6 +37,75 @@ function Sample({ name, children }: { name: string; children: ReactNode }) {
       <h2 className={styles.name}>{name}</h2>
       {children}
     </section>
+  )
+}
+
+function ToastDemoButtons() {
+  const { toast } = useToast()
+
+  return (
+    <div className={styles.row}>
+      <Button
+        variant="secondary"
+        onClick={() =>
+          toast({
+            title: 'اطلاعیه',
+            description: 'کد تخفیف تا پایان هفته معتبر است.',
+            variant: 'info',
+          })
+        }
+      >
+        اعلان اطلاعاتی
+      </Button>
+      <Button
+        onClick={() =>
+          toast({
+            title: 'ثبت شد',
+            description: 'کالا به سبد خرید اضافه شد.',
+            variant: 'success',
+          })
+        }
+      >
+        اعلان موفق
+      </Button>
+      <Button
+        variant="secondary"
+        onClick={() =>
+          toast({
+            title: 'موجودی کم',
+            description: 'تنها ۲ عدد در انبار باقی مانده است.',
+            variant: 'warning',
+          })
+        }
+      >
+        اعلان هشدار
+      </Button>
+      <Button
+        variant="danger"
+        onClick={() =>
+          toast({
+            title: 'خطا در پرداخت',
+            description: 'تراکنش انجام نشد. دوباره تلاش کنید.',
+            variant: 'danger',
+          })
+        }
+      >
+        اعلان خطا
+      </Button>
+      <Button
+        variant="secondary"
+        onClick={() =>
+          toast({
+            title: 'اعلان ماندگار',
+            description: 'این پیام تا زمانی که دکمهٔ بستن را نزنید باقی می‌ماند.',
+            variant: 'info',
+            durationMs: 0,
+          })
+        }
+      >
+        اعلان ماندگار
+      </Button>
+    </div>
   )
 }
 
@@ -489,6 +560,12 @@ export function ComponentShowcase() {
             <Textarea name="reason" label="دلیل" required />
           </ConfirmDialog>
         )}
+      </Sample>
+
+      <Sample name="Toast">
+        <ToastProvider>
+          <ToastDemoButtons />
+        </ToastProvider>
       </Sample>
 
       <Sample name="Spinner">
