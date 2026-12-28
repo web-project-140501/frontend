@@ -41,6 +41,7 @@
   width: 1.25rem;
   height: 1.25rem;
   color: var(--color-border);
+  fill: currentColor;
 }
 
 .fillMask {
@@ -57,7 +58,7 @@
   width: 1.25rem;
   height: 1.25rem;
   max-width: none;
-  color: var(--color-warning);
+  color: var(--color-rating);
   fill: currentColor;
 }
 
@@ -65,7 +66,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.25rem;
+  min-width: 2rem;
   min-height: 2.25rem;
   border-radius: var(--radius-control);
   cursor: pointer;
@@ -73,10 +74,11 @@
 
 .emptyStarInteractive {
   color: var(--color-border);
+  fill: currentColor;
 }
 
 .filledStarInteractive {
-  color: var(--color-warning);
+  color: var(--color-rating);
   fill: currentColor;
 }
 
@@ -84,8 +86,8 @@
   cursor: not-allowed;
 }
 
-.disabled .filledStarInteractive {
-  color: var(--color-text-muted);
+.disabled .stars {
+  opacity: 0.5;
 }
 
 .count {
