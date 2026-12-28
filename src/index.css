@@ -20,6 +20,10 @@
   --color-danger: #a61b1b;
   --color-danger-surface: #f9d9d6;
   --color-danger-surface-hover: #f3c4c0;
+  /* Brighter, for icons on white. The ones above are dark enough for text. */
+  --color-success-icon: #16a34a;
+  --color-warning-icon: #d97706;
+  --color-danger-icon: #dc2626;
   --color-text: #1f2f4d;
   --color-text-muted: #54617b;
   --color-background: #f6f9fa;

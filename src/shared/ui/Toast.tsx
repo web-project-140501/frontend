@@ -1,7 +1,22 @@
 import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import styles from './Toast.module.css'
-import { ToastContext, type ToastItem, type ToastOptions, type ToastVariant } from './useToast'
+import {
+  ToastContext,
+  ToastItemsContext,
+  useToast,
+  type ToastItem,
+  type ToastOptions,
+  type ToastVariant,
+} from './useToast'
 
 const DEFAULT_DURATION_MS = 5000
 
@@ -72,10 +87,10 @@ export function Toast({
       <Icon size={20} aria-hidden="true" className={styles.icon} />
       <div className={styles.content}>
         {title && <p className={styles.title}>{title}</p>}
-        <p className={styles.description}>{description}</p>
+        <p>{description}</p>
       </div>
       <button type="button" aria-label="بستن اعلان" onClick={onDismiss} className={styles.dismiss}>
-        <X size={18} aria-hidden="true" />
+        <X size={16} aria-hidden="true" />
       </button>
     </div>
   )
@@ -100,19 +115,41 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   return (
     <ToastContext.Provider value={value}>
-      {children}
-      <div className={styles.viewport} aria-label="اعلان‌ها">
-        {items.map((item) => (
-          <Toast
-            key={item.id}
-            title={item.title}
-            description={item.description}
-            variant={item.variant}
-            durationMs={item.durationMs ?? DEFAULT_DURATION_MS}
-            onDismiss={() => dismiss(item.id)}
-          />
-        ))}
-      </div>
+      <ToastItemsContext.Provider value={items}>{children}</ToastItemsContext.Provider>
     </ToastContext.Provider>
+  )
+}
+
+/** Shows the open toasts. The app places it once. */
+export function ToastList({ className = '' }: { className?: string }) {
+  const items = useContext(ToastItemsContext)
+  const { dismiss } = useToast()
+
+  return (
+    <div className={`${styles.list} ${className}`}>
+      {items.map((item) => (
+        <ToastListItem key={item.id} item={item} dismiss={dismiss} />
+      ))}
+    </div>
+  )
+}
+
+type ToastListItemProps = {
+  item: ToastItem
+  dismiss: (id: string) => void
+}
+
+function ToastListItem({ item, dismiss }: ToastListItemProps) {
+  // The same function each time, because a new one would restart the timer.
+  const handleDismiss = useCallback(() => dismiss(item.id), [dismiss, item.id])
+
+  return (
+    <Toast
+      title={item.title}
+      description={item.description}
+      variant={item.variant}
+      durationMs={item.durationMs ?? DEFAULT_DURATION_MS}
+      onDismiss={handleDismiss}
+    />
   )
 }

@@ -20,6 +20,9 @@ export type ToastContextValue = {
 
 export const ToastContext = createContext<ToastContextValue | null>(null)
 
+// Apart from the functions, so a new toast redraws only the list and not every useToast.
+export const ToastItemsContext = createContext<ToastItem[]>([])
+
 export function useToast() {
   const context = useContext(ToastContext)
   if (!context) {

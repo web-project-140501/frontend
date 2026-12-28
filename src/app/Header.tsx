@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router'
 import { useAuth } from '@/features/auth/api/useAuth'
 import { CartLink } from '@/features/cart/components/CartLink'
 import { useScrollingDown } from '@/shared/hooks/useScrollingDown'
+import { ToastList } from '@/shared/ui/Toast'
 import styles from './Header.module.css'
 import { SearchForm } from './SearchForm'
 
@@ -89,6 +90,7 @@ export function Header() {
           </li>
         </ul>
       </nav>
+      <ToastList className={styles.toasts} />
     </header>
   )
 }

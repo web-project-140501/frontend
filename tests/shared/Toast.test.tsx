@@ -1,6 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, expect, test, vi } from 'vitest'
 import { Toast } from '@/shared/ui/Toast'
+import { renderApp } from '../renderApp'
 
 afterEach(() => vi.useRealTimers())
 
@@ -28,3 +30,28 @@ test.each(['mouse', 'keyboard'])(
     expect(dismiss).toHaveBeenCalledOnce()
   },
 )
+
+test('any page can show a toast, and it can be closed', async () => {
+  const user = userEvent.setup()
+  renderApp('/showcase')
+
+  await user.click(await screen.findByRole('button', { name: 'اعلان موفق' }))
+  expect(screen.getByText('به علاقه‌مندی‌ها اضافه شد.')).toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'بستن اعلان' }))
+  expect(screen.queryByText('به علاقه‌مندی‌ها اضافه شد.')).not.toBeInTheDocument()
+})
+
+test('a second toast does not restart the time of the first one', async () => {
+  renderApp('/showcase')
+  const success = await screen.findByRole('button', { name: 'اعلان موفق' })
+  vi.useFakeTimers()
+
+  fireEvent.click(success)
+  act(() => vi.advanceTimersByTime(4000))
+  fireEvent.click(screen.getByRole('button', { name: 'اعلان خطا' }))
+  act(() => vi.advanceTimersByTime(1000))
+
+  expect(screen.queryByText('به علاقه‌مندی‌ها اضافه شد.')).not.toBeInTheDocument()
+  expect(screen.getByText('ذخیره نشد. دوباره تلاش کنید.')).toBeInTheDocument()
+})

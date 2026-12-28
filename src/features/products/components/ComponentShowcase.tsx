@@ -29,7 +29,6 @@ import { Table } from '@/shared/ui/Table'
 import { Textarea } from '@/shared/ui/Textarea'
 import { Timeline } from '@/shared/ui/Timeline'
 import { Toman } from '@/shared/ui/Toman'
-import { ToastProvider } from '@/shared/ui/Toast'
 import { useToast } from '@/shared/ui/useToast'
 import styles from './ComponentShowcase.module.css'
 import { Price } from './Price'
@@ -51,62 +50,31 @@ function ToastDemoButtons() {
   return (
     <div className={styles.row}>
       <Button
-        variant="secondary"
-        onClick={() =>
-          toast({
-            title: 'اطلاعیه',
-            description: 'کد تخفیف تا پایان هفته معتبر است.',
-            variant: 'info',
-          })
-        }
-      >
-        اعلان اطلاعاتی
-      </Button>
-      <Button
-        onClick={() =>
-          toast({
-            title: 'ثبت شد',
-            description: 'کالا به سبد خرید اضافه شد.',
-            variant: 'success',
-          })
-        }
+        onClick={() => toast({ description: 'به علاقه‌مندی‌ها اضافه شد.', variant: 'success' })}
       >
         اعلان موفق
       </Button>
       <Button
         variant="secondary"
-        onClick={() =>
-          toast({
-            title: 'موجودی کم',
-            description: 'تنها ۲ عدد در انبار باقی مانده است.',
-            variant: 'warning',
-          })
-        }
+        onClick={() => toast({ description: 'کد تخفیف تا پایان هفته معتبر است.' })}
+      >
+        اعلان اطلاعاتی
+      </Button>
+      <Button
+        variant="secondary"
+        onClick={() => toast({ description: 'تنها ۲ عدد باقی مانده است.', variant: 'warning' })}
       >
         اعلان هشدار
       </Button>
       <Button
         variant="danger"
-        onClick={() =>
-          toast({
-            title: 'خطا در پرداخت',
-            description: 'تراکنش انجام نشد. دوباره تلاش کنید.',
-            variant: 'danger',
-          })
-        }
+        onClick={() => toast({ description: 'ذخیره نشد. دوباره تلاش کنید.', variant: 'danger' })}
       >
         اعلان خطا
       </Button>
       <Button
         variant="secondary"
-        onClick={() =>
-          toast({
-            title: 'اعلان ماندگار',
-            description: 'این پیام تا زمانی که دکمهٔ بستن را نزنید باقی می‌ماند.',
-            variant: 'info',
-            durationMs: 0,
-          })
-        }
+        onClick={() => toast({ description: 'تا وقتی آن را نبندید می‌ماند.', durationMs: 0 })}
       >
         اعلان ماندگار
       </Button>
@@ -653,9 +621,7 @@ export function ComponentShowcase() {
       </Sample>
 
       <Sample name="Toast">
-        <ToastProvider>
-          <ToastDemoButtons />
-        </ToastProvider>
+        <ToastDemoButtons />
       </Sample>
 
       <Sample name="Spinner">
