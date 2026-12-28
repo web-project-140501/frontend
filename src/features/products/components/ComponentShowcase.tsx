@@ -170,9 +170,9 @@ export function ComponentShowcase() {
 
       <Sample name="Avatar">
         <div className={styles.row}>
-          <Avatar size="sm" src="/product-images/headphone.svg" alt="تصویر فروشنده" />
-          <Avatar size="md" src="/product-images/mugs.svg" alt="فروشگاه سفال" />
-          <Avatar size="lg" src="/product-images/shoes.svg" alt="فروشگاه کفش" />
+          <Avatar size="sm" src="/product-images/cmf-buds/1.webp" alt="تصویر فروشنده" />
+          <Avatar size="md" src="/product-images/lucky-mug/1.webp" alt="فروشگاه سفال" />
+          <Avatar size="lg" src="/product-images/humtto-shoes/1.webp" alt="فروشگاه کفش" />
           <Avatar size="sm" name="سارا احمدی" />
           <Avatar size="md" name="علی رضایی" />
           <Avatar size="lg" name="مریم کریمی" />
@@ -759,22 +759,22 @@ export function ComponentShowcase() {
             {
               title: 'تخفیف هدفون‌های بی‌سیم',
               description: 'تا ۲۰٪ تخفیف روی مدل‌های منتخب این هفته.',
-              image: '/product-images/headphone.svg',
+              image: '/product-images/cmf-buds/1.webp',
             },
             {
               title: 'ارسال رایگان سفارش‌های بالای ۱ میلیون',
               description: 'بدون نیاز به کد تخفیف برای ارسال عادی.',
-              image: '/product-images/coffee-maker.svg',
+              image: '/product-images/xiaomi-powerbank/1.webp',
             },
             {
               title: 'مجموعه جدید ماگ و سفال',
               description: 'محصولات دست‌ساز با بسته‌بندی مطمئن.',
-              image: '/product-images/mugs.svg',
+              image: '/product-images/lucky-mug/1.webp',
             },
             {
               title: 'کفش‌های راحت روزمره',
               description: 'مناسب استفادهٔ طولانی با ضمانت تعویض سایز.',
-              image: '/product-images/shoes.svg',
+              image: '/product-images/humtto-shoes/1.webp',
             },
           ].map((slide) => (
             <Card key={slide.title}>

@@ -1,6 +1,10 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach } from 'vitest'
+import { afterEach, beforeEach } from 'vitest'
+import { writeStorage } from '@/shared/utils/storage'
+import { testProducts } from './testProducts'
+
+beforeEach(() => writeStorage('products', testProducts))
 
 afterEach(() => {
   cleanup()
