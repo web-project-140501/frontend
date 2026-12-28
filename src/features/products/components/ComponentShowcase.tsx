@@ -1,7 +1,6 @@
 import { ArrowLeft, LayoutDashboard, Menu, Package, Settings, ShoppingBag } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Alert } from '@/shared/ui/Alert'
-import { Avatar } from '@/shared/ui/Avatar'
 import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
@@ -175,19 +174,6 @@ export function ComponentShowcase() {
           <Badge variant="success">تحویل شد</Badge>
           <Badge variant="warning">در انتظار</Badge>
           <Badge variant="danger">رد شد</Badge>
-        </div>
-      </Sample>
-
-      <Sample name="Avatar">
-        <div className={styles.row}>
-          <Avatar size="sm" src="/product-images/cmf-buds/1.webp" alt="تصویر فروشنده" />
-          <Avatar size="md" src="/product-images/lucky-mug/1.webp" alt="فروشگاه سفال" />
-          <Avatar size="lg" src="/product-images/humtto-shoes/1.webp" alt="فروشگاه کفش" />
-          <Avatar size="sm" name="سارا احمدی" />
-          <Avatar size="md" name="علی رضایی" />
-          <Avatar size="lg" name="مریم کریمی" />
-          <Avatar size="md" src="/product-images/missing-avatar.svg" name="نازنین محمدی" />
-          <Avatar size="md" />
         </div>
       </Sample>
 
