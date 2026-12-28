@@ -1,4 +1,14 @@
-import { ArrowLeft, LayoutDashboard, Menu, Package, Settings, ShoppingBag } from 'lucide-react'
+import {
+  ArrowLeft,
+  LayoutDashboard,
+  Menu,
+  Package,
+  Settings,
+  ShoppingBag,
+  Store,
+  Truck,
+  Zap,
+} from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Alert } from '@/shared/ui/Alert'
 import { Badge } from '@/shared/ui/Badge'
@@ -89,6 +99,7 @@ export function ComponentShowcase() {
   const [isFormDialogOpen, setIsFormDialogOpen] = useState(false)
   const [showAlert, setShowAlert] = useState(true)
   const [shippingMethod, setShippingMethod] = useState('standard')
+  const [deliveryTime, setDeliveryTime] = useState('')
   const [quantity, setQuantity] = useState(2)
   const [page, setPage] = useState(4)
   const [smallPage, setSmallPage] = useState(1)
@@ -279,39 +290,47 @@ export function ComponentShowcase() {
       </Sample>
 
       <Sample name="RadioGroup">
-        <div className={styles.fields}>
-          <RadioGroup
-            label="روش ارسال"
-            value={shippingMethod}
-            onChange={setShippingMethod}
-            options={[
-              {
-                value: 'standard',
-                label: 'ارسال عادی',
-                description: '۳ تا ۵ روز کاری',
-              },
-              {
-                value: 'express',
-                label: 'ارسال سریع',
-                description: '۱ تا ۲ روز کاری',
-              },
-              {
-                value: 'pickup',
-                label: 'تحویل حضوری',
-                description: 'در حال حاضر در دسترس نیست',
-                disabled: true,
-              },
-            ]}
-          />
-          <RadioGroup
-            label="بازهٔ زمانی تحویل"
-            error="یک بازهٔ زمانی را انتخاب کنید."
-            options={[
-              { value: 'morning', label: 'صبح (۹ تا ۱۳)' },
-              { value: 'evening', label: 'عصر (۱۴ تا ۱۹)' },
-            ]}
-          />
-        </div>
+        <RadioGroup
+          variant="cards"
+          label="روش ارسال"
+          value={shippingMethod}
+          onChange={setShippingMethod}
+          options={[
+            {
+              value: 'standard',
+              label: 'ارسال عادی',
+              description: '۳ تا ۵ روز کاری',
+              icon: Truck,
+              extra: <Toman amount={45000} />,
+            },
+            {
+              value: 'express',
+              label: 'ارسال سریع',
+              description: '۱ تا ۲ روز کاری',
+              icon: Zap,
+              extra: <Toman amount={95000} />,
+            },
+            {
+              value: 'pickup',
+              label: 'تحویل حضوری',
+              description: 'در حال حاضر در دسترس نیست',
+              icon: Store,
+              extra: 'رایگان',
+              disabled: true,
+            },
+          ]}
+        />
+        <RadioGroup
+          label="بازهٔ زمانی تحویل"
+          value={deliveryTime}
+          onChange={setDeliveryTime}
+          error={deliveryTime ? undefined : 'یک بازهٔ زمانی را انتخاب کنید.'}
+          options={[
+            { value: 'morning', label: 'صبح', description: '۹ تا ۱۳' },
+            { value: 'evening', label: 'عصر', description: '۱۴ تا ۱۹' },
+            { value: 'night', label: 'شب', description: '۱۹ تا ۲۲', disabled: true },
+          ]}
+        />
       </Sample>
 
       <Sample name="Checkbox">

@@ -1,15 +1,21 @@
-import { useId } from 'react'
+import type { LucideIcon } from 'lucide-react'
+import { useId, type ReactNode } from 'react'
 import styles from './RadioGroup.module.css'
 
 type RadioOption = {
   value: string
   label: string
   description?: string
+  icon?: LucideIcon
+  // Shown at the bottom of a card, such as a price.
+  extra?: ReactNode
   disabled?: boolean
 }
 
 type RadioGroupProps = {
   label: string
+  // Cards are for options with an icon and details, tiles for short ones such as a time.
+  variant?: 'tiles' | 'cards'
   name?: string
   options: RadioOption[]
   value?: string
@@ -22,6 +28,7 @@ type RadioGroupProps = {
 
 export function RadioGroup({
   label,
+  variant = 'tiles',
   name,
   options,
   value,
@@ -42,12 +49,10 @@ export function RadioGroup({
       className={`${styles.fieldset} ${className}`}
     >
       <legend className={styles.legend}>{label}</legend>
-      <div className={styles.options}>
-        {options.map((option) => (
-          <label
-            key={option.value}
-            className={`${styles.option} ${error ? styles.optionError : ''}`}
-          >
+      <div className={`${styles[variant]} ${error ? styles.withError : ''}`}>
+        {options.map(({ icon: Icon, ...option }) => (
+          <label key={option.value} className={styles.option}>
+            {Icon && <Icon size={20} aria-hidden="true" className={styles.icon} />}
             <input
               type="radio"
               name={radioName}
@@ -57,14 +62,12 @@ export function RadioGroup({
               disabled={disabled || option.disabled}
               aria-invalid={error ? true : undefined}
               onChange={() => onChange?.(option.value)}
-              className={styles.radio}
+              className={variant === 'cards' ? styles.radio : 'visually-hidden'}
             />
-            <span className={styles.text}>
-              <span className={styles.optionLabel}>{option.label}</span>
-              {option.description && (
-                <span className={styles.description}>{option.description}</span>
-              )}
-            </span>
+            {/* The spaces keep the texts apart for screen readers. */}
+            <span className={styles.label}>{option.label}</span>{' '}
+            {option.description && <span className={styles.description}>{option.description}</span>}{' '}
+            {option.extra && <span className={styles.extra}>{option.extra}</span>}
           </label>
         ))}
       </div>
