@@ -33,12 +33,6 @@ type DatePickerProps = {
   className?: string
 }
 
-function isOutOfBounds(date: JalaliDate, min: JalaliDate | null, max: JalaliDate | null) {
-  if (min && compareJalali(date, min) < 0) return true
-  if (max && compareJalali(date, max) > 0) return true
-  return false
-}
-
 export function DatePicker({
   label,
   value,
@@ -58,32 +52,40 @@ export function DatePicker({
 
   const containerRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const dayRefs = useRef<Map<string, HTMLButtonElement>>(new Map())
+  const focusedDayRef = useRef<HTMLButtonElement>(null)
 
   const selectedDate = useMemo(() => isoToJalali(value), [value])
   const minDate = useMemo(() => isoToJalali(min), [min])
   const maxDate = useMemo(() => isoToJalali(max), [max])
   const todayDate = useMemo(() => isoToJalali(getTodayIso())!, [])
 
-  const [isOpen, setIsOpen] = useState(false)
-  const [viewDate, setViewDate] = useState<JalaliDate>(() => selectedDate ?? todayDate)
-  const [focusedDate, setFocusedDate] = useState<JalaliDate>(() => selectedDate ?? todayDate)
+  function clampDate(date: JalaliDate) {
+    if (minDate && compareJalali(date, minDate) < 0) return minDate
+    if (maxDate && compareJalali(date, maxDate) > 0) return maxDate
+    return date
+  }
 
-  const monthLength = getJalaliMonthLength(viewDate.jy, viewDate.jm)
-  const firstWeekday = getPersianWeekday({ jy: viewDate.jy, jm: viewDate.jm, jd: 1 })
+  function isOutOfBounds(date: JalaliDate) {
+    return !isSameJalali(date, clampDate(date))
+  }
+
+  const [isOpen, setIsOpen] = useState(false)
+  const [cursor, moveFocus] = useState(selectedDate ?? todayDate)
+  // The displayed month follows the focused day, even if the allowed range changes.
+  const focusedDate = clampDate(cursor)
+  const { jy, jm } = focusedDate
+
+  const monthLength = getJalaliMonthLength(jy, jm)
+  const firstWeekday = getPersianWeekday({ jy, jm, jd: 1 })
+  const canGoBack = !minDate || compareJalali({ jy, jm, jd: 1 }, minDate) > 0
+  const canGoForward = !maxDate || compareJalali({ jy, jm, jd: monthLength }, maxDate) < 0
   const cells: (JalaliDate | null)[] = [
     ...Array.from({ length: firstWeekday }, () => null),
-    ...Array.from({ length: monthLength }, (_, index) => ({
-      jy: viewDate.jy,
-      jm: viewDate.jm,
-      jd: index + 1,
-    })),
+    ...Array.from({ length: monthLength }, (_, index) => ({ jy, jm, jd: index + 1 })),
   ]
 
   useEffect(() => {
-    if (!isOpen) return
-    const key = jalaliToIso(focusedDate)
-    dayRefs.current.get(key)?.focus()
+    if (isOpen) focusedDayRef.current?.focus()
   }, [isOpen, focusedDate])
 
   useEffect(() => {
@@ -101,9 +103,7 @@ export function DatePicker({
 
   function openCalendar() {
     if (disabled) return
-    const initial = selectedDate ?? todayDate
-    setViewDate(initial)
-    setFocusedDate(initial)
+    moveFocus(selectedDate ?? todayDate)
     setIsOpen(true)
   }
 
@@ -114,21 +114,15 @@ export function DatePicker({
     }
   }
 
-  function moveFocus(next: JalaliDate) {
-    setFocusedDate(next)
-    setViewDate({ jy: next.jy, jm: next.jm, jd: 1 })
-  }
-
   function selectDate(date: JalaliDate) {
-    if (isOutOfBounds(date, minDate, maxDate)) return
+    if (isOutOfBounds(date)) return
     onChange(jalaliToIso(date))
     closeCalendar(true)
   }
 
-  function shiftMonth(delta: number) {
-    const next = addJalaliMonths(viewDate, delta)
-    setViewDate(next)
-    setFocusedDate(next)
+  function shiftMonth(delta: -1 | 1) {
+    if (delta === -1 ? !canGoBack : !canGoForward) return
+    moveFocus(addJalaliMonths(focusedDate, delta))
   }
 
   function handleGridKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -178,7 +172,7 @@ export function DatePicker({
     }
   }
 
-  const isTodayDisabled = isOutOfBounds(todayDate, minDate, maxDate)
+  const isTodayDisabled = isOutOfBounds(todayDate)
 
   return (
     <Field id={fieldId} label={label} error={error}>
@@ -214,17 +208,17 @@ export function DatePicker({
               <button
                 type="button"
                 aria-label="ماه قبل"
+                disabled={!canGoBack}
                 onClick={() => shiftMonth(-1)}
                 className={styles.navButton}
               >
                 <ChevronRight size={18} aria-hidden="true" />
               </button>
-              <span className={styles.monthLabel}>
-                {formatJalaliMonthYear(viewDate.jy, viewDate.jm)}
-              </span>
+              <span className={styles.monthLabel}>{formatJalaliMonthYear(jy, jm)}</span>
               <button
                 type="button"
                 aria-label="ماه بعد"
+                disabled={!canGoForward}
                 onClick={() => shiftMonth(1)}
                 className={styles.navButton}
               >
@@ -250,15 +244,12 @@ export function DatePicker({
                 const isSelected = isSameJalali(cell, selectedDate)
                 const isToday = isSameJalali(cell, todayDate)
                 const isFocused = isSameJalali(cell, focusedDate)
-                const cellDisabled = isOutOfBounds(cell, minDate, maxDate)
+                const cellDisabled = isOutOfBounds(cell)
 
                 return (
                   <button
                     key={iso}
-                    ref={(node) => {
-                      if (node) dayRefs.current.set(iso, node)
-                      else dayRefs.current.delete(iso)
-                    }}
+                    ref={isFocused ? focusedDayRef : undefined}
                     type="button"
                     tabIndex={isFocused ? 0 : -1}
                     disabled={cellDisabled}
@@ -266,7 +257,7 @@ export function DatePicker({
                     aria-pressed={isSelected}
                     aria-label={formatJalaliDisplay(cell)}
                     onClick={() => selectDate(cell)}
-                    onFocus={() => setFocusedDate(cell)}
+                    onFocus={() => moveFocus(cell)}
                     className={`${styles.day} ${isSelected ? styles.selected : ''} ${isToday ? styles.today : ''}`}
                   >
                     {cell.jd.toLocaleString('fa-IR')}

@@ -31,7 +31,9 @@ export function Toast({
 }: ToastProps) {
   const Icon = icons[variant]
   const isUrgent = variant === 'warning' || variant === 'danger'
-  const [isPaused, setIsPaused] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
+  const isPaused = isHovered || isFocused
   const remainingRef = useRef(durationMs)
   const startedAtRef = useRef<number | null>(null)
 
@@ -61,10 +63,10 @@ export function Toast({
     <div
       role={isUrgent ? 'alert' : 'status'}
       aria-live={isUrgent ? 'assertive' : 'polite'}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={() => setIsPaused(false)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsFocused(true)}
+      onBlur={() => setIsFocused(false)}
       className={`${styles.toast} ${styles[variant]} ${className}`}
     >
       <Icon size={20} aria-hidden="true" className={styles.icon} />

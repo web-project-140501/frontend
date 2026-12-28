@@ -26,6 +26,13 @@
 .open {
   transform: translateX(0);
   visibility: visible;
+  /* Make the close button focusable immediately, before the slide finishes. */
+  transition-property: transform;
+}
+
+.sidebar :focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
 }
 
 .top {

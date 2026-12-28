@@ -76,6 +76,9 @@ export function Carousel({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    // Controls inside a slide handle their own arrow and editing keys.
+    if (event.target !== event.currentTarget) return
+
     if (event.key === 'ArrowRight') {
       event.preventDefault()
       goToSlide(safeIndex - 1)

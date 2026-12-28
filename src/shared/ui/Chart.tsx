@@ -31,10 +31,6 @@ const TICK_COUNT = 4
 
 const defaultFormatValue = (value: number) => value.toLocaleString('fa-IR')
 
-function formatTickValue(value: number, formatter: (val: number) => string) {
-  return formatter(Math.round(value))
-}
-
 export function Chart({
   title,
   data,
@@ -57,12 +53,14 @@ export function Chart({
 
   const values = data.map((item) => (Number.isFinite(item.value) ? Math.max(0, item.value) : 0))
   const rawMax = Math.max(...values, 0)
-  const scaleMax = rawMax > 0 ? rawMax : 1
+  // Scale both the plot and its labels by the same whole-number step.
+  const tickStep = Math.max(1, Math.ceil(rawMax / TICK_COUNT))
+  const scaleMax = tickStep * TICK_COUNT
 
   const ticks = Array.from({ length: TICK_COUNT + 1 }, (_, index) => {
     const ratio = index / TICK_COUNT
     return {
-      value: rawMax > 0 ? rawMax * ratio : ratio * 4,
+      value: index * tickStep,
       y: BASELINE_Y - PLOT_HEIGHT * ratio,
     }
   })
@@ -136,7 +134,7 @@ export function Chart({
                 direction="ltr"
                 className={styles.axisText}
               >
-                {rawMax > 0 ? formatTickValue(tick.value, formatValue) : formatValue(0)}
+                {formatValue(tick.value)}
               </text>
             </g>
           ))}

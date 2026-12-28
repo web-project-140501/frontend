@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import styles from './Sidebar.module.css'
 
@@ -29,6 +29,28 @@ function formatBadge(badge: string | number) {
   return typeof badge === 'number' ? badge.toLocaleString('fa-IR') : badge
 }
 
+function trapTab(event: KeyboardEvent, drawer: HTMLElement) {
+  // The header and footer can also contain controls.
+  const controls = drawer.querySelectorAll<HTMLElement>(
+    'a[href], button, input, select, textarea, [tabindex]',
+  )
+  const tabbable = Array.from(controls).filter(
+    (node) =>
+      node.tabIndex >= 0 &&
+      !node.matches(':disabled, [type="hidden"]') &&
+      !node.closest('[hidden], [inert]') &&
+      node.checkVisibility?.({ visibilityProperty: true }) !== false,
+  )
+  const first = tabbable[0]
+  const last = tabbable.at(-1)
+  const active = document.activeElement
+  if (active === drawer || !drawer.contains(active) || active === (event.shiftKey ? first : last)) {
+    event.preventDefault()
+    const target = event.shiftKey ? last : first
+    target?.focus()
+  }
+}
+
 export function Sidebar({
   title,
   label = 'منوی کناری',
@@ -39,34 +61,40 @@ export function Sidebar({
   footer,
   className = '',
 }: SidebarProps) {
+  const drawerRef = useRef<HTMLElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
-  const previousFocusRef = useRef<HTMLElement | null>(null)
-  const wasOpenRef = useRef(false)
+  const [desktop] = useState(() => window.matchMedia?.('(min-width: 40rem)'))
+  const [isDesktop, setIsDesktop] = useState(desktop?.matches ?? false)
+  const drawerOpen = open && !isDesktop && !!onOpenChange
 
   useEffect(() => {
-    if (open && !wasOpenRef.current) {
-      previousFocusRef.current =
-        document.activeElement instanceof HTMLElement ? document.activeElement : null
-      closeButtonRef.current?.focus()
-    } else if (!open && wasOpenRef.current) {
-      previousFocusRef.current?.focus()
-      previousFocusRef.current = null
+    if (!desktop) return
+    const update = () => setIsDesktop(desktop.matches)
+    desktop.addEventListener('change', update)
+    return () => desktop.removeEventListener('change', update)
+  }, [desktop])
+
+  useEffect(() => {
+    if (!drawerOpen) return
+    const opener = document.activeElement
+    closeButtonRef.current?.focus({ preventScroll: true })
+    return () => {
+      if (opener instanceof HTMLElement) opener.focus()
     }
-    wasOpenRef.current = open
-  }, [open])
+  }, [drawerOpen])
 
   useEffect(() => {
-    if (!open || !onOpenChange) return
+    if (!drawerOpen) return
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        onOpenChange?.(false)
-      }
+      if (event.defaultPrevented) return
+      if (event.key === 'Escape') onOpenChange?.(false)
+      if (event.key === 'Tab' && drawerRef.current) trapTab(event, drawerRef.current)
     }
 
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [open, onOpenChange])
+  }, [drawerOpen, onOpenChange])
 
   function handleItemSelect(item: SidebarItem) {
     if (item.disabled) return
@@ -76,11 +104,19 @@ export function Sidebar({
 
   return (
     <>
-      {open && onOpenChange && (
+      {drawerOpen && (
         <div aria-hidden="true" onClick={() => onOpenChange(false)} className={styles.backdrop} />
       )}
 
-      <aside className={`${styles.sidebar} ${open ? styles.open : ''} ${className}`}>
+      <aside
+        ref={drawerRef}
+        tabIndex={drawerOpen ? -1 : undefined}
+        inert={!isDesktop && !open}
+        role={drawerOpen ? 'dialog' : undefined}
+        aria-modal={drawerOpen || undefined}
+        aria-label={drawerOpen ? label : undefined}
+        className={`${styles.sidebar} ${open ? styles.open : ''} ${className}`}
+      >
         {(title || header || onOpenChange) && (
           <div className={styles.top}>
             <div className={styles.headerContent}>

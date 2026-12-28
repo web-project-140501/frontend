@@ -73,8 +73,18 @@
   cursor: pointer;
 }
 
-.navButton:hover {
+.navButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.navButton:hover:not(:disabled) {
   background: var(--color-secondary);
+}
+
+.popover button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 1px;
 }
 
 .weekdays,
