@@ -66,7 +66,7 @@ export function QuantityInput({
           }}
           className={styles.stepButton}
         >
-          <Plus size={18} aria-hidden="true" />
+          <Plus size={16} aria-hidden="true" />
         </button>
 
         <input
@@ -112,7 +112,7 @@ export function QuantityInput({
           }}
           className={styles.stepButton}
         >
-          <Minus size={18} aria-hidden="true" />
+          <Minus size={16} aria-hidden="true" />
         </button>
       </div>
     </Field>

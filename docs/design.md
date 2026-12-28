@@ -28,6 +28,8 @@ Calm and simple. New pages should look like the home page.
 - `src/index.css` holds only shared styles: colors, spacing, reset and base styles
 - Use its variables, such as `var(--color-primary)` and `var(--space-4)`, instead of typing
   values again
+- Button heights are `--control-small`, `--control-medium` (most buttons) and `--control-large`
+  (the header)
 - Each component has its own CSS Module next to it, used as `className={styles.button}`
 - Class names are camelCase: `.skipLink`
 - Text on the primary color uses `--color-on-primary`

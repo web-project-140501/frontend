@@ -37,8 +37,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.5rem;
-  min-height: 2.5rem;
+  min-width: var(--control-large);
+  min-height: var(--control-large);
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: 50%;

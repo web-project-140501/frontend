@@ -63,7 +63,7 @@ export function Pagination({
         onClick={() => selectPage(currentPage - 1)}
         className={styles.button}
       >
-        <ChevronRight size={18} aria-hidden="true" />
+        <ChevronRight size={16} aria-hidden="true" />
       </button>
 
       <span className={styles.summary}>
@@ -98,7 +98,7 @@ export function Pagination({
         onClick={() => selectPage(currentPage + 1)}
         className={styles.button}
       >
-        <ChevronLeft size={18} aria-hidden="true" />
+        <ChevronLeft size={16} aria-hidden="true" />
       </button>
     </nav>
   )

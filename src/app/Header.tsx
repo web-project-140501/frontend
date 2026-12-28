@@ -49,11 +49,11 @@ export function Header() {
         <div className={styles.actions}>
           {user ? (
             <NavLink to="/account" aria-label="حساب من" title="حساب من" className={styles.link}>
-              <UserRound size={24} aria-hidden="true" />
+              <UserRound size={20} aria-hidden="true" />
             </NavLink>
           ) : (
             <NavLink to="/login" className={`${styles.link} ${styles.loginLink}`}>
-              <LogIn size={24} aria-hidden="true" className={styles.loginIcon} />
+              <LogIn size={20} aria-hidden="true" className={styles.loginIcon} />
               ورود
             </NavLink>
           )}

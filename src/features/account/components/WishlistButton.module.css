@@ -2,8 +2,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: var(--control-medium);
+  height: var(--control-medium);
   padding: 0;
   border: none;
   border-radius: var(--radius-control);

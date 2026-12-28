@@ -59,8 +59,8 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  min-width: 2.25rem;
-  min-height: 2.25rem;
+  min-width: var(--control-medium);
+  min-height: var(--control-medium);
   padding: 0;
   border: none;
   border-radius: var(--radius-control);

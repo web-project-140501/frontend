@@ -35,6 +35,11 @@
   --space-8: 2rem;
   --space-16: 4rem;
 
+  /* Heights of buttons: page numbers and small icons, most buttons, and the header. */
+  --control-small: 2rem;
+  --control-medium: 2.25rem;
+  --control-large: 2.5rem;
+
   --radius-control: 0.5rem;
   --radius-card: 0.75rem;
   --page-width: 72rem;
