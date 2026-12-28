@@ -16,3 +16,17 @@ test('returns the product details the cart page needs', async () => {
     }),
   ])
 })
+
+test('stops adding a product when its stock is reached', async () => {
+  await addToCart('lamp-1')
+  await addToCart('lamp-1')
+  await addToCart('lamp-1')
+
+  expect(await getCart()).toEqual([expect.objectContaining({ variant_id: 'lamp-1', quantity: 2 })])
+})
+
+test('does not add an unavailable product', async () => {
+  await addToCart('coffee-maker-1')
+
+  expect(await getCart()).toEqual([])
+})

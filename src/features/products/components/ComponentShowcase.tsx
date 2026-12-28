@@ -1,6 +1,5 @@
 import { LayoutDashboard, Menu, Package, Settings, ShoppingBag } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { useCart } from '@/features/cart/api/useCart'
 import { Alert } from '@/shared/ui/Alert'
 import { Avatar } from '@/shared/ui/Avatar'
 import { Badge } from '@/shared/ui/Badge'
@@ -30,6 +29,7 @@ import { Spinner } from '@/shared/ui/Spinner'
 import { Table } from '@/shared/ui/Table'
 import { Textarea } from '@/shared/ui/Textarea'
 import { Timeline } from '@/shared/ui/Timeline'
+import { Toman } from '@/shared/ui/Toman'
 import { ToastProvider } from '@/shared/ui/Toast'
 import { useToast } from '@/shared/ui/useToast'
 import styles from './ComponentShowcase.module.css'
@@ -136,7 +136,6 @@ export function ComponentShowcase() {
   const [deliveryDate, setDeliveryDate] = useState('2026-12-27')
   const [shipDate, setShipDate] = useState('')
   const products = useProducts({ page_size: 4 })
-  const { getQuantity, addToCart } = useCart()
 
   return (
     <div className={styles.showcase}>
@@ -204,7 +203,7 @@ export function ComponentShowcase() {
 
       <Sample name="Alert">
         <Alert title="ارسال رایگان">
-          برای سفارش‌های بالای ۱٬۰۰۰٬۰۰۰ تومان، ارسال عادی رایگان است.
+          برای سفارش‌های بالای <Toman amount={1000000} />، ارسال عادی رایگان است.
         </Alert>
         <Alert variant="success" title="سفارش ثبت شد">
           کد پیگیری شما ۱۰۰۴۲ است و از بخش سفارش‌ها قابل مشاهده خواهد بود.
@@ -472,7 +471,9 @@ export function ComponentShowcase() {
         <div className={styles.fields}>
           <Card as="section" aria-labelledby="sample-card-info">
             <h3 id="sample-card-info">خلاصهٔ سفارش</h3>
-            <p>ارسال عادی برای سفارش‌های بالای ۱٬۰۰۰٬۰۰۰ تومان رایگان است.</p>
+            <p>
+              ارسال عادی برای سفارش‌های بالای <Toman amount={1000000} /> رایگان است.
+            </p>
             <div className={styles.row} style={{ marginBlockStart: 'var(--space-4)' }}>
               <Button variant="secondary">مشاهدهٔ جزئیات</Button>
             </div>
@@ -489,7 +490,9 @@ export function ComponentShowcase() {
           <tr>
             <td>۱۰۰۱</td>
             <td>۵ دی</td>
-            <td>۳۹۰٬۰۰۰ تومان</td>
+            <td>
+              <Toman amount={390000} />
+            </td>
             <td>
               <Badge variant="success">تحویل شد</Badge>
             </td>
@@ -497,7 +500,9 @@ export function ComponentShowcase() {
           <tr>
             <td>۱۰۰۲</td>
             <td>۶ دی</td>
-            <td>۴٬۲۵۰٬۰۰۰ تومان</td>
+            <td>
+              <Toman amount={4250000} />
+            </td>
             <td>
               <Badge variant="warning">در انتظار</Badge>
             </td>
@@ -581,7 +586,7 @@ export function ComponentShowcase() {
         <ul className={styles.products}>
           {products.data?.results.map((product) => (
             <li key={product.id}>
-              <ProductCard product={product} getQuantity={getQuantity} onAddToCart={addToCart} />
+              <ProductCard product={product} />
             </li>
           ))}
         </ul>
@@ -624,7 +629,9 @@ export function ComponentShowcase() {
               <p>سفارش‌ها پس از تأیید پرداخت در بازهٔ ۱ تا ۵ روز کاری ارسال می‌شوند.</p>
               <p>تا ۷ روز پس از تحویل می‌توانید درخواست مرجوعی خود را ثبت کنید.</p>
               <p>کالا باید در بسته‌بندی اصلی و بدون آسیب‌دیدگی فیزیکی تحویل داده شود.</p>
-              <p>هزینهٔ ارسال برای سفارش‌های بالای ۱٬۰۰۰٬۰۰۰ تومان رایگان است.</p>
+              <p>
+                هزینهٔ ارسال برای سفارش‌های بالای <Toman amount={1000000} /> رایگان است.
+              </p>
               <p>در صورت بروز هرگونه مشکل می‌توانید از بخش پشتیبانی تیکت ثبت کنید.</p>
             </div>
           </Dialog>

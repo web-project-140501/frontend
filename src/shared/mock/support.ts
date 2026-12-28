@@ -17,6 +17,33 @@ export const mockReviews: Review[] = [
     text: 'خوش‌دست و محکم است، ولی رنگش کمی با عکس فرق دارد.',
     created_at: '2026-12-18T10:00:00Z',
   },
+  {
+    id: 'review-2',
+    product_id: 'cmf-buds',
+    user_id: 'customer-1',
+    user_name: 'نگار صالحی',
+    rating: 5,
+    text: 'صدای خوبی دارد و راحت در گوش می‌ماند.',
+    created_at: '2026-12-20T10:00:00Z',
+  },
+  {
+    id: 'review-3',
+    product_id: 'poco-m7',
+    user_id: 'customer-1',
+    user_name: 'نگار صالحی',
+    rating: 4,
+    text: 'صفحهٔ بزرگ و باتری خوبی دارد، ولی کمی سنگین است.',
+    created_at: '2026-12-21T10:00:00Z',
+  },
+  {
+    id: 'review-4',
+    product_id: 'bynet-hoodie',
+    user_id: 'customer-1',
+    user_name: 'نگار صالحی',
+    rating: 3,
+    text: 'گرم است، ولی یک سایز بزرگ‌تر از انتظارم بود.',
+    created_at: '2026-12-22T10:00:00Z',
+  },
 ]
 
 // The second question has no answer yet.

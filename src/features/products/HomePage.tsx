@@ -1,4 +1,3 @@
-import { useCart } from '@/features/cart/api/useCart'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Spinner } from '@/shared/ui/Spinner'
@@ -12,7 +11,6 @@ export function HomePage() {
   const suggested = useProducts({ is_suggested: true, page_size: productsPerSection })
   const newest = useProducts({ ordering: '-created_at', page_size: productsPerSection })
   const discounted = useProducts({ has_discount: true, page_size: productsPerSection })
-  const { getQuantity, addToCart } = useCart()
 
   const sections = [
     { id: 'suggested', title: 'پیشنهاد بلوما', query: suggested },
@@ -39,7 +37,7 @@ export function HomePage() {
           <ul className={styles.products}>
             {query.data?.results.map((product) => (
               <li key={product.id}>
-                <ProductCard product={product} getQuantity={getQuantity} onAddToCart={addToCart} />
+                <ProductCard product={product} />
               </li>
             ))}
           </ul>

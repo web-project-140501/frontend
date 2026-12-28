@@ -1,37 +1,33 @@
-import { ShoppingCart } from 'lucide-react'
+import { Star } from 'lucide-react'
 import { Link } from 'react-router'
 import type { Product } from '@/shared/types/models'
 import { Badge } from '@/shared/ui/Badge'
-import { Button } from '@/shared/ui/Button'
-import { ButtonLink } from '@/shared/ui/ButtonLink'
+import { WishlistButton } from '@/features/account/components/WishlistButton'
 import { getDiscountPercent, getMainVariant } from '@/features/products/utils/mainVariant'
 import { Price } from './Price'
+import { ProductColors } from './ProductColors'
 import styles from './ProductCard.module.css'
 
 type ProductCardProps = {
   product: Product
-  getQuantity: (variantId: string) => number
-  onAddToCart: (variantId: string) => void
 }
 
-export function ProductCard({ product, getQuantity, onAddToCart }: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
   const variant = getMainVariant(product)
   const isAvailable = variant.stock > 0
-  const hasReachedStock = isAvailable && getQuantity(variant.id) >= variant.stock
-  let actionLabel = 'افزودن به سبد'
-  if (!isAvailable) actionLabel = 'ناموجود'
-  else if (hasReachedStock) actionLabel = 'حداکثر موجودی'
-  const discount = getDiscountPercent(variant)
+  const hasDiscount = getDiscountPercent(variant) > 0
+  const rating = product.rating?.toLocaleString('fa-IR', { maximumFractionDigits: 1 })
 
   return (
     <article className={styles.card}>
       <div className={styles.media}>
         <img src={product.images[0]} alt="" width={400} height={400} className={styles.image} />
         <div className={styles.badges}>
-          {discount > 0 && (
-            <Badge variant="accent">{discount.toLocaleString('fa-IR')}٪ تخفیف</Badge>
-          )}
+          {hasDiscount && <Badge variant="accent">فروش ویژه</Badge>}
           {!isAvailable && <Badge>ناموجود</Badge>}
+        </div>
+        <div className={styles.colors}>
+          <ProductColors colors={product.colors} />
         </div>
       </div>
       <div className={styles.content}>
@@ -40,29 +36,26 @@ export function ProductCard({ product, getQuantity, onAddToCart }: ProductCardPr
             {product.title}
           </Link>
         </h3>
-        <p className={styles.seller}>{product.seller_name}</p>
+        <div className={styles.details}>
+          <p className={styles.seller}>{product.seller_name}</p>
+          {rating && (
+            <span
+              role="img"
+              aria-label={`امتیاز ${rating} از ۵، از ${product.review_count.toLocaleString('fa-IR')} نظر`}
+              className={styles.rating}
+            >
+              {rating}
+              <Star size={16} aria-hidden="true" className={styles.star} />
+            </span>
+          )}
+        </div>
         <Price amount={variant.price} originalAmount={variant.original_price} />
-        {isAvailable && product.variants.length > 1 ? (
-          <ButtonLink
-            to={`/products/${product.id}`}
-            variant="secondary"
-            aria-label={`انتخاب مدل: ${product.title}`}
-            className={styles.action}
-          >
-            انتخاب مدل
-          </ButtonLink>
-        ) : (
-          <Button
-            disabled={!isAvailable || hasReachedStock}
-            onClick={() => onAddToCart(variant.id)}
-            aria-label={`${actionLabel}: ${product.title}`}
-            className={styles.action}
-          >
-            <ShoppingCart size={18} aria-hidden="true" />
-            {actionLabel}
-          </Button>
-        )}
       </div>
+      <WishlistButton
+        productId={product.id}
+        productTitle={product.title}
+        className={styles.wishlist}
+      />
     </article>
   )
 }

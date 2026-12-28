@@ -10,6 +10,10 @@ export const testProducts: Product[] = [
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
     images: ['/product-placeholder.svg'],
+    colors: [
+      { name: 'مشکی', hex: '#000000' },
+      { name: 'سفید', hex: '#ffffff' },
+    ],
     variants: [
       {
         id: 'headphone-1',
@@ -26,6 +30,8 @@ export const testProducts: Product[] = [
         stock: 2,
       },
     ],
+    rating: 4.5,
+    review_count: 1,
     is_suggested: true,
     created_at: '2026-11-02T08:00:00Z',
   },
@@ -37,6 +43,7 @@ export const testProducts: Product[] = [
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
     images: ['/product-placeholder.svg'],
+    colors: [],
     variants: [
       {
         id: 'phone-1',
@@ -60,6 +67,8 @@ export const testProducts: Product[] = [
         stock: 0,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-11-10T08:00:00Z',
   },
@@ -71,6 +80,7 @@ export const testProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: ['/product-placeholder.svg'],
+    colors: [],
     variants: [
       {
         id: 'tshirt-1',
@@ -94,6 +104,8 @@ export const testProducts: Product[] = [
         stock: 0,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: true,
     created_at: '2026-10-15T08:00:00Z',
   },
@@ -105,6 +117,7 @@ export const testProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: ['/product-placeholder.svg'],
+    colors: [],
     variants: [
       {
         id: 'mugs-1',
@@ -114,6 +127,8 @@ export const testProducts: Product[] = [
         stock: 12,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: true,
     created_at: '2026-10-20T08:00:00Z',
   },
@@ -125,6 +140,7 @@ export const testProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: ['/product-placeholder.svg'],
+    colors: [],
     variants: [
       {
         id: 'coffee-maker-1',
@@ -134,6 +150,8 @@ export const testProducts: Product[] = [
         stock: 0,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: true,
     created_at: '2026-10-12T08:00:00Z',
   },
@@ -145,6 +163,7 @@ export const testProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: ['/product-placeholder.svg'],
+    colors: [],
     variants: [
       {
         id: 'hoodie-1',
@@ -168,6 +187,8 @@ export const testProducts: Product[] = [
         stock: 4,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-12-18T08:00:00Z',
   },
@@ -179,6 +200,7 @@ export const testProducts: Product[] = [
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
     images: ['/product-placeholder.svg'],
+    colors: [],
     variants: [
       {
         id: 'charger-1',
@@ -188,6 +210,8 @@ export const testProducts: Product[] = [
         stock: 20,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-12-20T08:00:00Z',
   },
@@ -199,6 +223,7 @@ export const testProducts: Product[] = [
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
     images: ['/product-placeholder.svg'],
+    colors: [],
     variants: [
       {
         id: 'powerbank-1',
@@ -208,6 +233,8 @@ export const testProducts: Product[] = [
         stock: 9,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-12-15T08:00:00Z',
   },
@@ -219,6 +246,7 @@ export const testProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: ['/product-placeholder.svg'],
+    colors: [],
     variants: [
       {
         id: 'lamp-1',
@@ -228,6 +256,8 @@ export const testProducts: Product[] = [
         stock: 2,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-12-22T08:00:00Z',
   },
@@ -239,6 +269,7 @@ export const testProducts: Product[] = [
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
     images: ['/product-placeholder.svg'],
+    colors: [],
     variants: [
       {
         id: 'speaker-1',
@@ -248,6 +279,8 @@ export const testProducts: Product[] = [
         stock: 6,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-09-30T08:00:00Z',
   },
@@ -259,6 +292,7 @@ export const testProducts: Product[] = [
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
     images: ['/product-placeholder.svg'],
+    colors: [],
     variants: [
       {
         id: 'earbuds-1',
@@ -268,6 +302,8 @@ export const testProducts: Product[] = [
         stock: 8,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-10-05T08:00:00Z',
   },
@@ -279,6 +315,7 @@ export const testProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: ['/product-placeholder.svg'],
+    colors: [],
     variants: [
       {
         id: 'shoes-1',
@@ -302,6 +339,8 @@ export const testProducts: Product[] = [
         stock: 2,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-09-12T08:00:00Z',
   },

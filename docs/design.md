@@ -13,8 +13,11 @@ Calm and simple. New pages should look like the home page.
 - **Status colors**: green for success, yellow for warnings, red for errors and deleting
 - **Header**: a white bar with the logo, search, account and cart, and a turquoise menu under
   it. It stays at the top, and the menu hides when scrolling down
-- **Product card**: white with a thin border and round corners. It has a picture, badges, title,
-  seller, price and one button
+- **Product card**: white with a thin border and round corners. It has a picture, its colors as
+  overlapping circles, title, seller, rating, and the price on the left with a discount badge.
+  Discounted products also have a «فروش ویژه» badge on the picture. The whole card opens the
+  product page. Its only button is a heart for the wishlist, which appears on hover, and always
+  shows on touch screens and for saved products
 - **Tables**: white with round corners and thin lines between the rows
 - **Seller and admin panels**, not built yet: a side menu, then a title and a table or form
 
@@ -41,6 +44,8 @@ Calm and simple. New pages should look like the home page.
 
 - All assets, including the mock images: `public/`
 - Font: Vazirmatn, the regular version, not Soft, stored in `public/fonts`
+- Money: `<Toman amount={390000} />` shows the amount with the toman symbol. Do not type «تومان»,
+  except where only text works, such as an `aria-label`
 - Icons: `lucide-react`. An icon without text needs an `aria-label`
 
 ## Behaviour
@@ -50,8 +55,7 @@ Calm and simple. New pages should look like the home page.
 - A guest can add to the cart, but must sign in to check out, like in real shops.
 - After sign-in, the guest cart is added to the customer's cart, up to the stock,
   and then cleared.
-- A product with several variants opens its page to choose one. It is not added
-  from the card.
+- Products are added to the cart from their own page, not from the card.
 - Destructive actions need a confirmation dialog.
 - Every admin change needs a short reason and is saved in the history.
 - Error messages say what happened and what to do next, near the related field.
@@ -82,6 +86,7 @@ Some are built and some will be built progressively.
 - [x] Pagination
 - [x] Timeline
 - [x] Rating
+- [x] Toman
 - [x] Checkbox (optional)
 - [x] Dialog (optional)
 - [ ] Tabs (optional)

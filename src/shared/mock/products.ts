@@ -12,6 +12,25 @@ function getPhotos(productId: string, count: number) {
   return Array.from({ length: count }, (_, i) => `/product-images/${productId}/${i + 1}.webp`)
 }
 
+const colors = {
+  black: { name: 'مشکی', hex: '#1c1c1e' },
+  white: { name: 'سفید', hex: '#ffffff' },
+  silver: { name: 'نقره‌ای', hex: '#c4c7cc' },
+  gray: { name: 'خاکستری', hex: '#8b8f96' },
+  smoke: { name: 'طوسی', hex: '#7d828a' },
+  lightGray: { name: 'طوسی روشن', hex: '#b9bdc3' },
+  darkGray: { name: 'طوسی تیره', hex: '#4a4e55' },
+  cream: { name: 'کرم', hex: '#e8dcc4' },
+  blue: { name: 'آبی', hex: '#2f6fd0' },
+  lightBlue: { name: 'آبی روشن', hex: '#a9cbea' },
+  navy: { name: 'سرمه‌ای', hex: '#1f2f56' },
+  teal: { name: 'سبز کله غازی', hex: '#0f5c5e' },
+  green: { name: 'سبز', hex: '#7fb08a' },
+  darkGreen: { name: 'سبز تیره', hex: '#23493a' },
+  pink: { name: 'صورتی', hex: '#f0a6bd' },
+  lilac: { name: 'یاسی', hex: '#c5b5e0' },
+}
+
 // Samples with the names, prices and photos of real products. The stock is made up.
 export const mockProducts: Product[] = [
   {
@@ -22,6 +41,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
     images: getPhotos('poco-m7', 16),
+    colors: [colors.black, colors.blue, colors.silver],
     variants: [
       {
         id: 'poco-m7-1',
@@ -45,6 +65,8 @@ export const mockProducts: Product[] = [
         stock: 12,
       },
     ],
+    rating: 4,
+    review_count: 1,
     is_suggested: true,
     created_at: '2026-12-27T09:00:00Z',
   },
@@ -56,6 +78,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: getPhotos('bynet-hoodie', 17),
+    colors: [colors.navy, colors.lightGray],
     variants: [
       {
         id: 'bynet-hoodie-1',
@@ -100,6 +123,8 @@ export const mockProducts: Product[] = [
         stock: 8,
       },
     ],
+    rating: 3,
+    review_count: 1,
     is_suggested: true,
     created_at: '2026-12-18T08:00:00Z',
   },
@@ -111,6 +136,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
     images: getPhotos('cmf-buds', 13),
+    colors: [colors.white, colors.navy, colors.gray],
     variants: [
       {
         id: 'cmf-buds-1',
@@ -134,6 +160,8 @@ export const mockProducts: Product[] = [
         stock: 5,
       },
     ],
+    rating: 5,
+    review_count: 1,
     is_suggested: true,
     created_at: '2026-11-02T08:00:00Z',
   },
@@ -145,6 +173,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: getPhotos('lucky-mug', 20),
+    colors: [],
     variants: [
       {
         id: 'lucky-mug-1',
@@ -154,6 +183,8 @@ export const mockProducts: Product[] = [
         stock: 7,
       },
     ],
+    rating: 4,
+    review_count: 1,
     is_suggested: true,
     created_at: '2026-10-20T08:00:00Z',
   },
@@ -165,6 +196,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: getPhotos('humtto-shoes', 24),
+    colors: [colors.black, colors.smoke, colors.cream],
     variants: [
       {
         id: 'humtto-shoes-1',
@@ -202,6 +234,8 @@ export const mockProducts: Product[] = [
         stock: 12,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-12-25T10:00:00Z',
   },
@@ -213,6 +247,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
     images: getPhotos('jbl-go-5', 18),
+    colors: [colors.blue, colors.pink, colors.black, colors.navy],
     variants: [
       {
         id: 'jbl-go-5-1',
@@ -243,6 +278,8 @@ export const mockProducts: Product[] = [
         stock: 12,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-09-30T08:00:00Z',
   },
@@ -254,6 +291,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: getPhotos('classic-shirt', 21),
+    colors: [colors.lightBlue, colors.navy],
     variants: [
       {
         id: 'classic-shirt-1',
@@ -298,6 +336,8 @@ export const mockProducts: Product[] = [
         stock: 2,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-12-25T08:00:00Z',
   },
@@ -309,6 +349,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
     images: getPhotos('galaxy-a07', 24),
+    colors: [colors.lilac, colors.green, colors.black],
     variants: [
       {
         id: 'galaxy-a07-1',
@@ -332,6 +373,8 @@ export const mockProducts: Product[] = [
         stock: 0,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-12-24T10:00:00Z',
   },
@@ -343,6 +386,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: getPhotos('oversize-tshirt', 10),
+    colors: [colors.lightBlue, colors.teal],
     variants: [
       {
         id: 'oversize-tshirt-1',
@@ -387,6 +431,8 @@ export const mockProducts: Product[] = [
         stock: 3,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-12-24T09:00:00Z',
   },
@@ -398,6 +444,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
     images: getPhotos('anker-r50i', 18),
+    colors: [colors.black, colors.darkGreen, colors.green, colors.pink],
     variants: [
       {
         id: 'anker-r50i-1',
@@ -428,6 +475,8 @@ export const mockProducts: Product[] = [
         stock: 8,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-10-05T08:00:00Z',
   },
@@ -439,6 +488,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: getPhotos('women-hoodie', 11),
+    colors: [colors.teal, colors.navy],
     variants: [
       {
         id: 'women-hoodie-1',
@@ -483,6 +533,8 @@ export const mockProducts: Product[] = [
         stock: 0,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-12-23T10:00:00Z',
   },
@@ -494,6 +546,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-digino',
     seller_name: 'دیجینو',
     images: getPhotos('xiaomi-powerbank', 14),
+    colors: [colors.cream],
     variants: [
       {
         id: 'xiaomi-powerbank-1',
@@ -503,6 +556,8 @@ export const mockProducts: Product[] = [
         stock: 7,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-10-12T08:00:00Z',
   },
@@ -514,6 +569,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: getPhotos('straight-jeans', 21),
+    colors: [colors.lightGray, colors.darkGray],
     variants: [
       {
         id: 'straight-jeans-1',
@@ -558,6 +614,8 @@ export const mockProducts: Product[] = [
         stock: 2,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-12-23T08:00:00Z',
   },
@@ -569,6 +627,7 @@ export const mockProducts: Product[] = [
     seller_id: 'seller-ava',
     seller_name: 'فروشگاه آوا',
     images: getPhotos('clay-mug', 10),
+    colors: [colors.black],
     variants: [
       {
         id: 'clay-mug-1',
@@ -578,6 +637,8 @@ export const mockProducts: Product[] = [
         stock: 0,
       },
     ],
+    rating: null,
+    review_count: 0,
     is_suggested: false,
     created_at: '2026-12-22T09:00:00Z',
   },

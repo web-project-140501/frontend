@@ -1,4 +1,3 @@
-import { useCart } from '@/features/cart/api/useCart'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Spinner } from '@/shared/ui/Spinner'
@@ -11,7 +10,6 @@ const allProducts = { page_size: 1000 }
 
 export function ProductListPage() {
   const { data, isPending, isError, refetch } = useProducts(allProducts)
-  const { getQuantity, addToCart } = useCart()
 
   return (
     <div className={styles.page}>
@@ -24,7 +22,7 @@ export function ProductListPage() {
       <ul className={styles.products}>
         {data?.results.map((product) => (
           <li key={product.id}>
-            <ProductCard product={product} getQuantity={getQuantity} onAddToCart={addToCart} />
+            <ProductCard product={product} />
           </li>
         ))}
       </ul>
