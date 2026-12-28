@@ -1,4 +1,4 @@
-import { LayoutDashboard, Menu, Package, Settings, ShoppingBag } from 'lucide-react'
+import { ArrowLeft, LayoutDashboard, Menu, Package, Settings, ShoppingBag } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Alert } from '@/shared/ui/Alert'
 import { Avatar } from '@/shared/ui/Avatar'
@@ -145,6 +145,17 @@ export function ComponentShowcase() {
           <Button variant="secondary">انصراف</Button>
           <Button variant="danger">حذف</Button>
           <Button disabled>غیرفعال</Button>
+        </div>
+        {/* The arrow says that the button goes to another step or page. */}
+        <div className={styles.row}>
+          <Button>
+            <ArrowLeft size={16} aria-hidden="true" />
+            ورود
+          </Button>
+          <Button variant="secondary">
+            <ArrowLeft size={16} aria-hidden="true" />
+            ادامهٔ خرید
+          </Button>
         </div>
       </Sample>
 
