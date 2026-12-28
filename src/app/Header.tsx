@@ -68,9 +68,9 @@ export function Header() {
             </NavLink>
           </li>
           <li>
-            <Link to="/#new" className={styles.navigationLink}>
+            <NavLink to="/showcase" className={styles.navigationLink}>
               تازه‌ها
-            </Link>
+            </NavLink>
           </li>
           <li>
             <Link to="/#discounted" className={styles.navigationLink}>
