@@ -1,0 +1,92 @@
+.panel {
+  max-inline-size: 28rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.panel > img {
+  margin: 0 auto var(--space-3);
+}
+.panel h1 {
+  font-size: 1.5rem;
+}
+.hint {
+  margin-block: var(--space-2) var(--space-4);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+.panel form {
+  display: grid;
+  gap: var(--space-3);
+  text-align: start;
+}
+.panel a {
+  color: var(--color-primary-hover);
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+.panel :is(button, a):focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+.panel button[type='submit'] {
+  min-block-size: 2.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.password {
+  position: relative;
+}
+.password input {
+  padding-inline-end: 3rem;
+}
+.password input::placeholder {
+  text-align: end;
+}
+.password button {
+  position: absolute;
+  inset-block-start: 0.8125rem;
+  inset-inline-start: var(--space-1);
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-control);
+  inline-size: var(--control-large);
+  block-size: var(--control-large);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.password button:hover {
+  background: var(--color-background);
+}
+.recovery {
+  justify-self: start;
+  font-size: 0.875rem;
+}
+.switchMode {
+  margin-block-start: var(--space-4);
+  font-size: 0.9375rem;
+}
+.demos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-block-start: var(--space-6);
+  border-block-start: 1px solid var(--color-border);
+}
+.demos p {
+  grid-column: 1/-1;
+  margin-block: var(--space-4) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+.demos button {
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-1);
+}
+@media (max-width: 25rem) {
+  .demos button {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+}
