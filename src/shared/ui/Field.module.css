@@ -84,7 +84,6 @@
   padding-block: var(--space-3);
   overflow-y: auto;
   resize: none;
-  scrollbar-width: thin;
 }
 
 .select {
@@ -106,6 +105,91 @@
   pointer-events: none;
 }
 
+/* The open list. Browsers that cannot style it yet show their own list. */
+@supports (appearance: base-select) {
+  .select > .input,
+  .select > .input::picker(select) {
+    appearance: base-select;
+  }
+
+  .select > .input {
+    align-items: center;
+  }
+
+  .select > .input::picker-icon {
+    display: none;
+  }
+
+  .select > .input::picker(select) {
+    max-block-size: 16rem;
+    margin-block: var(--space-1);
+    padding: var(--space-1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: 0 0.5rem 1.5rem -0.5rem rgb(0 0 0 / 18%);
+    color: var(--color-text);
+    opacity: 0;
+    transform: translateY(-0.25rem);
+    transition:
+      opacity 150ms ease-out,
+      transform 150ms ease-out,
+      overlay 150ms allow-discrete,
+      display 150ms allow-discrete;
+  }
+
+  .select > .input:open::picker(select) {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Where the opening animation starts from. */
+  @starting-style {
+    .select > .input:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-0.25rem);
+    }
+  }
+
+  .select option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--control-small);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+  }
+
+  .select option:is(:hover, :focus-visible) {
+    outline: none;
+    background: var(--color-surface-muted);
+  }
+
+  .select option:checked {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .select option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* The check mark goes after the text. */
+  .select option::checkmark {
+    order: 1;
+  }
+
+  .selectIcon {
+    transition: transform 150ms;
+  }
+
+  .select > .input:open + .selectIcon {
+    transform: rotate(180deg);
+  }
+}
+
 .error {
   color: var(--color-danger);
   font-size: 0.8125rem;
@@ -119,7 +203,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .input {
+  .input,
+  .select > .input::picker(select),
+  .selectIcon {
     transition: none;
   }
 }
