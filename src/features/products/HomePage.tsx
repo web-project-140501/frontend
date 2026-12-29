@@ -1,5 +1,5 @@
 import { ArrowLeft, BadgePercent, Clock3, Sparkles, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import type { Category, Product } from '@/shared/types/models'
 import { Button } from '@/shared/ui/Button'
@@ -100,12 +100,27 @@ function Storefront() {
 }
 
 function Collection({ category }: { category: Category }) {
-  const [limit, setLimit] = useState(8)
-  const products = useProducts({
-    category_id: category.id,
-    ordering: '-created_at',
-    page_size: limit,
-  })
+  const [params, setParams] = useSearchParams()
+  const requested = Number(params.get('page'))
+  const page = Number.isSafeInteger(requested) && requested > 0 ? requested : 1
+  const limit = page * 8
+  const products = useProducts(
+    {
+      category_id: category.id,
+      ordering: '-created_at',
+      page_size: limit,
+    },
+    { keepResults: true },
+  )
+  function showMore() {
+    setParams(
+      { category: category.id, page: String(page + 1) },
+      {
+        replace: true,
+        preventScrollReset: true,
+      },
+    )
+  }
   return (
     <section aria-labelledby="collection" className={styles.section}>
       <div className={styles.heading}>
@@ -124,9 +139,9 @@ function Collection({ category }: { category: Category }) {
       ) : (
         <>
           <Grid products={products.data.results} />
-          {products.data.count > limit && (
-            <Button variant="secondary" onClick={() => setLimit(limit + 8)}>
-              کالاهای بیشتر
+          {(products.isPlaceholderData || products.data.count > limit) && (
+            <Button variant="secondary" disabled={products.isPlaceholderData} onClick={showMore}>
+              {products.isPlaceholderData ? 'در حال بارگذاری…' : 'کالاهای بیشتر'}
             </Button>
           )}
         </>

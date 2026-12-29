@@ -86,6 +86,23 @@ test('keeps a way out of an empty category', async () => {
   expect(screen.getByRole('link', { name: 'بازگشت به ویترین' })).toBeInTheDocument()
 })
 
+test('restores expanded categories and starts other categories on the first page', async () => {
+  const user = userEvent.setup()
+  const products = testProducts.slice(0, 10)
+  writeStorage('products', [
+    ...products.map((item) => ({ ...item, category_id: 'audio' })),
+    ...products.map((item) => ({ ...item, id: 'home-' + item.id, category_id: 'home' })),
+  ])
+  renderApp('/?category=audio&page=2')
+  const audio = await screen.findByRole('region', { name: 'صوتی' })
+  expect(await within(audio).findAllByRole('article')).toHaveLength(10)
+  await user.click(screen.getByRole('link', { name: 'لوازم خانه' }))
+  const home = await screen.findByRole('region', { name: 'لوازم خانه' })
+  expect(await within(home).findAllByRole('article')).toHaveLength(8)
+  await user.click(within(home).getByRole('button', { name: 'کالاهای بیشتر' }))
+  await waitFor(() => expect(within(home).getAllByRole('article')).toHaveLength(10))
+})
+
 test('shows an empty shop when there are no products', async () => {
   writeStorage('products', [])
   renderApp()

@@ -1,9 +1,13 @@
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { getCategories, getProduct, getProducts, type ProductFilters } from './productsApi'
 
 // Invalidating ['products'] refreshes both lists and product details.
-export function useProducts(filters: ProductFilters = {}) {
-  return useQuery({ queryKey: ['products', filters], queryFn: () => getProducts(filters) })
+export function useProducts(filters: ProductFilters = {}, { keepResults = false } = {}) {
+  return useQuery({
+    queryKey: ['products', filters],
+    queryFn: () => getProducts(filters),
+    placeholderData: keepResults ? keepPreviousData : undefined,
+  })
 }
 
 export function useProduct(productId: string) {
