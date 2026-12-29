@@ -22,3 +22,71 @@
   color: var(--color-text-muted);
   font-size: 0.875rem;
 }
+
+.zoom,
+.strip button {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.zoom {
+  position: relative;
+  inline-size: 100%;
+  cursor: zoom-in;
+}
+
+.zoom svg {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  box-sizing: content-box;
+  padding: var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+}
+
+.gallery .zoom:focus-visible,
+.strip button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -4px;
+}
+
+.strip {
+  display: flex;
+  overflow-x: auto;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+  padding-block-end: var(--space-1);
+  scrollbar-width: thin;
+}
+
+.strip button {
+  flex: 0 0 3.5rem;
+  border: 2px solid var(--color-border);
+  overflow: hidden;
+}
+
+.strip button:is(:hover, [aria-current]) {
+  border-color: var(--color-primary);
+}
+
+.strip img {
+  inline-size: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+dialog.viewer {
+  inline-size: min(56rem, 96vw);
+}
+
+.large {
+  inline-size: 100%;
+  block-size: min(70dvh, 50rem);
+  object-fit: contain;
+}
