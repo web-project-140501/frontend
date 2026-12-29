@@ -26,7 +26,7 @@ Points: 1050, plus the `M5` part of the 600 points for the panels.
 | A2 Routes and roles | A route for every page, demo accounts, panels limited by role | Done |
 | A3 Shared components | Select, Textarea, Table, ConfirmDialog, ErrorState | Done |
 | A4 Rules and checks | These documents, and automatic checks on each PR | Done |
-| A5 Sign in and register | Name, email and password, with a clear error next to the field | To do |
+| A5 Sign in and register | Name, email and password, with a clear error next to the field | Done |
 | A6 Forgot password | A request form and a result message, with mock data | To do |
 | A7 Home page | Suggested products, main categories and new products | To do |
 | A8 Product list | Search by name, category and price filters, sorting, empty state | To do |
