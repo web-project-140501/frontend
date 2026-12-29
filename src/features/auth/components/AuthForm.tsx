@@ -21,6 +21,7 @@ export function AuthForm({ registering = false }: { registering?: boolean }) {
   const { user, isLoading } = useAuth()
   const signIn = useSignIn()
   const { state } = useLocation()
+  const [email, setEmail] = useState<string>(state?.email ?? '')
   const form = useRef<HTMLFormElement>(null)
   const [visible, setVisible] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -91,6 +92,8 @@ export function AuthForm({ registering = false }: { registering?: boolean }) {
           dir="ltr"
           autoComplete="email"
           placeholder="name@example.com"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
           error={errors.email}
           readOnly={busy}
         />
@@ -126,8 +129,11 @@ export function AuthForm({ registering = false }: { registering?: boolean }) {
       </form>
       <p className={styles.switchMode}>
         {registering ? 'قبلاً ثبت‌نام کرده‌اید؟' : 'حساب ندارید؟'}{' '}
-        <Link to={registering ? '/login' : '/register'} state={state}>
-          {registering ? 'ورود' : 'ثبت‌نام'}
+        <Link
+          to={registering ? '/login' : '/register'}
+          state={{ from: state?.from, email: email.trim() }}
+        >
+          {registering ? (email.trim() ? 'ورود با این ایمیل' : 'ورود') : 'ثبت‌نام'}
         </Link>
       </p>
       {!registering && (
