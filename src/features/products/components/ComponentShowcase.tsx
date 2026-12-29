@@ -370,48 +370,39 @@ export function ComponentShowcase() {
             </div>
           </Card>
           <Card>
-            <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
+            <Checkbox
+              label="انتخاب همهٔ دسته‌ها"
+              checked={selectedCategories.length === 2}
+              indeterminate={selectedCategories.length === 1}
+              onChange={() =>
+                setSelectedCategories((current) =>
+                  current.length === 2 ? [] : ['mobile', 'audio'],
+                )
+              }
+            >
               <Checkbox
-                label="انتخاب همهٔ دسته‌ها"
-                checked={selectedCategories.length === 2}
-                indeterminate={selectedCategories.length === 1}
-                onChange={() =>
+                label="موبایل"
+                checked={selectedCategories.includes('mobile')}
+                onChange={(event) =>
                   setSelectedCategories((current) =>
-                    current.length === 2 ? [] : ['mobile', 'audio'],
+                    event.target.checked
+                      ? [...current, 'mobile']
+                      : current.filter((item) => item !== 'mobile'),
                   )
                 }
               />
-              <div
-                style={{
-                  display: 'grid',
-                  gap: 'var(--space-2)',
-                  paddingInlineStart: 'var(--space-6)',
-                }}
-              >
-                <Checkbox
-                  label="موبایل"
-                  checked={selectedCategories.includes('mobile')}
-                  onChange={(event) =>
-                    setSelectedCategories((current) =>
-                      event.target.checked
-                        ? [...current, 'mobile']
-                        : current.filter((item) => item !== 'mobile'),
-                    )
-                  }
-                />
-                <Checkbox
-                  label="صوتی و هدفون"
-                  checked={selectedCategories.includes('audio')}
-                  onChange={(event) =>
-                    setSelectedCategories((current) =>
-                      event.target.checked
-                        ? [...current, 'audio']
-                        : current.filter((item) => item !== 'audio'),
-                    )
-                  }
-                />
-              </div>
-            </div>
+              <Checkbox
+                label="صوتی و هدفون"
+                checked={selectedCategories.includes('audio')}
+                onChange={(event) =>
+                  setSelectedCategories((current) =>
+                    event.target.checked
+                      ? [...current, 'audio']
+                      : current.filter((item) => item !== 'audio'),
+                  )
+                }
+              />
+            </Checkbox>
           </Card>
         </div>
       </Sample>

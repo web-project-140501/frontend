@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ComponentProps } from 'react'
+import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from 'react'
 import styles from './Checkbox.module.css'
 
 type CheckboxProps = Omit<ComponentProps<'input'>, 'type'> & {
@@ -6,6 +6,8 @@ type CheckboxProps = Omit<ComponentProps<'input'>, 'type'> & {
   description?: string
   indeterminate?: boolean
   error?: string
+  // Checkboxes that belong to this one, shown under it with connecting lines.
+  children?: ReactNode
 }
 
 export function Checkbox({
@@ -13,6 +15,7 @@ export function Checkbox({
   description,
   indeterminate = false,
   error,
+  children,
   id,
   disabled = false,
   className = '',
@@ -37,9 +40,7 @@ export function Checkbox({
 
   return (
     <div className={`${styles.wrapper} ${className}`}>
-      <label
-        className={`${styles.option} ${error ? styles.optionError : ''} ${disabled ? styles.optionDisabled : ''}`}
-      >
+      <label className={`${styles.option} ${disabled ? styles.optionDisabled : ''}`}>
         <input
           {...props}
           ref={(node) => {
@@ -52,7 +53,7 @@ export function Checkbox({
           disabled={disabled}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy || undefined}
-          className={styles.checkbox}
+          className={`${styles.checkbox} ${error ? styles.checkboxError : ''}`}
         />
         <span className={styles.text}>
           <span className={styles.label}>{label}</span>
@@ -67,6 +68,11 @@ export function Checkbox({
         <p id={errorId} className={styles.error}>
           {error}
         </p>
+      )}
+      {children && (
+        <div role="group" aria-label={label} className={styles.children}>
+          {children}
+        </div>
       )}
     </div>
   )

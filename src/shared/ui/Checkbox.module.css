@@ -1,5 +1,6 @@
 .wrapper {
   display: grid;
+  justify-items: start;
   gap: var(--space-1);
   min-inline-size: 0;
 }
@@ -7,51 +8,81 @@
 .option {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-3);
-  min-height: 2.75rem;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+  font-size: 0.875rem;
   cursor: pointer;
 }
 
-.option:has(.checkbox:checked) {
-  border-color: var(--color-primary);
-  background: var(--color-secondary);
-}
-
-.option:has(.checkbox:indeterminate) {
-  border-color: var(--color-primary);
-  border-style: dashed;
-  background: var(--color-background);
-}
-
-.optionDisabled,
-.option:has(.checkbox:disabled) {
-  background: var(--color-surface-muted);
+.optionDisabled {
   color: var(--color-text-muted);
   cursor: not-allowed;
 }
 
-.optionError {
+.checkbox {
+  display: grid;
+  flex-shrink: 0;
+  place-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  margin-block-start: 0.125rem;
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: 0.3125rem;
+  background: var(--color-surface);
+  appearance: none;
+  cursor: inherit;
+  transition:
+    background 120ms,
+    border-color 120ms;
+}
+
+/* The check mark, cut out of a small square. */
+.checkbox::before {
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--color-on-primary);
+  clip-path: polygon(14% 44%, 0 58%, 38% 94%, 100% 20%, 86% 7%, 38% 66%);
+  content: '';
+  transform: scale(0);
+  transition: transform 120ms;
+}
+
+.checkbox:indeterminate::before {
+  clip-path: inset(40% 5%);
+}
+
+.option:hover .checkbox:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.checkbox:checked,
+.checkbox:indeterminate {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.checkbox:checked::before,
+.checkbox:indeterminate::before {
+  transform: scale(1);
+}
+
+.checkbox:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.checkboxError {
   border-color: var(--color-danger);
 }
 
-.checkbox {
-  flex-shrink: 0;
-  width: 1.125rem;
-  height: 1.125rem;
-  margin-block-start: 0.25rem;
-  accent-color: var(--color-primary);
-  cursor: inherit;
+.checkbox:disabled {
+  opacity: 0.5;
 }
 
 .text {
   display: grid;
-  gap: var(--space-1);
   min-inline-size: 0;
-  text-align: start;
 }
 
 .label {
@@ -60,10 +91,47 @@
 
 .description {
   color: var(--color-text-muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .error {
   color: var(--color-danger);
   font-size: 0.875rem;
+}
+
+.children {
+  padding-inline-start: 1.625rem;
+}
+
+.children > .wrapper {
+  position: relative;
+}
+
+/* A thin line from the middle of the parent box, with a round turn to each child box. */
+.children > .wrapper::before,
+.children > .wrapper:not(:last-child)::after {
+  position: absolute;
+  inset-block-start: -0.5rem;
+  inset-inline-start: -1.0625rem;
+  border-inline-start: 1px solid color-mix(in srgb, var(--color-text-muted) 40%, transparent);
+  content: '';
+}
+
+.children > .wrapper::before {
+  width: 0.8125rem;
+  height: 1.4375rem;
+  border-block-end: 1px solid color-mix(in srgb, var(--color-text-muted) 40%, transparent);
+  border-end-start-radius: 0.375rem;
+}
+
+/* Continues down to the next child. */
+.children > .wrapper:not(:last-child)::after {
+  inset-block: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkbox,
+  .checkbox::before {
+    transition: none;
+  }
 }
