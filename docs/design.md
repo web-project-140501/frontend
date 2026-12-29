@@ -49,6 +49,11 @@ Calm and simple. New pages should look like the home page.
 - Money: `<Toman amount={390000} />` shows the amount with the toman symbol. Do not type «تومان»,
   except where only text works, such as an `aria-label`
 - Icons: `lucide-react`. An icon without text needs an `aria-label`
+- Icon sizes, such as `<Truck size={18} />`:
+  - 16: small controls and icons next to small text, such as plus, minus and timeline steps
+  - 18: most buttons and inputs, such as search, the wishlist heart and page arrows
+  - 20: the header, alerts, toasts and closing a dialog
+  - 24: the stars for choosing a rating
 
 ## Behaviour
 
