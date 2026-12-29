@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { ProductGallery } from '@/features/products/components/ProductGallery'
@@ -17,11 +17,14 @@ test('lets the user browse the product photos with the keyboard', async () => {
   expect(screen.getByRole('button', { name: 'اسلاید بعدی' })).toBeEnabled()
 })
 
-test('shows photo numbers instead of a row of buttons for a long gallery', () => {
+test('updates one fixed counter when jumping to a thumbnail', async () => {
+  const user = userEvent.setup()
   const images = Array.from({ length: 16 }, (_, index) => '/photo-' + index + '.webp')
   render(<ProductGallery title="گوشی" images={images} />)
-  expect(screen.getByText('۱ از ۱۶')).toBeInTheDocument()
-  expect(screen.getByText('۱۶ از ۱۶')).toBeInTheDocument()
+  const counter = screen.getByText('۱ از ۱۶')
+  expect(screen.queryByText('۱۶ از ۱۶')).not.toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'نمایش عکس ۱۶' }))
+  expect(counter).toHaveTextContent('۱۶ از ۱۶')
   expect(screen.queryByRole('group', { name: 'انتخاب اسلاید' })).not.toBeInTheDocument()
 })
 
@@ -36,4 +39,19 @@ test('replaces a broken image with the placeholder', () => {
   const image = screen.getByRole('img')
   fireEvent.error(image)
   expect(image).toHaveAttribute('src', '/product-placeholder.svg')
+})
+
+test('keeps the selection when the large viewer closes', async () => {
+  const user = userEvent.setup()
+  render(<ProductGallery title="کفش" images={['/one.webp', '/two.webp']} />)
+  await user.click(screen.getByRole('button', { name: 'نمایش عکس ۲' }))
+  await user.click(screen.getByRole('button', { name: 'بزرگ‌نمایی عکس ۲' }))
+  const viewer = within(screen.getByRole('dialog'))
+  expect(viewer.getByRole('button', { name: 'اسلاید بعدی' })).toBeDisabled()
+  await user.click(viewer.getByRole('button', { name: 'اسلاید قبلی' }))
+  await user.click(viewer.getByRole('button', { name: 'بستن پنجره' }))
+  expect(screen.getByRole('button', { name: 'نمایش عکس ۱' })).toHaveAttribute(
+    'aria-current',
+    'true',
+  )
 })
