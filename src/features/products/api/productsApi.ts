@@ -35,6 +35,11 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Page<Pr
   return paginate(products, filters.page, filters.page_size)
 }
 
+// Phase 2: GET /api/products/<product id>/
+export async function getProduct(productId: string): Promise<Product | null> {
+  return readProducts().find((product) => product.id === productId) ?? null
+}
+
 // Phase 2: GET /api/categories/
 export async function getCategories(): Promise<Category[]> {
   return readStorage<Category[]>('categories', mockCategories)
