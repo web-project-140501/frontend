@@ -29,6 +29,7 @@ export function AddToCart({ variant }: { variant: ProductVariant }) {
     <div className={styles.actions}>
       {remaining > 0 && cart.isSuccess && (
         <QuantityInput
+          className={styles.quantity}
           value={amount}
           max={remaining}
           disabled={add.isPending}
