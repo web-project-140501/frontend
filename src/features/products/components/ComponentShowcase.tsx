@@ -1,5 +1,7 @@
 import {
   ArrowLeft,
+  CreditCard,
+  House,
   LayoutDashboard,
   Menu,
   Package,
@@ -39,7 +41,7 @@ import { Spinner } from '@/shared/ui/Spinner'
 import { Switch } from '@/shared/ui/Switch'
 import { Table } from '@/shared/ui/Table'
 import { Textarea } from '@/shared/ui/Textarea'
-import { Timeline } from '@/shared/ui/Timeline'
+import { Timeline, type TimelineItem } from '@/shared/ui/Timeline'
 import { Toman } from '@/shared/ui/Toman'
 import { useToast } from '@/shared/ui/useToast'
 import styles from './ComponentShowcase.module.css'
@@ -95,6 +97,44 @@ function ToastDemoButtons() {
 }
 
 // Temporary: shows every shared component with sample content, to design them together.
+const orderSteps: TimelineItem[] = [
+  {
+    id: 'placed',
+    icon: ShoppingBag,
+    title: 'ثبت سفارش',
+    date: '۵ دی ۱۴۰۵',
+    description: 'سفارش شما با کد ۱۰۰۴۲ ثبت شد.',
+    status: 'done',
+  },
+  {
+    id: 'paid',
+    icon: CreditCard,
+    title: 'پرداخت موفق',
+    date: '۵ دی ۱۴۰۵',
+    status: 'done',
+  },
+  {
+    id: 'preparing',
+    icon: Package,
+    title: 'در حال آماده‌سازی',
+    date: '۶ دی ۱۴۰۵',
+    description: 'فروشنده در حال بسته‌بندی کالا است.',
+    status: 'current',
+  },
+  {
+    id: 'shipped',
+    icon: Truck,
+    title: 'تحویل به پست',
+    status: 'upcoming',
+  },
+  {
+    id: 'delivered',
+    icon: House,
+    title: 'تحویل به مشتری',
+    status: 'upcoming',
+  },
+]
+
 export function ComponentShowcase() {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false)
@@ -107,6 +147,7 @@ export function ComponentShowcase() {
   const [smallPage, setSmallPage] = useState(1)
   const [rating, setRating] = useState(3)
   const [inStockOnly, setInStockOnly] = useState(true)
+  const [isTimelineNumbered, setIsTimelineNumbered] = useState(true)
   const [wantsNews, setWantsNews] = useState(true)
   const [termsAccepted, setTermsAccepted] = useState(false)
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['mobile'])
@@ -528,43 +569,21 @@ export function ComponentShowcase() {
           <Card>
             <Timeline
               label="وضعیت سفارش"
-              items={[
-                {
-                  id: 'placed',
-                  title: 'ثبت سفارش',
-                  date: '۵ دی ۱۴۰۵',
-                  description: 'سفارش شما با کد ۱۰۰۴۲ ثبت شد.',
-                  status: 'done',
-                },
-                {
-                  id: 'paid',
-                  title: 'پرداخت موفق',
-                  date: '۵ دی ۱۴۰۵',
-                  status: 'done',
-                },
-                {
-                  id: 'preparing',
-                  title: 'در حال آماده‌سازی',
-                  date: '۶ دی ۱۴۰۵',
-                  description: 'فروشنده در حال بسته‌بندی کالا است.',
-                  status: 'current',
-                },
-                {
-                  id: 'shipped',
-                  title: 'تحویل به پست',
-                  status: 'upcoming',
-                },
-                {
-                  id: 'delivered',
-                  title: 'تحویل به مشتری',
-                  status: 'upcoming',
-                },
-              ]}
+              items={orderSteps.map((step) => ({ ...step, icon: undefined }))}
             />
           </Card>
           <Card>
+            <Timeline label="وضعیت سفارش با آیکون" items={orderSteps} />
+          </Card>
+          <Card>
+            <Switch
+              label="شماره‌گذاری"
+              checked={isTimelineNumbered}
+              onChange={(event) => setIsTimelineNumbered(event.target.checked)}
+            />
             <Timeline
               label="وضعیت درخواست مرجوعی"
+              numbered={isTimelineNumbered}
               items={[
                 {
                   id: 'request',
