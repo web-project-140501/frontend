@@ -1,6 +1,7 @@
 import { Upload, X } from 'lucide-react'
 import { useId, useState, type ChangeEvent } from 'react'
 import { Field } from './Field'
+import fieldStyles from './Field.module.css'
 import styles from './FileInput.module.css'
 
 type FileInputProps = {
@@ -108,7 +109,7 @@ export function FileInput({
   }
 
   return (
-    <Field id={fieldId} label={label} error={shownError}>
+    <Field id={fieldId} label={label} error={shownError} title="hidden">
       <div className={`${styles.wrapper} ${className}`}>
         <input
           id={fieldId}
@@ -126,10 +127,10 @@ export function FileInput({
         <label
           htmlFor={fieldId}
           aria-hidden="true"
-          className={`${styles.trigger} ${shownError ? styles.triggerError : ''} ${disabled ? styles.triggerDisabled : ''}`}
+          className={`${fieldStyles.input} ${styles.trigger}`}
         >
+          {label}
           <Upload size={18} aria-hidden="true" />
-          <span>{multiple ? 'انتخاب فایل‌ها' : 'انتخاب فایل'}</span>
         </label>
 
         {hint && (
@@ -138,9 +139,7 @@ export function FileInput({
           </p>
         )}
 
-        {selectedFiles.length === 0 ? (
-          <p className={styles.empty}>فایلی انتخاب نشده</p>
-        ) : (
+        {selectedFiles.length > 0 && (
           <ul className={styles.list}>
             {selectedFiles.map((file, index) => (
               <li key={`${file.name}-${file.size}-${index}`} className={styles.item}>
