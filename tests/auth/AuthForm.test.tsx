@@ -33,9 +33,9 @@ test('a guest registers, keeps their basket and returns to the requested page', 
   await user.type(await screen.findByLabelText('نام و نام خانوادگی'), 'زهرا')
   await user.type(screen.getByLabelText('ایمیل'), 'zahra@example.com')
   await user.type(screen.getByLabelText('گذرواژه'), 'test-example{Enter}')
-  await screen.findByRole('link', { name: 'حساب من' })
+  // The header can reflect the new account before the router finishes redirecting.
+  await screen.findByRole('link', { name: 'پشتیبانی', current: 'page' })
   expect(screen.getByRole('link', { name: 'سبد خرید، ۱ کالا' })).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'پشتیبانی' })).toHaveAttribute('aria-current', 'page')
   await user.click(screen.getByRole('link', { name: 'حساب من' }))
   await user.click(await screen.findByRole('button', { name: 'خروج' }))
   await screen.findByRole('link', { name: 'سبد خرید' })
