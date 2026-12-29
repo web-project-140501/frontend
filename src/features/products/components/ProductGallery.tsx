@@ -83,7 +83,9 @@ export function ProductGallery({ title, images }: ProductGalleryProps) {
   const counter = multiple && (
     <p className={styles.counter} aria-live="polite" aria-atomic="true">
       <Images size={16} aria-hidden="true" />
-      {(current + 1).toLocaleString('fa-IR')} از {images.length.toLocaleString('fa-IR')}
+      <span>
+        {(current + 1).toLocaleString('fa-IR')} از {images.length.toLocaleString('fa-IR')}
+      </span>
     </p>
   )
 

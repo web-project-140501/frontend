@@ -23,6 +23,12 @@
   font-size: 0.875rem;
 }
 
+/* Keep the icon and total still when the current number gains a digit. */
+.counter span {
+  min-inline-size: 3.25rem;
+  text-align: end;
+}
+
 .zoom,
 .strip button {
   display: block;
