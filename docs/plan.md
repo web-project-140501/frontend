@@ -65,7 +65,7 @@ Points: 950, without the `M5` part.
 
 | Task | What the user gets | Status |
 |---|---|---|
-| M1 Seller products | Add, edit and delete products with variants and stock | To do |
+| M1 Seller products | Add, edit and delete products with variants and stock | Done |
 | M2 Seller orders and report | Package status, sales report, low stock and return status | To do |
 | M3 Answer questions | See the questions of a product and answer them | To do |
 | M4 Seller approval | A new seller applies. The admin accepts or rejects with a reason | To do |
