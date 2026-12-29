@@ -1,6 +1,7 @@
 .header {
   position: sticky;
-  z-index: 1;
+  /* Above anything inside a page, such as the arrows of a carousel. */
+  z-index: 10;
   inset-block-start: var(--space-4);
   width: 100%;
   max-width: var(--page-width);
@@ -61,7 +62,15 @@
   transition: border-radius 200ms ease-out;
 }
 
-.animated .navigation {
+/* Hangs under the header, outside its height, and moves up together with the menu. */
+.toasts {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-2));
+  inset-inline: var(--space-4);
+}
+
+.animated .navigation,
+.animated .toasts {
   transition: transform 200ms ease-out;
 }
 
@@ -71,6 +80,11 @@
 
 .collapsed .navigation:not(:has(:focus-visible)) {
   transform: translateY(-100%);
+}
+
+/* The menu is this tall. */
+.collapsed:not(:has(.navigation :focus-visible)) .toasts {
+  transform: translateY(calc(-1 * var(--control-large)));
 }
 
 .actions {
@@ -91,9 +105,10 @@
 .navigationLink {
   display: flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: var(--control-large);
   padding-inline: var(--space-3);
   color: inherit;
+  font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
@@ -111,13 +126,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
+  min-width: var(--control-large);
+  min-height: var(--control-large);
   padding-inline: var(--space-2);
   border: none;
   border-radius: var(--radius-control);
   background: none;
   cursor: pointer;
+  font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
@@ -133,8 +149,7 @@
 }
 
 .loginLink {
-  gap: var(--space-2);
-  font-weight: 700;
+  gap: var(--space-1);
 }
 
 /* The arrow is drawn for left-to-right pages. */
@@ -160,7 +175,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animated .content,
-  .animated .navigation {
+  .animated .navigation,
+  .animated .toasts {
     transition: none;
   }
 }

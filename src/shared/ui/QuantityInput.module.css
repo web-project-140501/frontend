@@ -2,6 +2,7 @@
   display: inline-flex;
   align-items: stretch;
   width: fit-content;
+  height: var(--control-small);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   background: var(--color-surface);
@@ -18,16 +19,33 @@
 }
 
 .stepButton {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
+  width: 1.875rem;
   padding: 0;
   border: none;
   background: transparent;
   color: var(--color-primary);
   cursor: pointer;
+}
+
+/* The short lines between the number and the buttons. */
+.stepButton::after {
+  position: absolute;
+  inset-block: 0.4375rem;
+  width: 1px;
+  background: var(--color-border);
+  content: '';
+}
+
+.stepButton:first-child::after {
+  inset-inline-end: 0;
+}
+
+.stepButton:last-child::after {
+  inset-inline-start: 0;
 }
 
 .stepButton:hover:not(:disabled) {
@@ -39,25 +57,35 @@
   cursor: not-allowed;
 }
 
-.input {
-  width: 3.5rem;
-  min-height: 2.75rem;
-  padding: var(--space-2) var(--space-1);
-  border: none;
-  border-inline: 1px solid var(--color-border);
-  background: transparent;
-  text-align: center;
-  appearance: textfield;
-  -moz-appearance: textfield;
+.number {
+  position: relative;
+  display: flex;
 }
 
-.input::-webkit-outer-spin-button,
-.input::-webkit-inner-spin-button {
-  margin: 0;
-  appearance: none;
-  -webkit-appearance: none;
+.input {
+  width: 2.25rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: center;
 }
 
 .input:disabled {
   cursor: not-allowed;
+}
+
+/* Moves the number up to make room for the text under it. */
+.inputAtMax {
+  padding-block-end: 0.625rem;
+}
+
+.max {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0.125rem;
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1;
+  text-align: center;
+  pointer-events: none;
 }

@@ -1,13 +1,8 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
+import { addToCart } from '@/features/cart/api/cartApi'
 import { renderApp } from '../renderApp'
-
-const title = 'چراغ مطالعهٔ رومیزی با نور قابل تنظیم'
-
-async function addLamp(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(await screen.findByRole('button', { name: `افزودن به سبد: ${title}` }))
-}
 
 async function loginAsCustomer(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('link', { name: 'ورود' }))
@@ -17,9 +12,9 @@ async function loginAsCustomer(user: ReturnType<typeof userEvent.setup>) {
 
 test('moves the guest cart to the customer after login and empties it for guests', async () => {
   const user = userEvent.setup()
+  await addToCart('lamp-1')
   renderApp()
 
-  await addLamp(user)
   await screen.findByRole('link', { name: 'سبد خرید، ۱ کالا' })
   await loginAsCustomer(user)
   expect(await screen.findByRole('link', { name: 'سبد خرید، ۱ کالا' })).toBeInTheDocument()
@@ -32,9 +27,9 @@ test('moves the guest cart to the customer after login and empties it for guests
 test('does not go over the stock when both carts have the same product', async () => {
   const user = userEvent.setup()
   localStorage.setItem('cart-customer-1', '[{"variant_id":"lamp-1","quantity":2}]')
+  await addToCart('lamp-1')
   renderApp()
 
-  await addLamp(user)
   await screen.findByRole('link', { name: 'سبد خرید، ۱ کالا' })
   await loginAsCustomer(user)
 

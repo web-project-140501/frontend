@@ -1,0 +1,16 @@
+.colors {
+  display: inline-flex;
+}
+
+/* The white ring separates the overlapping circles. The thin outer line keeps a white one visible. */
+.color {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+.color:not(:first-child) {
+  margin-inline-start: -0.375rem;
+}

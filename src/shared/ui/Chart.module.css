@@ -1,0 +1,131 @@
+.figure {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: 1.75rem;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.tooltipSlot {
+  display: flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+}
+
+.tooltip {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--color-secondary);
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.chartArea {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.gridLine {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.axisText {
+  fill: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.bar {
+  fill: var(--color-primary);
+  transition: fill 0.15s ease;
+}
+
+.barActive {
+  fill: var(--color-primary-hover);
+}
+
+.area {
+  fill: var(--color-secondary);
+  opacity: 0.7;
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dot {
+  fill: var(--color-surface);
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+}
+
+.dotActive {
+  fill: var(--color-primary);
+}
+
+.hitTargets {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hitTarget {
+  position: absolute;
+  inset-block: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.hitTarget:focus-visible {
+  background: rgb(44 122 123 / 8%);
+}
+
+.empty {
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

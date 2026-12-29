@@ -1,6 +1,6 @@
 .fieldset {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-1);
   min-inline-size: 0;
   padding: 0;
   border: none;
@@ -12,59 +12,119 @@
   font-weight: 500;
 }
 
-.options {
-  display: grid;
-  gap: var(--space-2);
-}
-
 .option {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  min-height: 2.75rem;
-  padding: var(--space-3);
+  position: relative;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
   background: var(--color-surface);
   cursor: pointer;
 }
 
-.option:has(.radio:checked) {
+.option:hover {
   border-color: var(--color-primary);
-  background: var(--color-secondary);
 }
 
-.option:has(.radio:disabled) {
+.withError .option {
+  border-color: var(--color-danger);
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.option:has(:disabled) {
+  border-color: var(--color-border);
   background: var(--color-surface-muted);
   color: var(--color-text-muted);
   cursor: not-allowed;
 }
 
-.optionError {
-  border-color: var(--color-danger);
-}
-
-.radio {
-  flex-shrink: 0;
-  margin-block-start: 0.25rem;
-  accent-color: var(--color-primary);
-}
-
-.text {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.optionLabel {
+.label {
   font-weight: 500;
-}
-
-.description {
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
 }
 
 .error {
   color: var(--color-danger);
   font-size: 0.875rem;
+}
+
+/* The shadow makes the border thicker without moving the content. */
+.option:has(:checked) {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+/* Cards: the icon, the texts under each other, and the radio. They do not stretch to fill a row. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-2);
+}
+
+.cards .option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-content: start;
+  align-items: center;
+  column-gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+}
+
+.icon {
+  color: var(--color-primary);
+}
+
+.option:has(:disabled) .icon {
+  color: inherit;
+}
+
+.radio {
+  grid-row: 1;
+  grid-column: 3;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: inherit;
+}
+
+.cards .label,
+.cards .description,
+.cards .extra {
+  grid-column: 2;
+}
+
+.description {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.extra {
+  margin-block-start: var(--space-1);
+  font-weight: 700;
+}
+
+/* Tiles: small boxes of the same size, with the description under the label. */
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tiles .option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 6.25rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.tiles .option:has(:checked) .label {
+  color: var(--color-primary);
+  font-weight: 700;
 }

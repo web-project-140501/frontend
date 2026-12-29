@@ -49,6 +49,12 @@ export type Category = {
   name: string
 }
 
+export type ProductColor = {
+  name: string
+  // A CSS color such as #1f2f4d.
+  hex: string
+}
+
 export type ProductVariant = {
   id: string
   name: string
@@ -65,9 +71,18 @@ export type Product = {
   seller_id: string
   seller_name: string
   images: string[]
+  colors: ProductColor[]
   variants: ProductVariant[]
+  // The average of the reviews, or null when there are none.
+  rating: number | null
+  review_count: number
   is_suggested: boolean
   created_at: string
+}
+
+export type WishlistItem = {
+  user_id: string
+  product_id: string
 }
 
 export type Review = {

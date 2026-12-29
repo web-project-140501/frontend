@@ -12,7 +12,7 @@ export function Input({ label, error, id, className = '', ...props }: InputProps
   const fieldId = id ?? generatedId
 
   return (
-    <Field id={fieldId} label={label} error={error}>
+    <Field id={fieldId} label={label} error={error} title="onBorder">
       <input
         id={fieldId}
         aria-invalid={error ? true : undefined}

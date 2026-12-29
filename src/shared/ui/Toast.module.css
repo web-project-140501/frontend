@@ -1,0 +1,85 @@
+.list {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  inline-size: min(22rem, 100%);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 12%);
+  font-size: 0.875rem;
+  pointer-events: auto;
+  animation: enter 200ms ease-out;
+}
+
+/* The type of the message shows only in the color of the icon. */
+.info .icon {
+  color: var(--color-primary);
+}
+
+.success .icon {
+  color: var(--color-success-icon);
+}
+
+.warning .icon {
+  color: var(--color-warning-icon);
+}
+
+.danger .icon {
+  color: var(--color-danger-icon);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.content {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-weight: 700;
+}
+
+.dismiss {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-small);
+  height: var(--control-small);
+  margin-inline-end: calc(-1 * var(--space-1));
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.dismiss:hover {
+  background: var(--color-surface-muted);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

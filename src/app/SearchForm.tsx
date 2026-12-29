@@ -23,7 +23,7 @@ export function SearchForm() {
   return (
     <form role="search" action={search} className={styles.form}>
       <button type="submit" aria-label="جستجو" disabled={!text.trim()} className={styles.button}>
-        <Search size={20} aria-hidden="true" />
+        <Search size={18} aria-hidden="true" />
       </button>
       <input
         ref={inputRef}

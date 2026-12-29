@@ -1,0 +1,14 @@
+.toman {
+  white-space: nowrap;
+}
+
+/* A mask, not an img, so the symbol takes the color of the text around it. */
+.symbol {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-inline-start: 0.25em;
+  background: currentColor;
+  mask: url('/toman.svg') center / contain no-repeat;
+  vertical-align: -0.2em;
+}

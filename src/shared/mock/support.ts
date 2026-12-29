@@ -10,12 +10,39 @@ import type {
 export const mockReviews: Review[] = [
   {
     id: 'review-1',
-    product_id: 'mugs',
+    product_id: 'lucky-mug',
     user_id: 'customer-1',
     user_name: 'نگار صالحی',
     rating: 4,
     text: 'خوش‌دست و محکم است، ولی رنگش کمی با عکس فرق دارد.',
     created_at: '2026-12-18T10:00:00Z',
+  },
+  {
+    id: 'review-2',
+    product_id: 'cmf-buds',
+    user_id: 'customer-1',
+    user_name: 'نگار صالحی',
+    rating: 5,
+    text: 'صدای خوبی دارد و راحت در گوش می‌ماند.',
+    created_at: '2026-12-20T10:00:00Z',
+  },
+  {
+    id: 'review-3',
+    product_id: 'poco-m7',
+    user_id: 'customer-1',
+    user_name: 'نگار صالحی',
+    rating: 4,
+    text: 'صفحهٔ بزرگ و باتری خوبی دارد، ولی کمی سنگین است.',
+    created_at: '2026-12-21T10:00:00Z',
+  },
+  {
+    id: 'review-4',
+    product_id: 'bynet-hoodie',
+    user_id: 'customer-1',
+    user_name: 'نگار صالحی',
+    rating: 3,
+    text: 'گرم است، ولی یک سایز بزرگ‌تر از انتظارم بود.',
+    created_at: '2026-12-22T10:00:00Z',
   },
 ]
 
@@ -23,7 +50,7 @@ export const mockReviews: Review[] = [
 export const mockQuestions: Question[] = [
   {
     id: 'question-1',
-    product_id: 'headphone',
+    product_id: 'cmf-buds',
     user_id: 'customer-1',
     user_name: 'نگار صالحی',
     text: 'هم‌زمان به گوشی و لپ‌تاپ وصل می‌شود؟',
@@ -32,7 +59,7 @@ export const mockQuestions: Question[] = [
   },
   {
     id: 'question-2',
-    product_id: 'hoodie',
+    product_id: 'bynet-hoodie',
     user_id: 'customer-1',
     user_name: 'نگار صالحی',
     text: 'قد هودی در سایز L چند سانتی‌متر است؟',
@@ -44,7 +71,7 @@ export const mockQuestions: Question[] = [
 export const mockProductReports: ProductReport[] = [
   {
     id: 'report-1',
-    product_id: 'speaker',
+    product_id: 'jbl-go-5',
     user_id: 'customer-1',
     reason: 'توضیح کالا با عکس یکی نیست.',
     is_resolved: false,
@@ -100,7 +127,7 @@ export const mockNotifications: Notification[] = [
     id: 'notification-3',
     user_id: 'seller-ava',
     kind: 'stock',
-    text: 'از هودی کلاه‌دار، طوسی سایز L فقط یک عدد مانده است.',
+    text: 'از هودی مردانهٔ باینت، طوسی روشن سایز L فقط یک عدد مانده است.',
     is_read: false,
     created_at: '2026-12-22T08:00:00Z',
   },

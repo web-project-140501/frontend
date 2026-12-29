@@ -16,9 +16,14 @@
   --color-success-surface: #d2efdd;
   --color-warning: #734600;
   --color-warning-surface: #ffe7b0;
+  --color-rating: #f5b301;
   --color-danger: #a61b1b;
   --color-danger-surface: #f9d9d6;
   --color-danger-surface-hover: #f3c4c0;
+  /* Brighter, for icons on white. The ones above are dark enough for text. */
+  --color-success-icon: #16a34a;
+  --color-warning-icon: #d97706;
+  --color-danger-icon: #dc2626;
   --color-text: #1f2f4d;
   --color-text-muted: #54617b;
   --color-background: #f6f9fa;
@@ -33,6 +38,11 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-16: 4rem;
+
+  /* Heights of buttons: page numbers and small icons, most buttons, and the header. */
+  --control-small: 2rem;
+  --control-medium: 2.25rem;
+  --control-large: 2.5rem;
 
   --radius-control: 0.5rem;
   --radius-card: 0.75rem;
@@ -58,6 +68,31 @@ html {
 @media (max-width: 52rem) {
   html {
     scroll-padding-block-start: 12rem;
+  }
+}
+
+/* Slim, rounded scrollbars. */
+::-webkit-scrollbar {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+/* The clear border makes the bar look thinner than the area that can be grabbed. */
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-text-muted) 45%, transparent) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-muted);
+}
+
+/* Firefox does not know the rules above. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: color-mix(in srgb, var(--color-text-muted) 45%, transparent) transparent;
+    scrollbar-width: thin;
   }
 }
 

@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router'
 import { useAuth } from '@/features/auth/api/useAuth'
 import { CartLink } from '@/features/cart/components/CartLink'
 import { useScrollingDown } from '@/shared/hooks/useScrollingDown'
+import { ToastList } from '@/shared/ui/Toast'
 import styles from './Header.module.css'
 import { SearchForm } from './SearchForm'
 
@@ -49,11 +50,11 @@ export function Header() {
         <div className={styles.actions}>
           {user ? (
             <NavLink to="/account" aria-label="حساب من" title="حساب من" className={styles.link}>
-              <UserRound size={24} aria-hidden="true" />
+              <UserRound size={20} aria-hidden="true" />
             </NavLink>
           ) : (
             <NavLink to="/login" className={`${styles.link} ${styles.loginLink}`}>
-              <LogIn size={24} aria-hidden="true" className={styles.loginIcon} />
+              <LogIn size={20} aria-hidden="true" className={styles.loginIcon} />
               ورود
             </NavLink>
           )}
@@ -68,9 +69,9 @@ export function Header() {
             </NavLink>
           </li>
           <li>
-            <Link to="/#new" className={styles.navigationLink}>
+            <NavLink to="/showcase" className={styles.navigationLink}>
               تازه‌ها
-            </Link>
+            </NavLink>
           </li>
           <li>
             <Link to="/#discounted" className={styles.navigationLink}>
@@ -89,6 +90,7 @@ export function Header() {
           </li>
         </ul>
       </nav>
+      <ToastList className={styles.toasts} />
     </header>
   )
 }

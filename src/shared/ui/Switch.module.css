@@ -1,0 +1,111 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--control-medium);
+  font-size: 0.875rem;
+}
+
+.text {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.label {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.description {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+/* The input itself is the track, and its ::before is the handle. */
+.switch {
+  --handle: 0.875rem;
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 2.5rem;
+  height: 1.375rem;
+  margin: 0;
+  padding: 0 0.1875rem;
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: 0.4375rem;
+  background: var(--color-surface);
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background 150ms,
+    border-color 150ms;
+}
+
+.switch::before {
+  width: var(--handle);
+  height: 0.875rem;
+  border-radius: 0.25rem;
+  background: var(--color-text-muted);
+  content: '';
+  transition:
+    margin 150ms,
+    width 150ms,
+    background 150ms;
+}
+
+/* Real squircles where the browser can draw them, and rounded squares elsewhere. */
+@supports (corner-shape: squircle) {
+  .switch {
+    border-radius: 0.6875rem;
+    corner-shape: squircle;
+  }
+
+  .switch::before {
+    border-radius: 50%;
+    corner-shape: squircle;
+  }
+}
+
+.row:hover .switch:enabled {
+  border-color: var(--color-primary);
+}
+
+/* The handle stretches a little while it is pressed. */
+.switch:enabled:active {
+  --handle: 1.125rem;
+}
+
+.switch:checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+/* A margin, not a transform, so it moves the right way in a right-to-left page. */
+.switch:checked::before {
+  margin-inline-start: calc(100% - var(--handle));
+  background: var(--color-on-primary);
+}
+
+.switch:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.row:has(:disabled) .label {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch::before {
+    transition: none;
+  }
+}

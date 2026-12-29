@@ -11,30 +11,19 @@ type PaginationProps = {
 
 type PageItem = number | 'ellipsis'
 
+// Long lists always give 7 items, so the arrows do not move while someone clicks through pages.
 function buildPageItems(currentPage: number, totalPages: number): PageItem[] {
   if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, index) => index + 1)
   }
-
-  const pages = new Set<number>([1, totalPages])
-  for (let p = currentPage - 1; p <= currentPage + 1; p += 1) {
-    if (p > 1 && p < totalPages) pages.add(p)
+  if (currentPage <= 4) {
+    return [1, 2, 3, 4, 5, 'ellipsis', totalPages]
   }
-
-  const sorted = Array.from(pages).sort((a, b) => a - b)
-  const items: PageItem[] = []
-
-  for (let index = 0; index < sorted.length; index += 1) {
-    const value = sorted[index]
-    const prev = sorted[index - 1]
-    if (prev !== undefined) {
-      if (value - prev === 2) items.push(prev + 1)
-      else if (value - prev > 2) items.push('ellipsis')
-    }
-    items.push(value)
+  if (currentPage >= totalPages - 3) {
+    const lastFive = [4, 3, 2, 1, 0].map((distance) => totalPages - distance)
+    return [1, 'ellipsis', ...lastFive]
   }
-
-  return items
+  return [1, 'ellipsis', currentPage - 1, currentPage, currentPage + 1, 'ellipsis', totalPages]
 }
 
 export function Pagination({
@@ -61,13 +50,13 @@ export function Pagination({
         aria-label="صفحهٔ قبلی"
         disabled={currentPage === 1}
         onClick={() => selectPage(currentPage - 1)}
-        className={styles.button}
+        className={`${styles.button} ${styles.arrow}`}
       >
         <ChevronRight size={18} aria-hidden="true" />
       </button>
 
       <span className={styles.summary}>
-        صفحه {currentPage.toLocaleString('fa-IR')} از {totalPages.toLocaleString('fa-IR')}
+        صفحهٔ {currentPage.toLocaleString('fa-IR')} از {totalPages.toLocaleString('fa-IR')}
       </span>
 
       <ul className={styles.list}>
@@ -96,7 +85,7 @@ export function Pagination({
         aria-label="صفحهٔ بعدی"
         disabled={currentPage === totalPages}
         onClick={() => selectPage(currentPage + 1)}
-        className={styles.button}
+        className={`${styles.button} ${styles.arrow}`}
       >
         <ChevronLeft size={18} aria-hidden="true" />
       </button>

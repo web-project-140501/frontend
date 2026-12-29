@@ -1,0 +1,154 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+}
+
+.currentValue {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.control {
+  --thumb: 1.125rem;
+  --slider-color: var(--color-primary);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  block-size: 1.5rem;
+}
+
+.errorControl {
+  --slider-color: var(--color-danger);
+}
+
+.disabled {
+  --slider-color: var(--color-text-muted);
+
+  opacity: 0.5;
+}
+
+.track {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 0.25rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-border);
+  pointer-events: none;
+}
+
+/* Ends at the middle of the handle. The handle stays inside the track, so at 0 its middle
+   is half a handle from the start, and at 1 half a handle from the end. */
+.fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: calc(var(--filled) * 100% + (0.5 - var(--filled)) * var(--thumb));
+  background: var(--slider-color);
+}
+
+.input {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.input::-webkit-slider-runnable-track {
+  block-size: var(--thumb);
+  background: transparent;
+}
+
+.input::-moz-range-track {
+  background: transparent;
+}
+
+/* Browsers skip a rule that names the other browser's handle, so each has its own copy. */
+.input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  appearance: none;
+  border: 2px solid var(--slider-color);
+  border-radius: 50%;
+  background: var(--color-surface);
+  transition: box-shadow 120ms;
+}
+
+.input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 2px solid var(--slider-color);
+  border-radius: 50%;
+  background: var(--color-surface);
+  transition: box-shadow 120ms;
+}
+
+.input:enabled:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--slider-color) 15%, transparent);
+}
+
+.input:enabled:hover::-moz-range-thumb {
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--slider-color) 15%, transparent);
+}
+
+.input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* RangeSlider: two inputs on top of each other, where only the handles can be grabbed. */
+.rangeFill {
+  inset-inline-start: calc(var(--from) * 100% + (0.5 - var(--from)) * var(--thumb));
+  inline-size: calc((var(--to) - var(--from)) * (100% - var(--thumb)));
+}
+
+.rangeInput {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rangeInput::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+
+.rangeInput::-moz-range-thumb {
+  pointer-events: auto;
+}
+
+.bounds {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input::-webkit-slider-thumb {
+    transition: none;
+  }
+
+  .input::-moz-range-thumb {
+    transition: none;
+  }
+}

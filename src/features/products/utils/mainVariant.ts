@@ -7,7 +7,10 @@ export function getMainVariant({ variants }: Product): ProductVariant {
   return choices.toSorted((a, b) => a.price - b.price)[0]
 }
 
-export function getDiscountPercent({ price, original_price }: ProductVariant) {
+export function getDiscountPercent({
+  price,
+  original_price,
+}: Pick<ProductVariant, 'price' | 'original_price'>) {
   if (original_price === null || original_price <= price) return 0
   return Math.round((1 - price / original_price) * 100)
 }

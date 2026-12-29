@@ -1,53 +1,46 @@
 .wrapper {
+  position: relative;
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-1);
   min-width: 0;
 }
 
+/* The same box as the other fields. It is a label, so a click opens the file window. */
 .trigger {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: var(--space-2);
-  width: fit-content;
-  min-height: 2.75rem;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-secondary);
-  color: var(--color-text);
-  font-weight: 700;
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 
 .trigger:hover {
-  background: var(--color-secondary-hover);
+  border-color: var(--color-text-muted);
 }
 
-.triggerError {
+input:focus-visible + .trigger {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+input[aria-invalid='true'] + .trigger {
   border-color: var(--color-danger);
 }
 
-.triggerDisabled,
-.triggerDisabled:hover {
-  background: var(--color-surface-muted);
-  color: var(--color-text-muted);
+input:disabled + .trigger {
+  border-color: var(--color-border);
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
 .hint {
   color: var(--color-text-muted);
-  font-size: 0.875rem;
-}
-
-.empty {
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .list {
   display: grid;
-  gap: var(--space-2);
 }
 
 .item {
@@ -56,20 +49,21 @@
   justify-content: space-between;
   gap: var(--space-2);
   min-width: 0;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  padding-inline-start: var(--space-3);
+}
+
+.item + .item {
+  border-block-start: 1px solid var(--color-border);
 }
 
 .fileName {
   min-width: 0;
   overflow: hidden;
+  font-size: 0.8125rem;
   text-align: start;
   text-overflow: ellipsis;
   unicode-bidi: isolate;
   white-space: nowrap;
-  font-size: 0.875rem;
 }
 
 .removeButton {
@@ -77,8 +71,8 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  min-width: 2rem;
-  min-height: 2rem;
+  width: var(--control-small);
+  height: var(--control-small);
   padding: 0;
   border: none;
   border-radius: var(--radius-control);
@@ -87,9 +81,13 @@
   cursor: pointer;
 }
 
-.removeButton:hover:not(:disabled) {
-  background: var(--color-danger-surface);
+.removeButton:hover:enabled {
   color: var(--color-danger);
+}
+
+.removeButton:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
 }
 
 .removeButton:disabled {

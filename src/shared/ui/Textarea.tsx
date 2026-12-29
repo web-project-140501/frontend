@@ -12,13 +12,13 @@ export function Textarea({ label, error, id, className = '', ...props }: Textare
   const fieldId = id ?? generatedId
 
   return (
-    <Field id={fieldId} label={label} error={error}>
+    <Field id={fieldId} label={label} error={error} title="onBorder">
       <textarea
         id={fieldId}
         rows={4}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${fieldId}-error` : undefined}
-        className={`${styles.input} ${className}`}
+        className={`${styles.input} ${styles.textarea} ${className}`}
         {...props}
       />
     </Field>

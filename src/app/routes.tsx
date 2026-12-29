@@ -25,6 +25,7 @@ import { ComparePage } from '@/features/products/ComparePage'
 import { HomePage } from '@/features/products/HomePage'
 import { ProductListPage } from '@/features/products/ProductListPage'
 import { ProductPage } from '@/features/products/ProductPage'
+import { ShowcasePage } from '@/features/products/ShowcasePage'
 import { NewReturnPage } from '@/features/returns/NewReturnPage'
 import { ReturnsPage } from '@/features/returns/ReturnsPage'
 import { SellerApplicationPage } from '@/features/seller/SellerApplicationPage'
@@ -48,6 +49,7 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomePage /> },
       { path: 'products', element: <ProductListPage /> },
       { path: 'products/:productId', element: <ProductPage /> },
+      { path: 'showcase', element: <ShowcasePage /> },
       { path: 'compare', element: <ComparePage /> },
       { path: 'cart', element: <CartPage /> },
 

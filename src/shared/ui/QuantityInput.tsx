@@ -1,5 +1,6 @@
 import { Minus, Plus } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useId, useState, type KeyboardEvent } from 'react'
+import { toEnglishDigits, toPersianDigits } from '@/shared/utils/digits'
 import { Field } from './Field'
 import styles from './QuantityInput.module.css'
 
@@ -15,17 +16,12 @@ type QuantityInputProps = {
   className?: string
 }
 
-function clamp(num: number, min: number, max?: number) {
-  const lowerBounded = Math.max(min, num)
-  return max !== undefined ? Math.min(max, lowerBounded) : lowerBounded
-}
-
 export function QuantityInput({
   value,
   onChange,
   label = 'تعداد',
   min = 1,
-  max,
+  max = Infinity,
   disabled = false,
   error,
   id,
@@ -33,22 +29,41 @@ export function QuantityInput({
 }: QuantityInputProps) {
   const generatedId = useId()
   const fieldId = id ?? generatedId
-  const effectiveMax = max !== undefined ? Math.max(min, max) : undefined
+  const highest = Math.max(min, max)
+  // The typed text, in English digits, until it becomes a valid value.
   const [draft, setDraft] = useState<string | null>(null)
 
   const canDecrement = !disabled && value > min
-  const canIncrement = !disabled && (effectiveMax === undefined || value < effectiveMax)
+  const canIncrement = !disabled && value < highest
+  const showsMax = !disabled && !error && value >= highest
+  let descriptionId: string | undefined
+  if (error) descriptionId = `${fieldId}-error`
+  else if (showsMax) descriptionId = `${fieldId}-max`
 
-  function commitValue(raw: string) {
-    const trimmed = raw.trim()
-    if (trimmed !== '') {
-      const parsed = Number(trimmed)
-      if (Number.isFinite(parsed)) {
-        const next = clamp(Math.trunc(parsed), min, effectiveMax)
-        if (next !== value) onChange(next)
-      }
-    }
+  function setValue(nextValue: number) {
     setDraft(null)
+    const next = Math.min(highest, Math.max(min, nextValue))
+    if (next !== value) onChange(next)
+  }
+
+  function handleType(text: string) {
+    const digits = toEnglishDigits(text)
+    setDraft(digits)
+    const typed = Number(digits)
+    if (digits !== '' && typed >= min && typed <= highest && typed !== value) onChange(typed)
+  }
+
+  function commitDraft() {
+    if (draft) setValue(Number(draft))
+    else setDraft(null)
+  }
+
+  function handleKeyDown(event: KeyboardEvent) {
+    if (event.key === 'Enter') commitDraft()
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      event.preventDefault()
+      setValue(value + (event.key === 'ArrowUp' ? 1 : -1))
+    }
   }
 
   return (
@@ -60,59 +75,47 @@ export function QuantityInput({
           type="button"
           aria-label="افزایش تعداد"
           disabled={!canIncrement}
-          onClick={() => {
-            setDraft(null)
-            onChange(clamp(value + 1, min, effectiveMax))
-          }}
+          onClick={() => setValue(value + 1)}
           className={styles.stepButton}
         >
-          <Plus size={18} aria-hidden="true" />
+          <Plus size={16} aria-hidden="true" />
         </button>
 
-        <input
-          id={fieldId}
-          type="number"
-          inputMode="numeric"
-          min={min}
-          max={effectiveMax}
-          step={1}
-          disabled={disabled}
-          value={draft ?? String(value)}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? `${fieldId}-error` : undefined}
-          onChange={(event) => {
-            const raw = event.target.value
-            setDraft(raw)
-            const parsed = Number(raw)
-            if (
-              raw.trim() !== '' &&
-              Number.isInteger(parsed) &&
-              parsed >= min &&
-              (effectiveMax === undefined || parsed <= effectiveMax)
-            ) {
-              onChange(parsed)
-            }
-          }}
-          onBlur={(event) => commitValue(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter') {
-              commitValue(event.currentTarget.value)
-            }
-          }}
-          className={styles.input}
-        />
+        {/* A number input cannot show Persian digits, so this is a text input with the same role. */}
+        <div className={styles.number}>
+          <input
+            id={fieldId}
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            role="spinbutton"
+            aria-valuenow={value}
+            aria-valuemin={min}
+            aria-valuemax={Number.isFinite(highest) ? highest : undefined}
+            disabled={disabled}
+            value={toPersianDigits(draft ?? String(value))}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={descriptionId}
+            onChange={(event) => handleType(event.target.value)}
+            onBlur={commitDraft}
+            onKeyDown={handleKeyDown}
+            className={`${styles.input} ${showsMax ? styles.inputAtMax : ''}`}
+          />
+          {showsMax && (
+            <span id={descriptionId} className={styles.max}>
+              حداکثر
+            </span>
+          )}
+        </div>
 
         <button
           type="button"
           aria-label="کاهش تعداد"
           disabled={!canDecrement}
-          onClick={() => {
-            setDraft(null)
-            onChange(clamp(value - 1, min, effectiveMax))
-          }}
+          onClick={() => setValue(value - 1)}
           className={styles.stepButton}
         >
-          <Minus size={18} aria-hidden="true" />
+          <Minus size={16} aria-hidden="true" />
         </button>
       </div>
     </Field>

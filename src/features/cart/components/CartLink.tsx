@@ -22,7 +22,7 @@ export function CartLink() {
         aria-label={count > 0 ? `سبد خرید، ${countLabel}` : 'سبد خرید'}
         className={styles.link}
       >
-        <ShoppingCart size={24} aria-hidden="true" />
+        <ShoppingCart size={20} aria-hidden="true" />
         {count > 0 && (
           <span key={count} aria-hidden="true" className={styles.bubble}>
             {formatCount(count)}
