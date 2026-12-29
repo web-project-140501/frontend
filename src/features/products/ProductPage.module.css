@@ -67,3 +67,25 @@
   outline: 2px solid var(--color-text);
   outline-offset: 2px;
 }
+
+@media (min-width: 40rem) {
+  .page {
+    grid-template-columns: 44% minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 60rem) {
+  .page {
+    grid-template-columns: 32% minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: var(--space-8);
+  }
+
+  .details h1 {
+    font-size: 1.5rem;
+  }
+}
