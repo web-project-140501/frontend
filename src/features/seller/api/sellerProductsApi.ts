@@ -243,3 +243,63 @@ export async function createSellerProduct(input: SellerProductInput): Promise<Se
   saveProducts([newProduct, ...products])
   return withCategoryName(newProduct, categories)
 }
+
+function findOwnedProductIndex(products: Product[], productId: string, sellerId: string): number {
+  const index = products.findIndex((product) => product.id === productId)
+  if (index === -1) {
+    throw new ApiError('این کالا پیدا نشد.')
+  }
+  if (products[index].seller_id !== sellerId) {
+    throw new ApiError('شما فقط مجاز به مدیریت کالاهای فروشگاه خود هستید.')
+  }
+  return index
+}
+
+// Phase 2: GET /api/seller/products/:id/
+export async function getSellerProduct(productId: string): Promise<SellerProductItem> {
+  const seller = requireCurrentSeller()
+  const products = readProducts()
+  const index = findOwnedProductIndex(products, productId, seller.id)
+  return withCategoryName(products[index], readCategories())
+}
+
+// Phase 2: PATCH /api/seller/products/:id/
+export async function updateSellerProduct(
+  productId: string,
+  input: SellerProductInput,
+): Promise<SellerProductItem> {
+  const seller = requireCurrentSeller()
+  const categories = readCategories()
+  const products = readProducts()
+  const index = findOwnedProductIndex(products, productId, seller.id)
+  const existing = products[index]
+  const existingVariantIds = new Set(existing.variants.map((variant) => variant.id))
+
+  const validated = validateProductFields(input, categories)
+  const images = await resolveImages(input.existing_images ?? [], input.image_files ?? [])
+
+  const variants = validated.variants.map((variant) => ({
+    ...variant,
+    id: existingVariantIds.has(variant.id) ? variant.id : `variant-${crypto.randomUUID()}`,
+  }))
+
+  const updated: Product = {
+    ...existing,
+    ...validated,
+    variants,
+    images,
+  }
+
+  const nextProducts = [...products]
+  nextProducts[index] = updated
+  saveProducts(nextProducts)
+  return withCategoryName(updated, categories)
+}
+
+// Phase 2: DELETE /api/seller/products/:id/
+export async function deleteSellerProduct(productId: string): Promise<void> {
+  const seller = requireCurrentSeller()
+  const products = readProducts()
+  findOwnedProductIndex(products, productId, seller.id)
+  saveProducts(products.filter((product) => product.id !== productId))
+}
