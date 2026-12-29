@@ -38,7 +38,7 @@ export function Alert({
       </div>
       {onDismiss && (
         <button type="button" aria-label="بستن پیام" onClick={onDismiss} className={styles.dismiss}>
-          <X size={18} aria-hidden="true" />
+          <X size={16} aria-hidden="true" />
         </button>
       )}
     </div>
