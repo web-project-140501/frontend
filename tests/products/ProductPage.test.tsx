@@ -1,9 +1,10 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import * as productsApi from '@/features/products/api/productsApi'
 import { ApiError } from '@/shared/utils/ApiError'
 import { renderApp } from '../renderApp'
+import { testProducts } from '../testProducts'
 
 vi.mock('@/features/products/api/productsApi', { spy: true })
 
@@ -16,6 +17,61 @@ test('opens product details from a card and shows the seller, photo and descript
   expect(screen.getByRole('img', { name: 'هدفون بی‌سیم' })).toBeInTheDocument()
   expect(screen.getByText('دیجینو')).toBeInTheDocument()
   expect(screen.getByText('هدفون روگوشی با حذف نویز و ۴۰ ساعت شارژ.')).toBeInTheDocument()
+})
+
+test('updates price, discount and stock together when changing variants', async () => {
+  const user = userEvent.setup()
+  renderApp('/products/phone')
+  expect(await screen.findByRole('radio', { name: 'مشکی، ۱۲۸ گیگابایت' })).toBeChecked()
+  const offer = within(screen.getByRole('status', { name: 'قیمت و موجودی' }))
+  expect(offer.getByText('۲۹٬۵۰۰٬۰۰۰')).toBeInTheDocument()
+  expect(offer.getByText('۳۱٬۰۰۰٬۰۰۰')).toBeInTheDocument()
+  expect(offer.getByText('۵٪')).toBeInTheDocument()
+  expect(offer.getByText('۴ عدد موجود')).toBeInTheDocument()
+
+  await user.click(screen.getByRole('radio', { name: 'مشکی، ۲۵۶ گیگابایت' }))
+  expect(offer.getByText('۳۴٬۹۰۰٬۰۰۰')).toBeInTheDocument()
+  expect(offer.getByText('۳۶٬۵۰۰٬۰۰۰')).toBeInTheDocument()
+  expect(offer.getByText('۴٪')).toBeInTheDocument()
+  expect(offer.getByText('۳ عدد موجود')).toBeInTheDocument()
+
+  await user.keyboard('{ArrowDown}')
+  expect(screen.getByRole('radio', { name: /آبی، ۲۵۶ گیگابایت/ })).toBeChecked()
+  expect(offer.getByText('ناموجود')).toBeInTheDocument()
+  expect(offer.queryByRole('deletion')).not.toBeInTheDocument()
+  expect(offer.queryByText(/٪/)).not.toBeInTheDocument()
+})
+
+test('starts on the cheapest available variant even if the first one is cheaper', async () => {
+  const [headphone] = testProducts
+  const [black, white] = headphone.variants
+  vi.mocked(productsApi.getProduct).mockResolvedValueOnce({
+    ...headphone,
+    variants: [{ ...black, stock: 0 }, white],
+  })
+  renderApp('/products/headphone')
+
+  expect(await screen.findByRole('radio', { name: 'سفید' })).toBeChecked()
+  expect(screen.getByText('۴٬۴۰۰٬۰۰۰')).toBeInTheDocument()
+})
+
+test.each([
+  ['mugs', '۱۲ عدد موجود'],
+  ['coffee-maker', 'ناموجود'],
+])('shows a single model without a selector for %s', async (id, stock) => {
+  renderApp('/products/' + id)
+
+  expect(await screen.findByText('استاندارد')).toBeInTheDocument()
+  expect(screen.queryByRole('radio')).not.toBeInTheDocument()
+  expect(screen.getByText(stock)).toBeInTheDocument()
+})
+
+test('shows unavailable instead of a price when a product has no variants', async () => {
+  vi.mocked(productsApi.getProduct).mockResolvedValueOnce({ ...testProducts[0], variants: [] })
+  renderApp('/products/headphone')
+
+  expect(await screen.findByText('ناموجود')).toBeInTheDocument()
+  expect(screen.queryByText('تومان')).not.toBeInTheDocument()
 })
 
 test('offers a way back to the list if the product is missing', async () => {
