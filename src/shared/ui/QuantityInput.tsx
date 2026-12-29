@@ -7,6 +7,8 @@ import styles from './QuantityInput.module.css'
 type QuantityInputProps = {
   value: number
   onChange: (value: number) => void
+  // Forms that block submission keep an invalid draft visible until it is corrected.
+  onValidityChange?: (valid: boolean) => void
   label?: string
   min?: number
   max?: number
@@ -19,6 +21,7 @@ type QuantityInputProps = {
 export function QuantityInput({
   value,
   onChange,
+  onValidityChange,
   label = 'تعداد',
   min = 1,
   max = Infinity,
@@ -30,7 +33,6 @@ export function QuantityInput({
   const generatedId = useId()
   const fieldId = id ?? generatedId
   const highest = Math.max(min, max)
-  // The typed text, in English digits, until it becomes a valid value.
   const [draft, setDraft] = useState<string | null>(null)
 
   const canDecrement = !disabled && value > min
@@ -42,18 +44,27 @@ export function QuantityInput({
 
   function setValue(nextValue: number) {
     setDraft(null)
+    onValidityChange?.(true)
     const next = Math.min(highest, Math.max(min, nextValue))
     if (next !== value) onChange(next)
   }
 
+  function isValid(text: string) {
+    return /^\d+$/.test(text) && Number(text) >= min && Number(text) <= highest
+  }
+
   function handleType(text: string) {
     const digits = toEnglishDigits(text)
-    setDraft(digits)
-    const typed = Number(digits)
-    if (digits !== '' && typed >= min && typed <= highest && typed !== value) onChange(typed)
+    // Do not turn a negative or decimal quantity into a different order.
+    const next = onValidityChange && digits.length !== text.length ? text : digits
+    setDraft(next)
+    const valid = isValid(next)
+    onValidityChange?.(valid)
+    if (valid && Number(next) !== value) onChange(Number(next))
   }
 
   function commitDraft() {
+    if (onValidityChange && draft !== null && !isValid(draft)) return
     if (draft) setValue(Number(draft))
     else setDraft(null)
   }
