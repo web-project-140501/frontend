@@ -1,0 +1,154 @@
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sectionTitle {
+  font-size: 1.125rem;
+}
+
+.sectionError {
+  color: var(--color-danger);
+  font-size: 0.875rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-4);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.variantRow {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.rowLegend {
+  padding-inline: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.variantFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-3);
+}
+
+.iconButton,
+.removeRowButton {
+  gap: var(--space-1);
+  justify-self: start;
+}
+
+.colorRow {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) auto minmax(8rem, 10rem) auto;
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.colorPickerGroup {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
+}
+
+.colorLabel {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.colorSwatch {
+  inline-size: 2.875rem;
+  block-size: 2.875rem;
+  padding: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.removeColorButton {
+  min-inline-size: 2.875rem;
+  block-size: 2.875rem;
+  padding: 0;
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.imageList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.imageItem {
+  position: relative;
+  inline-size: 5.5rem;
+  block-size: 5.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+.imagePreview {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.removeImage {
+  position: absolute;
+  inset-block-start: var(--space-1);
+  inset-inline-end: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-danger);
+  color: var(--color-on-primary);
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 40rem) {
+  .colorRow {
+    grid-template-columns: 1fr auto;
+  }
+}
