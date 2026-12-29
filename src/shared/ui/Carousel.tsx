@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import styles from './Carousel.module.css'
 
 type CarouselProps = {
@@ -29,14 +29,16 @@ export function Carousel({
   const settleTimer = useRef<number | undefined>(undefined)
   const firstRender = useRef(true)
 
-  useLayoutEffect(() => {
+  // Wait until a parent dialog has opened before measuring the track.
+  useEffect(() => {
     const track = trackRef.current
     const target = track?.children[safeIndex]
-    if (!track || !target) return
+    const first = track?.firstElementChild
+    if (!track || !(target instanceof HTMLElement) || !(first instanceof HTMLElement)) return
     // Move only the track, so a new photo never moves the page itself.
-    const left = target.getBoundingClientRect().left - track.getBoundingClientRect().left
-    if (Math.abs(left) > 1) {
-      track.scrollBy({ left, behavior: firstRender.current ? 'instant' : 'auto' })
+    const left = target.offsetLeft - first.offsetLeft
+    if (Math.abs(left - track.scrollLeft) > 1) {
+      track.scrollTo({ left, behavior: firstRender.current ? 'instant' : 'auto' })
     }
     firstRender.current = false
     return () => window.clearTimeout(settleTimer.current)
