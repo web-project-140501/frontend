@@ -1,16 +1,19 @@
-import { Plus } from 'lucide-react'
+import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { getMainVariant } from '@/features/products/utils/mainVariant'
 import type { Product } from '@/shared/types/models'
 import { Badge } from '@/shared/ui/Badge'
+import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
+import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Pagination } from '@/shared/ui/Pagination'
 import { Spinner } from '@/shared/ui/Spinner'
 import { Table } from '@/shared/ui/Table'
 import { Toman } from '@/shared/ui/Toman'
-import { useSellerProducts } from './api/useSellerProducts'
+import { useToast } from '@/shared/ui/useToast'
+import { useDeleteSellerProduct, useSellerProducts } from './api/useSellerProducts'
 import { SellerLayout } from './components/SellerLayout'
 import styles from './SellerProductsPage.module.css'
 
@@ -30,7 +33,10 @@ function getStockBadge(totalStock: number) {
 
 export function SellerProductsPage() {
   const [page, setPage] = useState(1)
+  const [productToDelete, setProductToDelete] = useState<Product | null>(null)
+  const { toast } = useToast()
   const products = useSellerProducts({ page, page_size: pageSize })
+  const deleteProduct = useDeleteSellerProduct()
 
   if (products.isPending) {
     return (
@@ -49,6 +55,30 @@ export function SellerProductsPage() {
   }
 
   const totalPages = Math.max(1, Math.ceil(products.data.count / pageSize))
+
+  function confirmDelete() {
+    if (!productToDelete) return
+    const target = productToDelete
+    const wasOnlyItemOnPage = products.data?.results.length === 1 && page > 1
+
+    deleteProduct.mutate(target.id, {
+      onSuccess: () => {
+        setProductToDelete(null)
+        if (wasOnlyItemOnPage) setPage((prev) => prev - 1)
+        toast({
+          variant: 'success',
+          description: `کالای «${target.title}» حذف شد.`,
+        })
+      },
+      onError: (error) => {
+        setProductToDelete(null)
+        toast({
+          variant: 'danger',
+          description: error.message,
+        })
+      },
+    })
+  }
 
   return (
     <SellerLayout>
@@ -79,7 +109,7 @@ export function SellerProductsPage() {
           <>
             <Table
               label="کالاهای فروشنده"
-              headers={['کالا', 'دسته‌بندی', 'گونه‌ها', 'قیمت اصلی', 'موجودی']}
+              headers={['کالا', 'دسته‌بندی', 'گونه‌ها', 'قیمت اصلی', 'موجودی', 'عملیات']}
             >
               {products.data.results.map((product) => {
                 const mainVariant = getMainVariant(product)
@@ -107,6 +137,28 @@ export function SellerProductsPage() {
                       <Toman amount={mainVariant.price} />
                     </td>
                     <td className={styles.nowrap}>{getStockBadge(totalStock)}</td>
+                    <td className={styles.nowrap}>
+                      <div className={styles.rowActions}>
+                        <ButtonLink
+                          to={`/seller/products/${product.id}`}
+                          variant="secondary"
+                          aria-label={`ویرایش ${product.title}`}
+                          className={styles.actionButton}
+                        >
+                          <Pencil size={16} aria-hidden="true" />
+                          ویرایش
+                        </ButtonLink>
+                        <Button
+                          variant="danger"
+                          aria-label={`حذف ${product.title}`}
+                          onClick={() => setProductToDelete(product)}
+                          className={styles.actionButton}
+                        >
+                          <Trash2 size={16} aria-hidden="true" />
+                          حذف
+                        </Button>
+                      </div>
+                    </td>
                   </tr>
                 )
               })}
@@ -120,6 +172,16 @@ export function SellerProductsPage() {
           </>
         )}
       </section>
+
+      {productToDelete && (
+        <ConfirmDialog
+          title="حذف کالا"
+          description={`آیا از حذف «${productToDelete.title}» مطمئن هستید؟ این کار قابل بازگشت نیست.`}
+          confirmLabel={deleteProduct.isPending ? 'در حال حذف...' : 'حذف کالا'}
+          onConfirm={confirmDelete}
+          onCancel={() => setProductToDelete(null)}
+        />
+      )}
     </SellerLayout>
   )
 }
