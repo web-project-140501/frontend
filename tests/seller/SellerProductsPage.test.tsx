@@ -37,3 +37,35 @@ test('shows validation errors when submitting an empty product form', async () =
   expect(screen.getByText('توضیح کوتاهی دربارهٔ کالا بنویسید.')).toBeInTheDocument()
   expect(screen.getByText('نام گونه را وارد کنید.')).toBeInTheDocument()
 })
+
+test('seller edits an existing product', async () => {
+  const user = userEvent.setup()
+  setCurrentUserId('seller-digino')
+
+  renderApp('/seller/products')
+
+  await user.click(await screen.findByRole('link', { name: 'ویرایش هدفون بی‌سیم' }))
+  const titleInput = await screen.findByLabelText('عنوان کالا')
+  await user.clear(titleInput)
+  await user.type(titleInput, 'هدفون بی‌سیم پرو')
+  await user.click(screen.getByRole('button', { name: 'ذخیرهٔ تغییرها' }))
+
+  expect(await screen.findByRole('heading', { name: 'کالاهای من' })).toBeInTheDocument()
+  expect(await screen.findByText('هدفون بی‌سیم پرو')).toBeInTheDocument()
+})
+
+test('seller cancels and then confirms deleting a product', async () => {
+  const user = userEvent.setup()
+  setCurrentUserId('seller-digino')
+
+  renderApp('/seller/products')
+
+  await user.click(await screen.findByRole('button', { name: 'حذف هدفون بی‌سیم' }))
+  expect(screen.getByRole('dialog')).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'انصراف' }))
+  expect(screen.getByText('هدفون بی‌سیم')).toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'حذف هدفون بی‌سیم' }))
+  await user.click(screen.getByRole('button', { name: 'حذف کالا' }))
+  expect(screen.queryByText('هدفون بی‌سیم')).not.toBeInTheDocument()
+})

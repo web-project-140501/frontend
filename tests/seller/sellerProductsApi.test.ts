@@ -1,6 +1,12 @@
 import { expect, test } from 'vitest'
 import { getProducts } from '@/features/products/api/productsApi'
-import { createSellerProduct, getSellerProducts } from '@/features/seller/api/sellerProductsApi'
+import {
+  createSellerProduct,
+  deleteSellerProduct,
+  getSellerProduct,
+  getSellerProducts,
+  updateSellerProduct,
+} from '@/features/seller/api/sellerProductsApi'
 import { setCurrentUserId } from '@/shared/utils/session'
 import { writeStorage } from '@/shared/utils/storage'
 
@@ -75,4 +81,53 @@ test('creates a product with placeholder image fallback and approved shop name',
 
   const shopProducts = await getProducts({ ordering: '-created_at', page_size: 20 })
   expect(shopProducts.results[0].id).toBe(created.id)
+})
+
+test('updates an owned product while preserving variant ids and metadata', async () => {
+  setCurrentUserId('seller-digino')
+  const original = await getSellerProduct('headphone')
+
+  const updated = await updateSellerProduct('headphone', {
+    title: 'هدفون بی‌سیم نسخه جدید',
+    description: original.description,
+    category_id: original.category_id,
+    colors: original.colors,
+    existing_images: original.images,
+    variants: [
+      { ...original.variants[0], price: 4500000, stock: 9 },
+      { name: 'آبی', price: 4600000, original_price: null, stock: 3 },
+    ],
+  })
+
+  expect(updated.title).toBe('هدفون بی‌سیم نسخه جدید')
+  expect(updated.variants[0].id).toBe(original.variants[0].id)
+  expect(updated.variants[0].price).toBe(4500000)
+  expect(updated.is_suggested).toBe(original.is_suggested)
+  expect(updated.rating).toBe(original.rating)
+  expect(updated.created_at).toBe(original.created_at)
+})
+
+test('blocks reading, updating, or deleting another seller product', async () => {
+  setCurrentUserId('seller-ava')
+
+  await expect(getSellerProduct('headphone')).rejects.toThrow()
+  await expect(
+    updateSellerProduct('headphone', {
+      title: 'تغییر غیرمجاز',
+      description: 'توضیح',
+      category_id: 'audio',
+      colors: [],
+      variants: [{ name: 'اصلی', price: 1000, original_price: null, stock: 1 }],
+    }),
+  ).rejects.toThrow()
+  await expect(deleteSellerProduct('headphone')).rejects.toThrow()
+})
+
+test('deletes an owned product from storage', async () => {
+  setCurrentUserId('seller-digino')
+
+  await deleteSellerProduct('headphone')
+  const page = await getSellerProducts({ page_size: 20 })
+
+  expect(page.results.some((product) => product.id === 'headphone')).toBe(false)
 })
