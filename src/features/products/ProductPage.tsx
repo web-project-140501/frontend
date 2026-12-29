@@ -40,13 +40,13 @@ function ProductDetails({ product }: { product: Product }) {
       <div className={styles.details}>
         <h1>{product.title}</h1>
 
-        <p>
+        <p className={styles.row}>
           <Store size={18} aria-hidden="true" />
           فروشنده
           <strong>{product.seller_name}</strong>
         </p>
 
-        <section>
+        <section className={styles.description}>
           <h2>جزئیات کالا</h2>
           <p>{product.description}</p>
         </section>
