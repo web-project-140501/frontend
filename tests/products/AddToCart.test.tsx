@@ -2,7 +2,9 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { addToCart, getCart } from '@/features/cart/api/cartApi'
+import { writeStorage } from '@/shared/utils/storage'
 import { renderApp } from '../renderApp'
+import { testProducts } from '../testProducts'
 
 test('adds the selected model and quantity, then limits further additions to the remaining stock', async () => {
   const user = userEvent.setup()
@@ -34,4 +36,19 @@ test('does not allow purchasing a sold-out product', async () => {
   renderApp('/products/coffee-maker')
   expect(await screen.findByRole('button', { name: 'افزودن به سبد خرید' })).toBeDisabled()
   expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
+})
+
+test('warns and refreshes availability when stock drops after opening the page', async () => {
+  const user = userEvent.setup()
+  renderApp('/products/headphone')
+  await user.click(await screen.findByRole('button', { name: 'افزایش تعداد' }))
+  const product = testProducts[0]
+  writeStorage('products', [
+    { ...product, variants: product.variants.map((variant) => ({ ...variant, stock: 1 })) },
+  ])
+  await user.click(screen.getByRole('button', { name: 'افزودن به سبد خرید' }))
+
+  expect(await screen.findByText(/موجودی کالا تغییر کرد/)).toBeInTheDocument()
+  expect(await getCart()).toMatchObject([{ variant_id: 'headphone-1', quantity: 1 }])
+  expect(await screen.findByRole('button', { name: 'حداکثر موجودی در سبد' })).toBeDisabled()
 })
