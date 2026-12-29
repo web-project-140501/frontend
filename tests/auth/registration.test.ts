@@ -6,6 +6,16 @@ import './browserCrypto'
 
 const account = { name: ' نگار ', email: ' Test@Example.COM ', password: 'a sample passphrase' }
 
+test.each(['name@shop..com', 'name.@shop.com', 'name@-shop.com', 'name@shop.com.'])(
+  'rejects malformed email %s before creating an account',
+  async (email) => {
+    await expect(register({ ...account, email })).rejects.toMatchObject({
+      fieldErrors: { email: 'یک ایمیل معتبر وارد کنید.' },
+    })
+    expect(await getCurrentUser()).toBeNull()
+  },
+)
+
 test('registers a customer, keeps the password private and supports signing in again', async () => {
   const user = await register(account)
   expect(user).toMatchObject({
