@@ -41,9 +41,7 @@ export function ProductPage() {
 function ProductDetails({ product }: { product: Product }) {
   const [selectedId, setSelectedId] = useState<string>()
   const { variants } = product
-  const variant =
-    variants.find(({ id }) => id === selectedId) ??
-    (variants.length ? getMainVariant(product) : null)
+  const variant = variants.find(({ id }) => id === selectedId) ?? getMainVariant(product)
 
   return (
     <Card as="article" className={styles.page}>
@@ -54,7 +52,7 @@ function ProductDetails({ product }: { product: Product }) {
           <h1>{product.title}</h1>
           {variant && (
             <VariantSelector
-              colors={product.colors}
+              colors={product.colors ?? []}
               variants={variants}
               value={variant.id}
               onChange={setSelectedId}
