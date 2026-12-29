@@ -70,7 +70,7 @@ Points: 950, without the `M5` part.
 | M3 Answer questions | See the questions of a product and answer them | To do |
 | M4 Seller approval | A new seller applies. The admin accepts or rejects with a reason | To do |
 | M6 Discount codes and campaigns | Create and edit codes and timed campaigns | To do |
-| M7 Admin history | A short reason for each admin change, and a confirmation before deleting | To do |
+| M7 Admin history | A short reason for each admin change, and a confirmation before deleting | Done |
 | M8 Return request | Choose a delivered item, a reason and a picture | To do |
 | M9 Return status | From the request to accepted, rejected or refunded | To do |
 | M10 Tickets | List, create for an order, messages between customer, seller and admin | To do |
