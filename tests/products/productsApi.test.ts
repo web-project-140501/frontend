@@ -1,6 +1,16 @@
 import { expect, test } from 'vitest'
 import { getProduct, getProducts } from '@/features/products/api/productsApi'
+import { writeStorage } from '@/shared/utils/storage'
 import { testProducts } from '../testProducts'
+
+test('orders arrivals by time even when seller timestamps have different offsets', async () => {
+  writeStorage('products', [
+    { ...testProducts[0], created_at: '2026-12-28T12:00:00+03:30' },
+    { ...testProducts[1], created_at: '2026-12-28T09:00:00Z' },
+  ])
+  const { results } = await getProducts({ ordering: '-created_at', page_size: 1 })
+  expect(results[0].id).toBe(testProducts[1].id)
+})
 
 test('returns one page of products and the count of all of them', async () => {
   const first = await getProducts({ page_size: 5 })

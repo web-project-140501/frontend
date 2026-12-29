@@ -36,7 +36,7 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Page<Pr
     })
   }
   if (filters.ordering === '-created_at') {
-    products = products.toSorted((a, b) => b.created_at.localeCompare(a.created_at))
+    products = products.toSorted((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
   }
 
   return paginate(products, filters.page, filters.page_size)
