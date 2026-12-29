@@ -30,7 +30,10 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Page<Pr
     products = products.filter((product) => product.is_suggested)
   }
   if (filters.has_discount) {
-    products = products.filter((product) => getDiscountPercent(getMainVariant(product)) > 0)
+    products = products.filter((product) => {
+      const variant = getMainVariant(product)
+      return variant && getDiscountPercent(variant) > 0
+    })
   }
   if (filters.ordering === '-created_at') {
     products = products.toSorted((a, b) => b.created_at.localeCompare(a.created_at))

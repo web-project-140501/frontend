@@ -14,20 +14,26 @@ type ProductCardProps = {
 
 export function ProductCard({ product }: ProductCardProps) {
   const variant = getMainVariant(product)
-  const isAvailable = variant.stock > 0
-  const hasDiscount = getDiscountPercent(variant) > 0
+  const isAvailable = variant && variant.stock > 0
+  const hasDiscount = variant && getDiscountPercent(variant) > 0
   const rating = product.rating?.toLocaleString('fa-IR', { maximumFractionDigits: 1 })
 
   return (
     <article className={styles.card}>
       <div className={styles.media}>
-        <img src={product.images[0]} alt="" width={400} height={400} className={styles.image} />
+        <img
+          src={product.images[0] || '/product-placeholder.svg'}
+          alt=""
+          width={400}
+          height={400}
+          className={styles.image}
+        />
         <div className={styles.badges}>
           {hasDiscount && <Badge variant="accent">فروش ویژه</Badge>}
           {!isAvailable && <Badge>ناموجود</Badge>}
         </div>
         <div className={styles.colors}>
-          <ProductColors colors={product.colors} />
+          <ProductColors colors={product.colors ?? []} />
         </div>
       </div>
       <div className={styles.content}>
@@ -49,7 +55,7 @@ export function ProductCard({ product }: ProductCardProps) {
             </span>
           )}
         </div>
-        <Price amount={variant.price} originalAmount={variant.original_price} />
+        {variant && <Price amount={variant.price} originalAmount={variant.original_price} />}
       </div>
       <WishlistButton
         productId={product.id}

@@ -64,3 +64,14 @@ test('shows an empty shop when there are no products', async () => {
   renderApp()
   expect(await screen.findByText('هنوز کالایی نیست')).toBeInTheDocument()
 })
+
+test('keeps the shop usable when a listing has no variants or pictures', async () => {
+  const product = { ...testProducts[0], variants: [], images: [] }
+  writeStorage('products', [product])
+  renderApp()
+  const latest = await screen.findByRole('region', { name: 'کالاهای تازه' })
+  expect(within(latest).getByText('ناموجود')).toBeInTheDocument()
+  expect(latest.querySelector('img')).toHaveAttribute('src', '/product-placeholder.svg')
+  const sales = screen.getByRole('region', { name: 'تخفیف‌دارها' })
+  expect(within(sales).queryByRole('article')).not.toBeInTheDocument()
+})
