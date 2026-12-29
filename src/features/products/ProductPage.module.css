@@ -1,0 +1,13 @@
+.page,
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-6);
+  overflow-wrap: anywhere;
+}
+
+.backLink:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
