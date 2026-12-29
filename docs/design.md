@@ -75,6 +75,7 @@ Some are built and some will be built progressively.
 
 - [x] Button
 - [x] ButtonLink
+- [x] ButtonGroup
 - [x] Input
 - [x] Textarea
 - [x] Select

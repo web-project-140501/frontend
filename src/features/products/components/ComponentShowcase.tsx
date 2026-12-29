@@ -1,13 +1,16 @@
 import {
   ArrowLeft,
+  Copy,
   CreditCard,
   House,
   LayoutDashboard,
   Menu,
   Package,
+  Pencil,
   Settings,
   ShoppingBag,
   Store,
+  Trash2,
   Truck,
   Zap,
 } from 'lucide-react'
@@ -15,6 +18,7 @@ import { useState, type ReactNode } from 'react'
 import { Alert } from '@/shared/ui/Alert'
 import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
+import { ButtonGroup } from '@/shared/ui/ButtonGroup'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { Card } from '@/shared/ui/Card'
 import { Carousel } from '@/shared/ui/Carousel'
@@ -179,6 +183,41 @@ export function ComponentShowcase() {
             <ArrowLeft size={16} aria-hidden="true" />
             ادامهٔ خرید
           </Button>
+        </div>
+      </Sample>
+
+      <Sample name="ButtonGroup">
+        <div className={styles.row}>
+          <ButtonGroup label="کارهای کالا">
+            <Button>
+              <Pencil size={16} aria-hidden="true" />
+              ویرایش
+            </Button>
+            <Button>
+              <Copy size={16} aria-hidden="true" />
+              کپی
+            </Button>
+            <Button variant="danger">
+              <Trash2 size={16} aria-hidden="true" />
+              حذف
+            </Button>
+          </ButtonGroup>
+          <ButtonGroup label="کارهای کالا، فقط آیکون">
+            <Button aria-label="ویرایش">
+              <Pencil size={16} aria-hidden="true" />
+            </Button>
+            <Button aria-label="کپی">
+              <Copy size={16} aria-hidden="true" />
+            </Button>
+            <Button aria-label="حذف" variant="danger">
+              <Trash2 size={16} aria-hidden="true" />
+            </Button>
+          </ButtonGroup>
+          <ButtonGroup label="خروجی گزارش">
+            <Button>اکسل</Button>
+            <Button>چاپ</Button>
+            <Button disabled>ارسال</Button>
+          </ButtonGroup>
         </div>
       </Sample>
 
