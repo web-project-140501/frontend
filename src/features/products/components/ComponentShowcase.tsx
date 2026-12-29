@@ -29,6 +29,7 @@ import { Pagination } from '@/shared/ui/Pagination'
 import { Progress } from '@/shared/ui/Progress'
 import { QuantityInput } from '@/shared/ui/QuantityInput'
 import { RadioGroup } from '@/shared/ui/RadioGroup'
+import { RangeSlider } from '@/shared/ui/RangeSlider'
 import { Rating } from '@/shared/ui/Rating'
 import { Select } from '@/shared/ui/Select'
 import { Sidebar } from '@/shared/ui/Sidebar'
@@ -109,6 +110,7 @@ export function ComponentShowcase() {
   const [wantsNews, setWantsNews] = useState(true)
   const [termsAccepted, setTermsAccepted] = useState(false)
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['mobile'])
+  const [priceRange, setPriceRange] = useState<[number, number]>([500000, 3000000])
   const [maxPrice, setMaxPrice] = useState(2500000)
   const [discountPercent, setDiscountPercent] = useState(20)
   const [activeSidebarItem, setActiveSidebarItem] = useState('orders')
@@ -438,6 +440,15 @@ export function ComponentShowcase() {
               step={100000}
               formatValue={(value) => `${value.toLocaleString('fa-IR')} تومان`}
               onChange={setMaxPrice}
+            />
+            <RangeSlider
+              label="بازهٔ قیمت"
+              value={priceRange}
+              min={100000}
+              max={5000000}
+              step={100000}
+              formatValue={(value) => `${value.toLocaleString('fa-IR')} تومان`}
+              onChange={setPriceRange}
             />
             <Slider
               label="درصد تخفیف"

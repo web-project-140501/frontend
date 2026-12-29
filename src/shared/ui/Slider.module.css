@@ -17,6 +17,7 @@
   --slider-color: var(--color-primary);
 
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   block-size: 1.5rem;
@@ -111,6 +112,26 @@
 .input:focus-visible::-moz-range-thumb {
   outline: 2px solid var(--color-text);
   outline-offset: 2px;
+}
+
+/* RangeSlider: two inputs on top of each other, where only the handles can be grabbed. */
+.rangeFill {
+  inset-inline-start: calc(var(--from) * 100% + (0.5 - var(--from)) * var(--thumb));
+  inline-size: calc((var(--to) - var(--from)) * (100% - var(--thumb)));
+}
+
+.rangeInput {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rangeInput::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+
+.rangeInput::-moz-range-thumb {
+  pointer-events: auto;
 }
 
 .bounds {
