@@ -1,62 +1,78 @@
 .nav {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
+  width: fit-content;
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .list {
   display: none;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
 .summary {
   padding-inline: var(--space-2);
   color: var(--color-text-muted);
-  font-size: 0.875rem;
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--control-small);
-  min-height: var(--control-small);
-  padding: 0 var(--space-1);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.button:hover:not(:disabled) {
-  background: var(--color-secondary);
-}
-
-.button:disabled {
-  background: var(--color-surface-muted);
-  color: var(--color-text-muted);
-  cursor: not-allowed;
-}
-
-.active,
-.active:hover:not(:disabled) {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: 700;
-}
-
+.button,
 .ellipsis {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.5rem;
+  min-width: var(--control-small);
+  height: var(--control-small);
   color: var(--color-text-muted);
+}
+
+.button {
+  padding: 0 var(--space-1);
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 120ms,
+    color 120ms;
+}
+
+.button:hover:enabled {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.arrow {
+  color: var(--color-text);
+}
+
+.active,
+.active:hover:enabled {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  cursor: default;
+}
+
+.ellipsis {
+  opacity: 0.5;
 }
 
 @media (min-width: 40rem) {
@@ -66,5 +82,11 @@
 
   .summary {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
   }
 }
