@@ -52,7 +52,12 @@ function ProductDetails({ product }: { product: Product }) {
         <div>
           <h1>{product.title}</h1>
           {variant && (
-            <VariantSelector variants={variants} value={variant.id} onChange={setSelectedId} />
+            <VariantSelector
+              colors={product.colors}
+              variants={variants}
+              value={variant.id}
+              onChange={setSelectedId}
+            />
           )}
         </div>
 
@@ -66,10 +71,12 @@ function ProductDetails({ product }: { product: Product }) {
             <p className={styles.row}>
               <Package size={18} aria-hidden="true" />
               وضعیت کالا
-              {variant && variant.stock > 0 ? (
-                <Badge variant="success">{variant.stock.toLocaleString('fa-IR')} عدد موجود</Badge>
-              ) : (
+              {!variant || variant.stock <= 0 ? (
                 <Badge variant="danger">ناموجود</Badge>
+              ) : variant.stock === 1 ? (
+                <Badge variant="warning">فقط ۱ عدد باقی مانده</Badge>
+              ) : (
+                <Badge variant="success">{variant.stock.toLocaleString('fa-IR')} عدد موجود</Badge>
               )}
             </p>
             {variant && (
