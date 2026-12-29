@@ -1,0 +1,53 @@
+.tooltip {
+  --distance: -0.25rem;
+
+  inset: auto;
+  width: max-content;
+  max-width: min(16rem, 100vw - 1rem);
+  margin: 0;
+  padding: var(--space-1) 0.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background: var(--color-surface);
+  box-shadow: 0 0.5rem 1.5rem -0.5rem rgb(0 0 0 / 18%);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  pointer-events: none;
+
+  /* How it looks while closed: it fades, shrinks a little and moves toward the button. */
+  opacity: 0;
+  transform: translateY(var(--distance)) scale(0.95);
+  transform-origin: top;
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out,
+    overlay 150ms allow-discrete,
+    display 150ms allow-discrete;
+}
+
+.tooltip[data-side='top'] {
+  --distance: 0.25rem;
+
+  transform-origin: bottom;
+}
+
+.tooltip:popover-open {
+  opacity: 1;
+  transform: none;
+  /* A short wait, so it does not flash when the pointer only passes by. */
+  transition-delay: 60ms;
+}
+
+/* Where the opening animation starts from. */
+@starting-style {
+  .tooltip:popover-open {
+    opacity: 0;
+    transform: translateY(var(--distance)) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip {
+    transition: none;
+  }
+}

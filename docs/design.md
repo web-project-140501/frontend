@@ -112,7 +112,7 @@ Some are built and some will be built progressively.
 - [x] Chart (optional)
 - [x] Carousel (optional)
 - [ ] AspectRatio (optional)
-- [ ] Tooltip (optional)
+- [x] Tooltip (optional)
 - [ ] Drawer (optional)
 - [ ] Popover (optional)
 - [ ] DropdownMenu (optional)

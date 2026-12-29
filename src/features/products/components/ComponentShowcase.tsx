@@ -47,6 +47,7 @@ import { Table } from '@/shared/ui/Table'
 import { Textarea } from '@/shared/ui/Textarea'
 import { Timeline, type TimelineItem } from '@/shared/ui/Timeline'
 import { Toman } from '@/shared/ui/Toman'
+import { Tooltip } from '@/shared/ui/Tooltip'
 import { useToast } from '@/shared/ui/useToast'
 import styles from './ComponentShowcase.module.css'
 import { Price } from './Price'
@@ -203,21 +204,40 @@ export function ComponentShowcase() {
             </Button>
           </ButtonGroup>
           <ButtonGroup label="کارهای کالا، فقط آیکون">
-            <Button aria-label="ویرایش">
-              <Pencil size={16} aria-hidden="true" />
-            </Button>
-            <Button aria-label="کپی">
-              <Copy size={16} aria-hidden="true" />
-            </Button>
-            <Button aria-label="حذف" variant="danger">
-              <Trash2 size={16} aria-hidden="true" />
-            </Button>
+            <Tooltip text="ویرایش">
+              <Button aria-label="ویرایش">
+                <Pencil size={16} aria-hidden="true" />
+              </Button>
+            </Tooltip>
+            <Tooltip text="کپی">
+              <Button aria-label="کپی">
+                <Copy size={16} aria-hidden="true" />
+              </Button>
+            </Tooltip>
+            <Tooltip text="حذف">
+              <Button aria-label="حذف" variant="danger">
+                <Trash2 size={16} aria-hidden="true" />
+              </Button>
+            </Tooltip>
           </ButtonGroup>
           <ButtonGroup label="خروجی گزارش">
             <Button>اکسل</Button>
             <Button>چاپ</Button>
             <Button disabled>ارسال</Button>
           </ButtonGroup>
+        </div>
+      </Sample>
+
+      <Sample name="Tooltip">
+        <div className={styles.row}>
+          <Tooltip text="ویرایش کالا">
+            <Button variant="secondary" aria-label="ویرایش کالا">
+              <Pencil size={16} aria-hidden="true" />
+            </Button>
+          </Tooltip>
+          <Tooltip text="کالا از فروشگاه برداشته می‌شود، ولی سفارش‌های قبلی آن می‌مانند.">
+            <Button variant="danger">حذف کالا</Button>
+          </Tooltip>
         </div>
       </Sample>
 
