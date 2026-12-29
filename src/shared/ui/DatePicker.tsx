@@ -25,7 +25,6 @@ type DatePickerProps = {
   onChange: (isoDate: string) => void
   min?: string
   max?: string
-  placeholder?: string
   disabled?: boolean
   error?: string
   id?: string
@@ -39,7 +38,6 @@ export function DatePicker({
   onChange,
   min,
   max,
-  placeholder = 'انتخاب تاریخ',
   disabled = false,
   error,
   id,
@@ -175,7 +173,7 @@ export function DatePicker({
   const isTodayDisabled = isOutOfBounds(todayDate)
 
   return (
-    <Field id={fieldId} label={label} error={error}>
+    <Field id={fieldId} label={label} error={error} title="hidden">
       <div ref={containerRef} className={`${styles.container} ${className}`}>
         {name && <input type="hidden" name={name} value={value ?? ''} />}
 
@@ -189,11 +187,10 @@ export function DatePicker({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
           onClick={() => (isOpen ? closeCalendar() : openCalendar())}
-          className={`${fieldStyles.input} ${styles.trigger} ${disabled ? styles.triggerDisabled : ''}`}
+          className={`${fieldStyles.input} ${styles.trigger}`}
         >
-          <span className={selectedDate ? styles.valueText : styles.placeholder}>
-            {selectedDate ? formatJalaliDisplay(selectedDate) : placeholder}
-          </span>
+          <span className={styles.title}>{label}</span>
+          {selectedDate && formatJalaliDisplay(selectedDate)}
           <Calendar size={18} aria-hidden="true" className={styles.icon} />
         </button>
 
@@ -237,7 +234,7 @@ export function DatePicker({
             <div className={styles.grid} role="grid">
               {cells.map((cell, index) => {
                 if (!cell) {
-                  return <span key={`empty-${index}`} className={styles.emptyCell} />
+                  return <span key={`empty-${index}`} />
                 }
 
                 const iso = jalaliToIso(cell)

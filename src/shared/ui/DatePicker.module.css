@@ -6,30 +6,21 @@
 .trigger {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-2);
-  inline-size: 100%;
-  min-block-size: 2.75rem;
   text-align: start;
+}
+
+.trigger:enabled {
   cursor: pointer;
 }
 
-.triggerDisabled {
-  background: var(--color-surface-muted);
-  color: var(--color-text-muted);
-  cursor: not-allowed;
-}
-
-.valueText {
-  color: var(--color-text);
-}
-
-.placeholder {
+.title {
   color: var(--color-text-muted);
 }
 
 .icon {
   flex-shrink: 0;
+  margin-inline-start: auto;
   color: var(--color-text-muted);
 }
 
@@ -40,46 +31,58 @@
   inset-inline-start: 0;
   display: grid;
   gap: var(--space-2);
-  inline-size: min(19.5rem, calc(100vw - 2 * var(--space-4)));
+  inline-size: min(17rem, calc(100vw - 2 * var(--space-4)));
   padding: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--shadow-floating);
+  box-shadow: 0 0.5rem 1.5rem -0.5rem rgb(0 0 0 / 18%);
+  font-size: 0.875rem;
+  transform-origin: top;
+  animation: enter 150ms ease-out;
 }
 
-.header {
+.header,
+.footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
 }
 
 .monthLabel {
-  font-weight: 700;
+  font-weight: 600;
 }
 
-.navButton {
+.navButton,
+.day,
+.footerButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--control-medium);
-  min-height: var(--control-medium);
+  min-block-size: var(--control-small);
   padding: 0;
-  border: 1px solid var(--color-border);
+  border: none;
   border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: transparent;
   cursor: pointer;
 }
 
-.navButton:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+.navButton {
+  inline-size: var(--control-small);
+  color: var(--color-text-muted);
 }
 
-.navButton:hover:not(:disabled) {
-  background: var(--color-secondary);
+.navButton:hover:enabled,
+.day:hover:enabled,
+.footerButton:hover:enabled {
+  background: var(--color-surface-muted);
+}
+
+.navButton:disabled,
+.day:disabled,
+.footerButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .popover button:focus-visible {
@@ -90,83 +93,57 @@
 .weekdays,
 .grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--space-1);
+  grid-template-columns: repeat(7, var(--control-small));
+  justify-content: space-between;
+  row-gap: 0.125rem;
 }
 
 .weekday {
   color: var(--color-text-muted);
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: 0.75rem;
   text-align: center;
 }
 
-.emptyCell {
-  min-block-size: 2.25rem;
-}
-
 .day {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 2.25rem;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--color-text);
-  font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
-  cursor: pointer;
-}
-
-.day:hover:not(:disabled) {
-  background: var(--color-secondary);
-}
-
-.day:disabled {
-  color: var(--color-text-muted);
-  opacity: 0.45;
-  cursor: not-allowed;
 }
 
 .today {
-  border-color: var(--color-primary);
+  color: var(--color-primary);
   font-weight: 700;
 }
 
 .selected,
-.selected:hover:not(:disabled) {
-  border-color: var(--color-primary);
+.selected:hover:enabled {
   background: var(--color-primary);
   color: var(--color-on-primary);
   font-weight: 700;
 }
 
-.footer {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding-block-start: var(--space-2);
-  border-block-start: 1px solid var(--color-border);
+/* A real squircle where the browser can draw one, and a rounded square elsewhere. */
+@supports (corner-shape: squircle) {
+  .day {
+    border-radius: 50%;
+    corner-shape: squircle;
+  }
 }
 
 .footerButton {
-  padding: var(--space-1) var(--space-2);
-  border: none;
-  border-radius: var(--radius-control);
-  background: transparent;
+  padding-inline: var(--space-2);
   color: var(--color-primary);
-  font-size: 0.875rem;
-  font-weight: 700;
-  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
-.footerButton:hover:not(:disabled) {
-  background: var(--color-secondary);
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem) scale(0.95);
+  }
 }
 
-.footerButton:disabled {
-  color: var(--color-text-muted);
-  cursor: not-allowed;
+@media (prefers-reduced-motion: reduce) {
+  .popover {
+    animation: none;
+  }
 }
