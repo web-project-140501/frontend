@@ -35,6 +35,7 @@ import { Sidebar } from '@/shared/ui/Sidebar'
 import { Skeleton } from '@/shared/ui/Skeleton'
 import { Slider } from '@/shared/ui/Slider'
 import { Spinner } from '@/shared/ui/Spinner'
+import { Switch } from '@/shared/ui/Switch'
 import { Table } from '@/shared/ui/Table'
 import { Textarea } from '@/shared/ui/Textarea'
 import { Timeline } from '@/shared/ui/Timeline'
@@ -105,6 +106,7 @@ export function ComponentShowcase() {
   const [smallPage, setSmallPage] = useState(1)
   const [rating, setRating] = useState(3)
   const [inStockOnly, setInStockOnly] = useState(true)
+  const [wantsNews, setWantsNews] = useState(true)
   const [termsAccepted, setTermsAccepted] = useState(false)
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['mobile'])
   const [maxPrice, setMaxPrice] = useState(2500000)
@@ -331,6 +333,21 @@ export function ComponentShowcase() {
             { value: 'night', label: 'شب', description: '۱۹ تا ۲۲', disabled: true },
           ]}
         />
+      </Sample>
+
+      <Sample name="Switch">
+        <div className={styles.fields}>
+          <Card>
+            <Switch
+              label="خبر تخفیف‌ها"
+              description="تخفیف‌های تازه را به من خبر بده."
+              checked={wantsNews}
+              onChange={(event) => setWantsNews(event.target.checked)}
+            />
+            <Switch label="خبر موجود شدن کالا" />
+            <Switch label="گزینهٔ غیرفعال" disabled />
+          </Card>
+        </div>
       </Sample>
 
       <Sample name="Checkbox">

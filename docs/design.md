@@ -94,7 +94,7 @@ Some are built and some will be built progressively.
 - [ ] Tabs (optional)
 - [x] Skeleton (optional)
 - [x] Toast (optional)
-- [ ] Switch (optional)
+- [x] Switch (optional)
 - [x] Slider (optional)
 - [ ] Toggle (optional)
 - [ ] ToggleGroup (optional)
