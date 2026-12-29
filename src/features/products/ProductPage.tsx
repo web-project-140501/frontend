@@ -1,13 +1,18 @@
-import { Store } from 'lucide-react'
+import { Package, Store, Tag } from 'lucide-react'
+import { useState } from 'react'
 import { useParams } from 'react-router'
 import type { Product } from '@/shared/types/models'
+import { Badge } from '@/shared/ui/Badge'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { Card } from '@/shared/ui/Card'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Spinner } from '@/shared/ui/Spinner'
 import { useProduct } from './api/useProducts'
+import { Price } from './components/Price'
 import { ProductGallery } from './components/ProductGallery'
+import { VariantSelector } from './components/VariantSelector'
+import { getMainVariant } from './utils/mainVariant'
 import styles from './ProductPage.module.css'
 
 export function ProductPage() {
@@ -33,18 +38,49 @@ export function ProductPage() {
 }
 
 function ProductDetails({ product }: { product: Product }) {
+  const [selectedId, setSelectedId] = useState<string>()
+  const { variants } = product
+  const variant =
+    variants.find(({ id }) => id === selectedId) ??
+    (variants.length ? getMainVariant(product) : null)
+
   return (
     <Card as="article" className={styles.page}>
       <ProductGallery title={product.title} images={product.images} />
 
       <div className={styles.details}>
-        <h1>{product.title}</h1>
+        <div>
+          <h1>{product.title}</h1>
+          {variant && (
+            <VariantSelector variants={variants} value={variant.id} onChange={setSelectedId} />
+          )}
+        </div>
 
-        <p className={styles.row}>
-          <Store size={18} aria-hidden="true" />
-          فروشنده
-          <strong>{product.seller_name}</strong>
-        </p>
+        <div className={styles.offer}>
+          <p className={styles.row}>
+            <Store size={18} aria-hidden="true" />
+            فروشنده
+            <strong>{product.seller_name}</strong>
+          </p>
+          <div role="status" aria-label="قیمت و موجودی" aria-atomic="true">
+            <p className={styles.row}>
+              <Package size={18} aria-hidden="true" />
+              وضعیت کالا
+              {variant && variant.stock > 0 ? (
+                <Badge variant="success">{variant.stock.toLocaleString('fa-IR')} عدد موجود</Badge>
+              ) : (
+                <Badge variant="danger">ناموجود</Badge>
+              )}
+            </p>
+            {variant && (
+              <div className={styles.row}>
+                <Tag size={18} aria-hidden="true" />
+                قیمت
+                <Price amount={variant.price} originalAmount={variant.original_price} />
+              </div>
+            )}
+          </div>
+        </div>
 
         <section className={styles.description}>
           <h2>جزئیات کالا</h2>

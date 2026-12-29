@@ -12,11 +12,24 @@
   font-size: 1.375rem;
 }
 
+.offer {
+  align-self: start;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-background);
+}
+
 .row {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   font-size: 0.9375rem;
+}
+
+.row:not(:last-child) {
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-border);
 }
 
 .row svg {
@@ -26,6 +39,10 @@
 
 .row > :last-child {
   margin-inline-start: auto;
+}
+
+.offer > .row {
+  margin-block-end: var(--space-3);
 }
 
 .description {
