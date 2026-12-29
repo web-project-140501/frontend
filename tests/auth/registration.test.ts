@@ -1,10 +1,12 @@
-import { expect, test } from 'vitest'
-import { getCurrentUser, login, logout, register } from '@/features/auth/api/authApi'
+import { afterEach, expect, test, vi } from 'vitest'
+import { getCurrentUser, login, loginDemo, logout, register } from '@/features/auth/api/authApi'
 import { ApiError } from '@/shared/utils/ApiError'
 
 import './browserCrypto'
 
 const account = { name: ' نگار ', email: ' Test@Example.COM ', password: 'a sample passphrase' }
+
+afterEach(() => vi.restoreAllMocks())
 
 test.each(['name@shop..com', 'name.@shop.com', 'name@-shop.com', 'name@shop.com.'])(
   'rejects malformed email %s before creating an account',
@@ -15,6 +17,30 @@ test.each(['name@shop..com', 'name.@shop.com', 'name@-shop.com', 'name@shop.com.
     expect(await getCurrentUser()).toBeNull()
   },
 )
+
+test('a failed session write does not leave an account blocking a retry', async () => {
+  const save = Storage.prototype.setItem
+  const storage = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (
+    this: Storage,
+    key,
+    value,
+  ) {
+    if (key === 'current_user_id') throw new DOMException('Full', 'QuotaExceededError')
+    save.call(this, key, value)
+  })
+  await expect(register(account)).rejects.toBeInstanceOf(ApiError)
+  expect(await getCurrentUser()).toBeNull()
+  storage.mockRestore()
+  await expect(register(account)).resolves.toMatchObject({ email: 'test@example.com' })
+})
+
+test('reports a storage failure on login as an API error', async () => {
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+    throw new DOMException('Full', 'QuotaExceededError')
+  })
+  await expect(loginDemo('customer')).rejects.toBeInstanceOf(ApiError)
+  expect(await getCurrentUser()).toBeNull()
+})
 
 test('registers a customer, keeps the password private and supports signing in again', async () => {
   const user = await register(account)

@@ -58,6 +58,22 @@ function readUsers() {
   return readStorage<MockUser[]>('users', mockUsers)
 }
 
+function saveSession(id: string | null) {
+  try {
+    setCurrentUserId(id)
+  } catch {
+    throw new ApiError('ذخیرهٔ وضعیت ورود انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کنید.')
+  }
+}
+
+function saveUsers(users: MockUser[]) {
+  try {
+    writeStorage('users', users)
+  } catch {
+    throw new ApiError('ذخیرهٔ حساب انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کنید.')
+  }
+}
+
 // The password must not leave this file.
 function withoutPassword({ id, name, email, role, is_active }: MockUser): User {
   return { id, name, email, role, is_active }
@@ -78,7 +94,7 @@ export async function login(input: LoginInput): Promise<User> {
   if (!user || user.password !== password) throw new ApiError('ایمیل یا گذرواژه درست نیست.')
   if (!user.is_active) throw new ApiError('این حساب غیرفعال است. با پشتیبانی تماس بگیرید.')
 
-  setCurrentUserId(user.id)
+  saveSession(user.id)
   return withoutPassword(user)
 }
 
@@ -107,16 +123,18 @@ export async function register(input: RegisterInput): Promise<User> {
     role: 'customer',
     is_active: true,
   }
+  saveUsers([...users, user])
   try {
-    writeStorage('users', [...users, user])
-    setCurrentUserId(id)
-  } catch {
-    throw new ApiError('ذخیرهٔ حساب انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کنید.')
+    saveSession(id)
+  } catch (error) {
+    // A failed signup must not reserve the email and prevent another attempt.
+    saveUsers(users)
+    throw error
   }
   return withoutPassword(user)
 }
 
 // Phase 2: POST /api/auth/logout/
 export async function logout(): Promise<void> {
-  setCurrentUserId(null)
+  saveSession(null)
 }
