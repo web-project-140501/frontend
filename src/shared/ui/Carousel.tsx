@@ -112,7 +112,7 @@ export function Carousel({
             onClick={() => goToSlide(safeIndex - 1)}
             className={`${styles.arrow} ${styles.prev}`}
           >
-            <ChevronRight size={20} aria-hidden="true" />
+            <ChevronRight size={18} aria-hidden="true" />
           </button>
         )}
 
@@ -142,7 +142,7 @@ export function Carousel({
             onClick={() => goToSlide(safeIndex + 1)}
             className={`${styles.arrow} ${styles.next}`}
           >
-            <ChevronLeft size={20} aria-hidden="true" />
+            <ChevronLeft size={18} aria-hidden="true" />
           </button>
         )}
       </div>
