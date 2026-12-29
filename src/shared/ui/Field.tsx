@@ -5,14 +5,17 @@ type FieldProps = {
   id: string
   label: string
   error?: string
+  // On the border is for boxes people type in. Hidden is for boxes that show the title inside.
+  title?: 'above' | 'onBorder' | 'hidden'
   children: ReactNode
 }
 
-// The label and error text around Input, Select and Textarea. Pages do not use it directly.
-export function Field({ id, label, error, children }: FieldProps) {
+// The title and error text around Input, Select, Textarea and similar fields.
+// Pages do not use it directly.
+export function Field({ id, label, error, title = 'above', children }: FieldProps) {
   return (
-    <div className={styles.field}>
-      <label htmlFor={id} className={styles.label}>
+    <div className={`${styles.field} ${title === 'onBorder' ? styles.titleOnBorder : ''}`}>
+      <label htmlFor={id} className={title === 'hidden' ? 'visually-hidden' : styles.label}>
         {label}
       </label>
       {children}

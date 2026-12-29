@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { useId, type ComponentProps } from 'react'
 import { Field } from './Field'
 import styles from './Field.module.css'
@@ -12,14 +13,17 @@ export function Select({ label, error, id, className = '', ...props }: SelectPro
   const fieldId = id ?? generatedId
 
   return (
-    <Field id={fieldId} label={label} error={error}>
-      <select
-        id={fieldId}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${fieldId}-error` : undefined}
-        className={`${styles.input} ${className}`}
-        {...props}
-      />
+    <Field id={fieldId} label={label} error={error} title="onBorder">
+      <div className={styles.select}>
+        <select
+          id={fieldId}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${fieldId}-error` : undefined}
+          className={`${styles.input} ${className}`}
+          {...props}
+        />
+        <ChevronDown size={16} aria-hidden="true" className={styles.selectIcon} />
+      </div>
     </Field>
   )
 }
