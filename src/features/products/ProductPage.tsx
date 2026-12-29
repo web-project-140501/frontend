@@ -9,6 +9,7 @@ import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Spinner } from '@/shared/ui/Spinner'
 import { useProduct } from './api/useProducts'
+import { AddToCart } from './components/AddToCart'
 import { Price } from './components/Price'
 import { ProductGallery } from './components/ProductGallery'
 import { VariantSelector } from './components/VariantSelector'
@@ -87,6 +88,7 @@ function ProductDetails({ product }: { product: Product }) {
               </div>
             )}
           </div>
+          {variant && <AddToCart key={variant.id} variant={variant} />}
         </div>
 
         <section className={styles.description}>
