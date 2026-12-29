@@ -3,6 +3,17 @@ import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { Carousel } from '@/shared/ui/Carousel'
 
+test('keeps focus in the carousel when the last step disables the arrow', async () => {
+  const user = userEvent.setup()
+  render(<Carousel label="عکس‌ها">{['اول', 'دوم']}</Carousel>)
+  const next = screen.getByRole('button', { name: 'اسلاید بعدی' })
+  next.focus()
+  await user.keyboard('{Enter}')
+  expect(screen.getByRole('region', { name: 'عکس‌ها' })).toHaveFocus()
+  await user.keyboard('{ArrowRight}')
+  expect(next).toBeEnabled()
+})
+
 test('uses arrow keys on the gallery and leaves text editing to the input inside a slide', async () => {
   const user = userEvent.setup()
   render(
