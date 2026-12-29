@@ -1,0 +1,9 @@
+.models label {
+  flex: 1 1 5.75rem;
+  justify-content: center;
+  text-wrap: balance;
+}
+
+.models label:has(:checked) {
+  background: var(--color-background);
+}
