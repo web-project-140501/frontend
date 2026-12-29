@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, type CSSProperties } from 'react'
 import fieldStyles from './Field.module.css'
 import styles from './Slider.module.css'
 
@@ -38,7 +38,8 @@ export function Slider({
   const errorId = `${fieldId}-error`
   const safeMax = Math.max(min, max)
   const clampedValue = Math.min(safeMax, Math.max(min, value))
-  const percent = safeMax > min ? ((clampedValue - min) / (safeMax - min)) * 100 : 0
+  // How much of the track is filled, from 0 to 1.
+  const filled = safeMax > min ? (clampedValue - min) / (safeMax - min) : 0
   const formattedValue = formatValue(clampedValue)
 
   return (
@@ -54,7 +55,7 @@ export function Slider({
         className={`${styles.control} ${disabled ? styles.disabled : ''} ${error ? styles.errorControl : ''}`}
       >
         <span aria-hidden="true" className={styles.track}>
-          <span className={styles.fill} style={{ inlineSize: `${percent}%` }} />
+          <span className={styles.fill} style={{ '--filled': filled } as CSSProperties} />
         </span>
         <input
           id={fieldId}
