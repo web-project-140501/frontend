@@ -24,3 +24,9 @@ test('returns a product with all its variants by id', async () => {
 test('returns null when the product does not exist', async () => {
   expect(await getProduct('missing')).toBeNull()
 })
+
+test('counts and orders the selected category before pagination', async () => {
+  const page = await getProducts({ category_id: 'mobile', ordering: '-created_at', page_size: 1 })
+  expect(page.count).toBe(3)
+  expect(page.results.map((item) => item.id)).toEqual(['charger'])
+})

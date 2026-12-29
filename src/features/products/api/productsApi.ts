@@ -5,8 +5,9 @@ import { paginate } from '@/shared/utils/paginate'
 import { readStorage } from '@/shared/utils/storage'
 import { getDiscountPercent, getMainVariant } from '@/features/products/utils/mainVariant'
 
-// Task A8 adds search, category, price range and the other orders here.
+// Task A8 adds search, price range and the other orders here.
 export type ProductFilters = {
+  category_id?: string
   is_suggested?: boolean
   has_discount?: boolean
   ordering?: '-created_at'
@@ -22,6 +23,9 @@ function readProducts() {
 export async function getProducts(filters: ProductFilters = {}): Promise<Page<Product>> {
   let products = readProducts()
 
+  if (filters.category_id) {
+    products = products.filter((product) => product.category_id === filters.category_id)
+  }
   if (filters.is_suggested) {
     products = products.filter((product) => product.is_suggested)
   }
