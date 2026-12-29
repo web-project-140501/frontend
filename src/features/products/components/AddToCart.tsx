@@ -10,8 +10,9 @@ import styles from './AddToCart.module.css'
 export function AddToCart({ variant }: { variant: ProductVariant }) {
   const { cart, inCart, add } = useProductCart(variant.id)
   const [quantity, setQuantity] = useState(1)
+  const [valid, setValid] = useState(true)
   const remaining = variant.stock - inCart
-  const canAdd = remaining > 0 && cart.isSuccess && !add.isPending
+  const canAdd = valid && remaining > 0 && cart.isSuccess && !add.isPending
   const amount = Math.min(quantity, remaining)
 
   if (cart.isError)
@@ -32,6 +33,14 @@ export function AddToCart({ variant }: { variant: ProductVariant }) {
           max={remaining}
           disabled={add.isPending}
           onChange={setQuantity}
+          onValidityChange={setValid}
+          error={
+            valid
+              ? undefined
+              : remaining === 1
+                ? 'فقط ۱ عدد می‌توانید اضافه کنید.'
+                : `یک عدد صحیح از ۱ تا ${remaining.toLocaleString('fa-IR')} وارد کنید.`
+          }
         />
       )}
       <Button

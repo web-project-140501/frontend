@@ -15,6 +15,10 @@
   gap: var(--space-2);
 }
 
+.actions > div:has(input) > p {
+  flex-basis: 100%;
+}
+
 .actions .buy {
   min-block-size: 2.75rem;
   font-weight: 700;

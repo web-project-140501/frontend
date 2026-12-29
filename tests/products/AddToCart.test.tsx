@@ -6,6 +6,29 @@ import { writeStorage } from '@/shared/utils/storage'
 import { renderApp } from '../renderApp'
 import { testProducts } from '../testProducts'
 
+test('blocks invalid typed quantities instead of silently adding a different quantity', async () => {
+  const user = userEvent.setup()
+  renderApp('/products/headphone')
+  const quantity = await screen.findByRole('spinbutton', { name: 'تعداد' })
+  const buy = screen.getByRole('button', { name: 'افزودن به سبد خرید' })
+  for (const draft of ['', '۰', '۹۹', '-۲', '۱٫۵']) {
+    await user.clear(quantity)
+    if (draft) await user.type(quantity, draft)
+    expect(buy).toBeDisabled()
+    await user.tab()
+    expect(quantity).toBeInvalid()
+    expect(quantity).toHaveAccessibleDescription(/۱ تا ۵/)
+    expect(buy).toBeDisabled()
+  }
+  expect(await getCart()).toEqual([])
+  await user.clear(quantity)
+  await user.type(quantity, '۳')
+  expect(quantity).toBeValid()
+  await user.click(buy)
+  await screen.findByRole('link', { name: 'سبد خرید، ۳ کالا' })
+  expect(await getCart()).toMatchObject([{ variant_id: 'headphone-1', quantity: 3 }])
+})
+
 test('adds the selected model and quantity, then limits further additions to the remaining stock', async () => {
   const user = userEvent.setup()
   renderApp('/products/phone')
