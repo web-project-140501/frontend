@@ -68,6 +68,80 @@
   outline-offset: 2px;
 }
 
+.choice {
+  display: none;
+}
+
+@media (width < 40rem) {
+  .offer {
+    display: contents;
+  }
+
+  .offer > .row {
+    margin-block-end: 0;
+    border-block-end: 0;
+    padding-block-end: 0;
+  }
+
+  .purchase {
+    z-index: 2;
+    align-self: start;
+    margin-inline: calc(-1 * var(--space-3));
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-floating);
+  }
+
+  .status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .status .row {
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-1);
+    border: 0;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+
+  .status .row > :last-child {
+    margin: 0;
+  }
+
+  .status > div {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .status .row svg,
+  .caption {
+    display: none;
+  }
+
+  .choice {
+    display: block;
+    font-weight: 700;
+  }
+}
+
+/* Keep the purchase controls within reach without covering the footer or a short screen. */
+@media (width < 40rem) and (min-height: 37rem) {
+  .purchase {
+    position: sticky;
+    inset-block-end: max(var(--space-2), env(safe-area-inset-bottom));
+  }
+
+  .details:has(input[type='radio']:focus-visible) .purchase {
+    position: static;
+  }
+}
+
 @media (min-width: 40rem) {
   .page {
     grid-template-columns: 44% minmax(0, 1fr);

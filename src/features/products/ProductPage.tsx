@@ -66,27 +66,35 @@ function ProductDetails({ product }: { product: Product }) {
             فروشنده
             <strong>{product.seller_name}</strong>
           </p>
-          <div role="status" aria-label="قیمت و موجودی" aria-atomic="true">
-            <p className={styles.row}>
-              <Package size={18} aria-hidden="true" />
-              وضعیت کالا
-              {!variant || variant.stock <= 0 ? (
-                <Badge variant="danger">ناموجود</Badge>
-              ) : variant.stock === 1 ? (
-                <Badge variant="warning">فقط ۱ عدد باقی مانده</Badge>
-              ) : (
-                <Badge variant="success">{variant.stock.toLocaleString('fa-IR')} عدد موجود</Badge>
+          <div className={styles.purchase}>
+            <div
+              className={styles.status}
+              role="status"
+              aria-label="قیمت و موجودی"
+              aria-atomic="true"
+            >
+              <p className={styles.row}>
+                <Package size={18} aria-hidden="true" />
+                <span className={styles.caption}>وضعیت کالا</span>
+                {variant && <span className={styles.choice}>مدل {variant.name}</span>}
+                {!variant || variant.stock <= 0 ? (
+                  <Badge variant="danger">ناموجود</Badge>
+                ) : variant.stock === 1 ? (
+                  <Badge variant="warning">فقط ۱ عدد باقی مانده</Badge>
+                ) : (
+                  <Badge variant="success">{variant.stock.toLocaleString('fa-IR')} عدد موجود</Badge>
+                )}
+              </p>
+              {variant && (
+                <div className={styles.row}>
+                  <Tag size={18} aria-hidden="true" />
+                  <span className={styles.caption}>قیمت</span>
+                  <Price amount={variant.price} originalAmount={variant.original_price} />
+                </div>
               )}
-            </p>
-            {variant && (
-              <div className={styles.row}>
-                <Tag size={18} aria-hidden="true" />
-                قیمت
-                <Price amount={variant.price} originalAmount={variant.original_price} />
-              </div>
-            )}
+            </div>
+            {variant && <AddToCart key={variant.id} variant={variant} />}
           </div>
-          {variant && <AddToCart key={variant.id} variant={variant} />}
         </div>
 
         <section className={styles.description}>
