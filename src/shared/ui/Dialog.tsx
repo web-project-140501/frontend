@@ -55,20 +55,18 @@ export function Dialog({
     >
       <div className={styles.surface}>
         <header className={styles.header}>
-          <div className={styles.heading}>
-            <h2 id={titleId} className={styles.title}>
-              {title}
-            </h2>
-            {description && (
-              <p id={descriptionId} className={styles.description}>
-                {description}
-              </p>
-            )}
-          </div>
-          <button type="button" aria-label="بستن پنجره" onClick={onClose} className={styles.close}>
-            <X size={20} aria-hidden="true" />
-          </button>
+          <h2 id={titleId} className={styles.title}>
+            {title}
+          </h2>
+          {description && (
+            <p id={descriptionId} className={styles.description}>
+              {description}
+            </p>
+          )}
         </header>
+        <button type="button" aria-label="بستن پنجره" onClick={onClose} className={styles.close}>
+          <X size={20} aria-hidden="true" />
+        </button>
 
         <div className={styles.body}>{children}</div>
 

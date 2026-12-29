@@ -35,10 +35,12 @@ export function ConfirmDialog({
   return (
     <dialog ref={dialogRef} aria-labelledby={titleId} onCancel={onCancel} className={styles.dialog}>
       <form action={onConfirm} className={styles.form}>
-        <h2 id={titleId} className={styles.title}>
-          {title}
-        </h2>
-        <p>{description}</p>
+        <header className={styles.header}>
+          <h2 id={titleId} className={styles.title}>
+            {title}
+          </h2>
+          <p className={styles.description}>{description}</p>
+        </header>
         {children}
         <div className={styles.actions}>
           <Button type="submit" variant="danger">

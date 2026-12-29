@@ -5,64 +5,62 @@
   border-radius: var(--radius-card);
   background: var(--color-surface);
   color: var(--color-text);
-  box-shadow: var(--shadow-floating);
+  box-shadow: 0 0.5rem 1.5rem -0.5rem rgb(0 0 0 / 18%);
+  animation: enter 150ms ease-out;
 }
 
 .dialog::backdrop {
-  background: rgb(0 0 0 / 45%);
+  background: rgb(0 0 0 / 35%);
+  animation: fade 150ms ease-out;
 }
 
 .sm {
-  inline-size: min(24rem, calc(100% - 2 * var(--space-4)));
+  inline-size: min(22rem, calc(100% - 2 * var(--space-4)));
 }
 
 .md {
-  inline-size: min(32rem, calc(100% - 2 * var(--space-4)));
+  inline-size: min(28rem, calc(100% - 2 * var(--space-4)));
 }
 
 .lg {
-  inline-size: min(44rem, calc(100% - 2 * var(--space-4)));
+  inline-size: min(40rem, calc(100% - 2 * var(--space-4)));
 }
 
 .surface {
+  position: relative;
   display: flex;
   flex-direction: column;
+  gap: var(--space-4);
   max-block-size: calc(100dvh - 2 * var(--space-6));
+  padding-block: var(--space-6);
 }
 
+/* Room on both sides for the close button, so the title stays in the middle. */
 .header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-6);
-  border-block-end: 1px solid var(--color-border);
-}
-
-.heading {
   display: grid;
   gap: var(--space-1);
-  min-inline-size: 0;
+  padding-inline: 3rem;
+  text-align: center;
 }
 
 .title {
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
 }
 
 .description {
   color: var(--color-text-muted);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 
 .close {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-3);
   display: inline-flex;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  min-width: var(--control-medium);
-  min-height: var(--control-medium);
-  margin-block-start: -0.25rem;
-  margin-inline-end: -0.5rem;
+  width: var(--control-small);
+  height: var(--control-small);
   padding: 0;
   border: none;
   border-radius: var(--radius-control);
@@ -76,18 +74,43 @@
   color: var(--color-text);
 }
 
+.close:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}
+
 .body {
   flex: 1;
   min-block-size: 0;
   overflow-y: auto;
-  padding: var(--space-4) var(--space-6);
+  padding-inline: var(--space-6);
+  font-size: 0.875rem;
 }
 
 .footer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-4) var(--space-6);
-  border-block-start: 1px solid var(--color-border);
+  padding-inline: var(--space-6);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .dialog::backdrop {
+    animation: none;
+  }
 }
