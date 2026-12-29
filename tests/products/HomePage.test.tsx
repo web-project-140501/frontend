@@ -1,7 +1,9 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import * as productsApi from '@/features/products/api/productsApi'
+import { writeStorage } from '@/shared/utils/storage'
+import { testProducts } from '../testProducts'
 import { renderApp } from '../renderApp'
 
 vi.mock('@/features/products/api/productsApi', { spy: true })
@@ -14,4 +16,51 @@ test('shows an error and loads the products again on retry', async () => {
   await user.click(await screen.findByRole('button', { name: 'تلاش دوباره' }))
 
   expect(await screen.findByRole('heading', { name: 'کالاهای تازه' })).toBeInTheDocument()
+})
+
+test('shows suggestions, main categories and the newest products in date order', async () => {
+  renderApp()
+  const suggestions = await screen.findByRole('region', { name: 'پیشنهاد بلوما' })
+  expect(within(suggestions).getByRole('link', { name: 'هدفون بی‌سیم' })).toBeInTheDocument()
+  const categories = screen.getByRole('navigation', { name: 'دسته‌بندی کالاها' })
+  expect(within(categories).getAllByRole('link')).toHaveLength(4)
+  const latest = screen.getByRole('region', { name: 'کالاهای تازه' })
+  expect(within(latest).getAllByRole('link')[0]).toHaveAttribute('href', '/products/lamp')
+})
+
+test('opens only the selected collection and can return to all sections', async () => {
+  const user = userEvent.setup()
+  renderApp()
+  await user.click(await screen.findByRole('link', { name: 'صوتی' }))
+  const group = await screen.findByRole('region', { name: 'صوتی' })
+  expect(within(group).getByRole('link', { name: 'اسپیکر قابل حمل' })).toBeInTheDocument()
+  expect(within(group).queryByRole('link', { name: 'گوشی هوشمند نوا' })).not.toBeInTheDocument()
+  await user.click(screen.getByRole('link', { name: 'بازگشت به ویترین' }))
+  expect(await screen.findByRole('heading', { name: 'پیشنهاد بلوما' })).toBeInTheDocument()
+})
+
+test('a product created by a seller appears first among new arrivals', async () => {
+  const product = {
+    ...testProducts[0],
+    id: 'just-added',
+    title: 'محصول جدید فروشنده',
+    created_at: '2027-01-01T00:00:00Z',
+  }
+  writeStorage('products', [...testProducts, product])
+  renderApp()
+  const latest = await screen.findByRole('region', { name: 'کالاهای تازه' })
+  expect(within(latest).getAllByRole('link')[0]).toHaveAccessibleName(product.title)
+})
+
+test('keeps a way out of an empty category', async () => {
+  writeStorage('categories', [{ id: 'empty', name: 'نوشت‌افزار' }])
+  renderApp('/?category=empty')
+  expect(await screen.findByText('هنوز کالایی در این دسته نیست.')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'بازگشت به ویترین' })).toBeInTheDocument()
+})
+
+test('shows an empty shop when there are no products', async () => {
+  writeStorage('products', [])
+  renderApp()
+  expect(await screen.findByText('هنوز کالایی نیست')).toBeInTheDocument()
 })
