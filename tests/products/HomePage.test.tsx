@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import * as productsApi from '@/features/products/api/productsApi'
@@ -8,14 +8,41 @@ import { renderApp } from '../renderApp'
 
 vi.mock('@/features/products/api/productsApi', { spy: true })
 
+test('follows a link to new arrivals once the section has loaded', async () => {
+  const original = Element.prototype.scrollIntoView
+  const scroll = vi.fn()
+  Element.prototype.scrollIntoView = scroll
+  try {
+    renderApp('/#new')
+    const latest = await screen.findByRole('region', { name: 'کالاهای تازه' })
+    await waitFor(() => expect(scroll.mock.contexts).toContain(latest))
+  } finally {
+    Element.prototype.scrollIntoView = original
+  }
+})
+
 test('shows an error and loads the products again on retry', async () => {
   const user = userEvent.setup()
   vi.mocked(productsApi.getProducts).mockRejectedValueOnce(new Error('offline'))
   renderApp()
 
-  await user.click(await screen.findByRole('button', { name: 'تلاش دوباره' }))
+  const retry = await screen.findByRole('button', { name: 'تلاش دوباره' })
+  expect(await screen.findByRole('region', { name: 'کالاهای تازه' })).toBeInTheDocument()
+  await user.click(retry)
 
+  const suggestions = await screen.findByRole('region', { name: 'پیشنهاد بلوما' })
+  expect(await within(suggestions).findByRole('link', { name: 'هدفون بی‌سیم' })).toBeInTheDocument()
   expect(await screen.findByRole('heading', { name: 'کالاهای تازه' })).toBeInTheDocument()
+})
+
+test('keeps the shop visible if only categories fail and can retry them', async () => {
+  const user = userEvent.setup()
+  vi.mocked(productsApi.getCategories).mockRejectedValueOnce(new Error('offline'))
+  renderApp()
+  const retry = await screen.findByRole('button', { name: 'تلاش دوباره' })
+  expect(await screen.findByRole('region', { name: 'کالاهای تازه' })).toBeInTheDocument()
+  await user.click(retry)
+  expect(await screen.findByRole('link', { name: 'صوتی' })).toBeInTheDocument()
 })
 
 test('shows suggestions, main categories and the newest products in date order', async () => {

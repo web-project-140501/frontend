@@ -1,5 +1,5 @@
 import { ArrowLeft, BadgePercent, Clock3, Sparkles, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import type { Category, Product } from '@/shared/types/models'
 import { Button } from '@/shared/ui/Button'
@@ -15,22 +15,25 @@ import styles from './HomePage.module.css'
 export function HomePage() {
   const categories = useCategories()
   const [params] = useSearchParams()
-  const selected = categories.data?.find((item) => item.id === params.get('category'))
+  const categoryId = params.get('category')
+  const selected = categories.data?.find((item) => item.id === categoryId)
 
   return (
     <div className={styles.page}>
       <ShopBanner />
-      {categories.isPending ? (
-        <Spinner />
-      ) : categories.isError ? (
+      {categories.isError ? (
         <ErrorState title="دسته‌ها بارگذاری نشدند" onRetry={() => categories.refetch()} />
+      ) : categories.isPending ? (
+        <Spinner />
       ) : (
-        <>
-          {categories.data.length > 0 && (
-            <HomeCategories categories={categories.data} selected={selected?.id} />
-          )}
-          {selected ? <Collection key={selected.id} category={selected} /> : <Storefront />}
-        </>
+        categories.data.length > 0 && (
+          <HomeCategories categories={categories.data} selected={selected?.id} />
+        )
+      )}
+      {selected ? (
+        <Collection key={selected.id} category={selected} />
+      ) : (
+        (!categoryId || categories.isSuccess) && <Storefront />
       )}
     </div>
   )
@@ -47,19 +50,26 @@ function Storefront() {
     { id: 'new', title: 'کالاهای تازه', Icon: Clock3, query: newest },
     { id: 'discounted', title: 'تخفیف‌دارها', Icon: BadgePercent, query: discounted },
   ]
-  const failed = sections.filter(({ query }) => query.isError)
-  const ready = !failed.length && !sections.some(({ query }) => query.isPending)
+  const ready = !sections.some(({ query }) => query.isPending)
+  const waitingForSection = useRef(false)
 
-  // An anchor can be requested before its section has loaded.
+  // Only handle an anchor that was absent during navigation. The router
+  // restores the previous scroll position when returning from a product.
   useEffect(() => {
-    if (ready && hash) document.getElementById(hash.slice(1))?.scrollIntoView?.()
+    if (!ready || !hash) {
+      waitingForSection.current = Boolean(hash)
+      return
+    }
+    if (!waitingForSection.current) return
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(hash.slice(1))?.scrollIntoView?.()
+      waitingForSection.current = false
+    })
+    return () => cancelAnimationFrame(frame)
   }, [ready, hash])
 
-  if (failed.length > 0) {
-    return <ErrorState onRetry={() => failed.forEach(({ query }) => query.refetch())} />
-  }
-  if (!ready) return <Spinner />
-  if (newest.data?.count === 0) {
+  if (sections.every(({ query }) => query.isPending)) return <Spinner />
+  if (sections.every(({ query }) => query.data?.count === 0)) {
     return <EmptyState title="هنوز کالایی نیست" description="به‌زودی کالاها اضافه می‌شوند." />
   }
 
@@ -76,7 +86,11 @@ function Storefront() {
           </Link>
         )}
       </div>
-      {query.data?.count ? (
+      {query.isError ? (
+        <ErrorState title={`${title} بارگذاری نشد`} onRetry={() => query.refetch()} />
+      ) : query.isPending ? (
+        <Spinner />
+      ) : query.data.count ? (
         <Grid products={query.data.results} />
       ) : (
         <p>فعلاً کالایی در این بخش نیست.</p>
