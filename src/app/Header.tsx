@@ -2,6 +2,8 @@ import { LogIn, UserRound } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
 import { useAuth } from '@/features/auth/api/useAuth'
 import { CartLink } from '@/features/cart/components/CartLink'
+import { CartPreview } from '@/features/cart/components/CartPreview'
+import { useCartPreview } from '@/features/cart/hooks/useCartPreview'
 import { useScrollingDown } from '@/shared/hooks/useScrollingDown'
 import { ToastList } from '@/shared/ui/Toast'
 import styles from './Header.module.css'
@@ -17,6 +19,7 @@ const roleLinks = {
 export function Header() {
   const { user } = useAuth()
   const { isScrollingDown, hasTurnedHere } = useScrollingDown()
+  const cartPreview = useCartPreview()
   const roleLink = roleLinks[user?.role ?? 'customer']
 
   const headerClasses = [
@@ -26,7 +29,8 @@ export function Header() {
   ]
 
   return (
-    <header className={headerClasses.filter(Boolean).join(' ')}>
+    <header className={headerClasses.filter(Boolean).join(' ')} {...cartPreview.headerProps}>
+      {cartPreview.isOpen && <div aria-hidden="true" className={styles.backdrop} />}
       <div className={styles.content}>
         <Link to="/" className={styles.logo}>
           <img
@@ -58,7 +62,9 @@ export function Header() {
               ورود
             </NavLink>
           )}
-          <CartLink />
+          <div {...cartPreview.linkProps}>
+            <CartLink />
+          </div>
         </div>
       </div>
       <nav aria-label="منوی اصلی" className={styles.navigation}>
@@ -90,6 +96,11 @@ export function Header() {
           </li>
         </ul>
       </nav>
+      {cartPreview.isOpen && (
+        <section aria-label="پیش‌نمایش سبد خرید" className={styles.cartPreview}>
+          <CartPreview />
+        </section>
+      )}
       <ToastList className={styles.toasts} />
     </header>
   )

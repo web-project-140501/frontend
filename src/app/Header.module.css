@@ -4,7 +4,8 @@
   z-index: 10;
   inset-block-start: var(--space-4);
   width: 100%;
-  max-width: var(--page-width);
+  /* Its own width, so the pages can be wider or narrower. */
+  max-width: 56rem;
   margin-inline: auto;
   margin-block-start: var(--space-4);
   padding-inline: var(--space-4);
@@ -62,6 +63,31 @@
   transition: border-radius 200ms ease-out;
 }
 
+/* Darkens the page behind the header while the cart preview is open. */
+.backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: rgb(0 0 0 / 40%);
+  animation: fade 200ms ease-out;
+}
+
+/* A separate box under the header. The padding is the gap, and keeps the mouse inside. */
+.cartPreview {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: var(--space-4);
+  padding-block-start: var(--space-2);
+  pointer-events: auto;
+  animation: fade 200ms ease-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Hangs under the header, outside its height, and moves up together with the menu. */
 .toasts {
   position: absolute;
@@ -70,6 +96,7 @@
 }
 
 .animated .navigation,
+.animated .cartPreview,
 .animated .toasts {
   transition: transform 200ms ease-out;
 }
@@ -83,7 +110,7 @@
 }
 
 /* The menu is this tall. */
-.collapsed:not(:has(.navigation :focus-visible)) .toasts {
+.collapsed:not(:has(.navigation :focus-visible)) :is(.cartPreview, .toasts) {
   transform: translateY(calc(-1 * var(--control-large)));
 }
 
@@ -187,8 +214,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .cartPreview {
+    animation: none;
+  }
+
   .animated .content,
   .animated .navigation,
+  .animated .cartPreview,
   .animated .toasts {
     transition: none;
   }
