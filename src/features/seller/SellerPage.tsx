@@ -1,5 +1,36 @@
-import { EmptyState } from '@/shared/ui/EmptyState'
+import { ButtonLink } from '@/shared/ui/ButtonLink'
+import { Card } from '@/shared/ui/Card'
+import { SellerLayout } from './components/SellerLayout'
+import styles from './PanelOverview.module.css'
 
 export function SellerPage() {
-  return <EmptyState title="پنل فروشنده" description="این صفحه هنوز ساخته نشده است." />
+  return (
+    <SellerLayout>
+      <section aria-labelledby="seller-home-title" className={styles.page}>
+        <header className={styles.header}>
+          <h1 id="seller-home-title" className={styles.title}>
+            پنل فروشنده
+          </h1>
+          <p className={styles.description}>
+            از منوی کناری، کالاها، سفارش‌ها، مرجوعی‌ها و پرسش‌های مشتریان را مدیریت کنید.
+          </p>
+        </header>
+
+        <div className={styles.grid}>
+          <Card as="article" className={styles.card}>
+            <h2 className={styles.cardTitle}>کالاها</h2>
+            <p className={styles.cardText}>
+              کالاهای خود را ثبت کنید، گونه و موجودی آن‌ها را به‌روزرسانی کنید یا حذف کنید.
+            </p>
+            <div className={styles.actions}>
+              <ButtonLink to="/seller/products">مدیریت کالاها</ButtonLink>
+              <ButtonLink to="/seller/products/new" variant="secondary">
+                افزودن کالای جدید
+              </ButtonLink>
+            </div>
+          </Card>
+        </div>
+      </section>
+    </SellerLayout>
+  )
 }
