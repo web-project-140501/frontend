@@ -7,7 +7,15 @@ type TextareaProps = ComponentProps<'textarea'> & {
   error?: string
 }
 
-export function Textarea({ label, error, id, className = '', ...props }: TextareaProps) {
+export function Textarea({
+  label,
+  error,
+  id,
+  className = '',
+  // Never empty, because the styles use it to know that the box has no value.
+  placeholder = ' ',
+  ...props
+}: TextareaProps) {
   const generatedId = useId()
   const fieldId = id ?? generatedId
 
@@ -19,6 +27,7 @@ export function Textarea({ label, error, id, className = '', ...props }: Textare
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${fieldId}-error` : undefined}
         className={`${styles.input} ${styles.textarea} ${className}`}
+        placeholder={placeholder}
         {...props}
       />
     </Field>

@@ -8,11 +8,6 @@
   cursor: pointer;
 }
 
-.box > select:focus:not([aria-invalid='true']) {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 1px var(--color-primary);
-}
-
 .arrow {
   position: absolute;
   inset-block: 0;

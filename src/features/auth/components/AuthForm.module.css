@@ -32,32 +32,35 @@
   min-block-size: 2.75rem;
   font-size: 1rem;
   font-weight: 700;
+  transition: background 150ms;
 }
-.password {
-  position: relative;
-}
-.password input {
-  padding-inline-end: 3rem;
-}
-.password input::placeholder {
+.password::placeholder {
   text-align: end;
 }
-.password button {
-  position: absolute;
-  inset-block-start: 0.8125rem;
-  inset-inline-start: var(--space-1);
+.toggle {
   display: grid;
   place-items: center;
   border: none;
   background: transparent;
   border-radius: var(--radius-control);
-  inline-size: var(--control-large);
-  block-size: var(--control-large);
+  inline-size: var(--control-medium);
+  block-size: var(--control-medium);
   color: var(--color-text-muted);
   cursor: pointer;
+  transition:
+    background 150ms,
+    color 150ms,
+    opacity 150ms;
 }
-.password button:hover {
-  background: var(--color-background);
+/* With a mouse, the eye of an empty field appears only on hover. Touch screens always show it. */
+@media (hover: hover) {
+  .password:placeholder-shown:not(:hover, :autofill) ~ :not(:hover) > .toggle:not(:focus-visible) {
+    opacity: 0;
+  }
+}
+.toggle:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
 }
 .recovery {
   justify-self: start;
@@ -88,5 +91,11 @@
   .demos button {
     flex-direction: column;
     gap: var(--space-1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .panel button[type='submit'] {
+    transition: none;
   }
 }

@@ -1,4 +1,4 @@
-import { Eye, EyeOff, ShieldCheck, Store, UserRound } from 'lucide-react'
+import { ArrowLeft, Eye, EyeOff, Lock, Mail, ShieldCheck, Store, UserRound } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation } from 'react-router'
 import { Alert } from '@/shared/ui/Alert'
@@ -79,6 +79,7 @@ export function AuthForm({ registering = false }: { registering?: boolean }) {
             required
             name="name"
             label="نام و نام خانوادگی"
+            icon={<UserRound size={18} aria-hidden="true" />}
             autoComplete="name"
             error={errors.name}
             readOnly={busy}
@@ -89,6 +90,7 @@ export function AuthForm({ registering = false }: { registering?: boolean }) {
           type="email"
           name="email"
           label="ایمیل"
+          icon={<Mail size={18} aria-hidden="true" />}
           dir="ltr"
           autoComplete="email"
           placeholder="name@example.com"
@@ -97,26 +99,31 @@ export function AuthForm({ registering = false }: { registering?: boolean }) {
           error={errors.email}
           readOnly={busy}
         />
-        <div className={styles.password}>
-          <Input
-            required
-            type={visible ? 'text' : 'password'}
-            name="password"
-            label="گذرواژه"
-            dir="ltr"
-            autoComplete={registering ? 'new-password' : 'current-password'}
-            placeholder={registering ? 'حداقل ۸ نویسه' : undefined}
-            error={errors.password}
-            readOnly={busy}
-          />
-          <button
-            type="button"
-            aria-label={visible ? 'پنهان کردن گذرواژه' : 'نمایش گذرواژه'}
-            onClick={() => setVisible(!visible)}
-          >
-            <ToggleIcon size={18} aria-hidden="true" />
-          </button>
-        </div>
+        <Input
+          required
+          type={visible ? 'text' : 'password'}
+          name="password"
+          label="گذرواژه"
+          icon={<Lock size={18} aria-hidden="true" />}
+          action={
+            <button
+              type="button"
+              className={styles.toggle}
+              aria-label={visible ? 'پنهان کردن گذرواژه' : 'نمایش گذرواژه'}
+              // Keeps the cursor in the field.
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => setVisible(!visible)}
+            >
+              <ToggleIcon size={18} aria-hidden="true" />
+            </button>
+          }
+          dir="ltr"
+          className={styles.password}
+          autoComplete={registering ? 'new-password' : 'current-password'}
+          placeholder={registering ? 'حداقل ۸ نویسه' : undefined}
+          error={errors.password}
+          readOnly={busy}
+        />
         {!registering && (
           <Link className={styles.recovery} to="/forgot-password">
             گذرواژه را فراموش کرده‌ام
@@ -125,6 +132,7 @@ export function AuthForm({ registering = false }: { registering?: boolean }) {
         {message && <Alert variant="danger">{message}</Alert>}
         <Button type="submit" disabled={busy}>
           {busy ? 'در حال بررسی…' : action}
+          <ArrowLeft size={18} aria-hidden="true" />
         </Button>
       </form>
       <p className={styles.switchMode}>
