@@ -55,3 +55,20 @@ test('keeps the selection when the large viewer closes', async () => {
     'true',
   )
 })
+
+test('moves one photo for each arrow key in the large viewer', async () => {
+  const user = userEvent.setup()
+  render(<ProductGallery title="کفش" images={['/one.webp', '/two.webp', '/three.webp']} />)
+  await user.click(screen.getByRole('button', { name: 'بزرگ‌نمایی عکس ۱' }))
+  const viewer = within(screen.getByRole('dialog'))
+
+  viewer.getByRole('button', { name: 'بستن پنجره' }).focus()
+  await user.keyboard('{ArrowLeft}')
+  expect(viewer.getByText('۲ از ۳')).toBeInTheDocument()
+
+  viewer.getByRole('region', { name: 'تصاویر کالا' }).focus()
+  await user.keyboard('{ArrowLeft}')
+  expect(viewer.getByText('۳ از ۳')).toBeInTheDocument()
+  await user.keyboard('{ArrowRight}')
+  expect(viewer.getByText('۲ از ۳')).toBeInTheDocument()
+})

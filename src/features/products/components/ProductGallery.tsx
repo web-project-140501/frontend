@@ -40,6 +40,20 @@ export function ProductGallery({ title, images }: ProductGalleryProps) {
     }
   }, [current])
 
+  // The arrow keys work anywhere in the large view, not only when the carousel has focus.
+  useEffect(() => {
+    if (!expanded) return
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented) return
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+      event.preventDefault()
+      const next = current + (event.key === 'ArrowLeft' ? 1 : -1)
+      if (next >= 0 && next < images.length) setIndex(next)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [expanded, current, images.length])
+
   if (!images.length) return <img className={styles.gallery} src={placeholder} alt={title} />
 
   function photos(large: boolean) {
@@ -72,7 +86,13 @@ export function ProductGallery({ title, images }: ProductGalleryProps) {
       )
     })
     return multiple ? (
-      <Carousel label="تصاویر کالا" showDots={false} index={current} onIndexChange={setIndex}>
+      <Carousel
+        label="تصاویر کالا"
+        showDots={false}
+        arrowsOnHover
+        index={current}
+        onIndexChange={setIndex}
+      >
         {slides}
       </Carousel>
     ) : (
