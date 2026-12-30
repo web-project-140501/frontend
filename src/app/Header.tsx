@@ -30,7 +30,7 @@ export function Header() {
       <div className={styles.content}>
         <Link to="/" className={styles.logo}>
           <img
-            src="/logomark/beloma-v8-right-angle.svg"
+            src="/logomark/beloma-v9-rectangle.svg"
             alt=""
             width={256}
             height={256}

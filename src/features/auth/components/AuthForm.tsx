@@ -59,7 +59,7 @@ export function AuthForm({ registering = false }: { registering?: boolean }) {
   const ToggleIcon = visible ? EyeOff : Eye
   return (
     <Card as="section" className={styles.panel}>
-      <img src="/logomark/beloma-v8-right-angle.svg" alt="" width={40} height={40} />
+      <img src="/logomark/beloma-v9-rectangle.svg" alt="" width={40} height={40} />
       <h1>{registering ? 'ساخت حساب در بلوما' : 'ورود به بلوما'}</h1>
       <p className={styles.hint}>این فروشگاه آزمایشی است. از گذرواژهٔ واقعی استفاده نکنید.</p>
       <form
