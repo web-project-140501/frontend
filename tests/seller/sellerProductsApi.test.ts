@@ -7,6 +7,7 @@ import {
   getSellerProducts,
   updateSellerProduct,
 } from '@/features/seller/api/sellerProductsApi'
+import type { Product } from '@/shared/types/models'
 import { setCurrentUserId } from '@/shared/utils/session'
 import { writeStorage } from '@/shared/utils/storage'
 
@@ -130,4 +131,76 @@ test('deletes an owned product from storage', async () => {
   const page = await getSellerProducts({ page_size: 20 })
 
   expect(page.results.some((product) => product.id === 'headphone')).toBe(false)
+})
+
+// A sample product with more pictures than the limit and a color for each variant.
+async function saveProductWithOptions() {
+  setCurrentUserId('seller-digino')
+  const { category_name: _, ...headphone } = await getSellerProduct('headphone')
+  const product: Product = {
+    ...headphone,
+    images: ['/1.webp', '/2.webp', '/3.webp', '/4.webp'],
+    colors: [
+      { name: 'مشکی', hex: '#111111' },
+      { name: 'آبی', hex: '#2244aa' },
+    ],
+    variants: ['مشکی', 'آبی'].map((color) => ({
+      id: color,
+      name: color,
+      options: { color },
+      price: 1000,
+      original_price: null,
+      stock: 2,
+    })),
+  }
+  writeStorage('products', [product])
+  return product
+}
+
+test('keeps the variant options when a product is edited', async () => {
+  const product = await saveProductWithOptions()
+  const variants = product.variants.map(({ id, name, price, original_price }) => ({
+    id,
+    name,
+    price,
+    original_price,
+    stock: 9,
+  }))
+
+  const updated = await updateSellerProduct(product.id, { ...product, variants })
+
+  expect(updated.variants.map(({ options }) => options)).toEqual([
+    { color: 'مشکی' },
+    { color: 'آبی' },
+  ])
+})
+
+test('drops the options when they no longer match every variant', async () => {
+  const product = await saveProductWithOptions()
+  const [first, second] = product.variants
+
+  const renamed = await updateSellerProduct(product.id, {
+    ...product,
+    variants: [first, { ...second, name: 'قرمز' }],
+  })
+
+  expect(renamed.variants.every(({ options }) => options === undefined)).toBe(true)
+})
+
+test('keeps pictures over the limit but does not add more', async () => {
+  const product = await saveProductWithOptions()
+
+  const updated = await updateSellerProduct(product.id, {
+    ...product,
+    existing_images: product.images,
+  })
+  expect(updated.images).toEqual(product.images)
+
+  await expect(
+    updateSellerProduct(product.id, {
+      ...product,
+      existing_images: product.images,
+      image_files: [new File(['x'], 'new.png', { type: 'image/png' })],
+    }),
+  ).rejects.toMatchObject({ fieldErrors: { images: expect.any(String) } })
 })

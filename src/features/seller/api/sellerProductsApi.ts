@@ -111,7 +111,8 @@ function fileToDataUrl(file: File): Promise<string> {
 }
 
 async function resolveImages(existingImages: string[], imageFiles: File[]): Promise<string[]> {
-  if (existingImages.length + imageFiles.length > maxProductImages) {
+  // A product may already have more pictures than the limit. It keeps them, but gets no new ones.
+  if (imageFiles.length > 0 && existingImages.length + imageFiles.length > maxProductImages) {
     throw new ApiError('اطلاعات کالا کامل نیست.', {
       images: `حداکثر ${maxProductImages.toLocaleString('fa-IR')} تصویر می‌توانید برای هر کالا انتخاب کنید.`,
     })
@@ -263,6 +264,24 @@ export async function getSellerProduct(productId: string): Promise<SellerProduct
   return withCategoryName(products[index], readCategories())
 }
 
+// The form does not edit the options, so they come from the saved variants. They stay only while
+// every variant still matches its own. Otherwise the product page lists the full names.
+function keepOptions(
+  variants: ProductVariant[],
+  colors: ProductColor[],
+  saved: ProductVariant[],
+): ProductVariant[] {
+  const withOptions = variants.map((variant) => {
+    const match = saved.find(({ id, name }) => id === variant.id && name === variant.name)
+    return { ...variant, options: match?.options }
+  })
+  const allMatch = withOptions.every(
+    ({ options }) =>
+      options && (!options.color || colors.some(({ name }) => name === options.color)),
+  )
+  return allMatch ? withOptions : variants
+}
+
 // Phase 2: PATCH /api/seller/products/:id/
 export async function updateSellerProduct(
   productId: string,
@@ -286,7 +305,7 @@ export async function updateSellerProduct(
   const updated: Product = {
     ...existing,
     ...validated,
-    variants,
+    variants: keepOptions(variants, validated.colors, existing.variants),
     images,
   }
 

@@ -2,7 +2,9 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { setCurrentUserId } from '@/shared/utils/session'
+import { writeStorage } from '@/shared/utils/storage'
 import { renderApp } from '../renderApp'
+import { testProducts } from '../testProducts'
 
 test('seller creates a product and it appears in the seller list and home page', async () => {
   const user = userEvent.setup()
@@ -68,4 +70,19 @@ test('seller cancels and then confirms deleting a product', async () => {
   await user.click(screen.getByRole('button', { name: 'حذف هدفون بی‌سیم' }))
   await user.click(screen.getByRole('button', { name: 'حذف کالا' }))
   expect(screen.queryByText('هدفون بی‌سیم')).not.toBeInTheDocument()
+})
+
+test('seller saves a product that has more pictures than the limit', async () => {
+  const user = userEvent.setup()
+  setCurrentUserId('seller-digino')
+  const images = ['/1.webp', '/2.webp', '/3.webp', '/4.webp']
+  writeStorage(
+    'products',
+    testProducts.map((product) => ({ ...product, images })),
+  )
+
+  renderApp('/seller/products/headphone')
+  await user.click(await screen.findByRole('button', { name: 'ذخیرهٔ تغییرها' }))
+
+  expect(await screen.findByRole('heading', { name: 'کالاهای من' })).toBeInTheDocument()
 })

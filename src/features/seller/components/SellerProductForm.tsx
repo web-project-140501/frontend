@@ -200,7 +200,7 @@ export function SellerProductForm({
       }
     })
 
-    if (existingImages.length + imageFiles.length > maxProductImages) {
+    if (imageFiles.length > remainingSlots) {
       nextErrors.images = `حداکثر ${maxProductImages.toLocaleString('fa-IR')} تصویر می‌توانید ثبت کنید.`
     }
 
