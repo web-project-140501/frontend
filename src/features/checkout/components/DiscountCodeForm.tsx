@@ -2,41 +2,32 @@ import { TicketPercent, X } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/shared/ui/Button'
 import { Input } from '@/shared/ui/Input'
+import { useCheckDiscountCode } from '../api/useCheckout'
 import { getErrorMessage } from '../utils/getErrorMessage'
 import styles from './DiscountCodeForm.module.css'
 
 type DiscountCodeFormProps = {
   code: string | null
+  // Why the active code gives no discount now.
   problem: string | null
-  error: Error | null
-  isBusy: boolean
-  onApply: (text: string, onDone: () => void) => void
-  onRemove: (onDone: () => void) => void
-  // The user is typing again, so the old error is gone.
-  onType: () => void
+  onChange: (code: string | null) => void
 }
 
-export function DiscountCodeForm({
-  code,
-  problem,
-  error,
-  isBusy,
-  onApply,
-  onRemove,
-  onType,
-}: DiscountCodeFormProps) {
+export function DiscountCodeForm({ code, problem, onChange }: DiscountCodeFormProps) {
+  const checkCode = useCheckDiscountCode()
   const [text, setText] = useState('')
   const group = useRef<HTMLDivElement>(null)
 
-  // The control that had the focus is gone after both actions.
-  function handleDone() {
+  function handleChange(newCode: string | null) {
+    onChange(newCode)
     setText('')
+    // The control that had the focus is gone.
     group.current?.focus()
   }
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    if (!isBusy) onApply(text, handleDone)
+    if (!checkCode.isPending) checkCode.mutate(text, { onSuccess: handleChange })
   }
 
   return (
@@ -49,8 +40,7 @@ export function DiscountCodeForm({
             <button
               type="button"
               aria-label={`حذف کد ${code}`}
-              disabled={isBusy}
-              onClick={() => onRemove(handleDone)}
+              onClick={() => handleChange(null)}
               className={styles.remove}
             >
               <X size={18} aria-hidden="true" />
@@ -72,11 +62,11 @@ export function DiscountCodeForm({
             value={text}
             onChange={(event) => {
               setText(event.target.value)
-              onType()
+              checkCode.reset()
             }}
-            error={error ? getErrorMessage(error) : undefined}
+            error={checkCode.error ? getErrorMessage(checkCode.error) : undefined}
           />
-          <Button type="submit" variant="secondary" disabled={isBusy}>
+          <Button type="submit" variant="secondary" disabled={checkCode.isPending}>
             اعمال
           </Button>
         </form>
