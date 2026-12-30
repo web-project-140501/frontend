@@ -40,8 +40,14 @@ test('makes the shipping free only for a seller whose items reach the limit', ()
   expect(calculateTotals([line('a', 2000000), line('b', 100000)]).shipping_total).toBe(60000)
 })
 
+test('charges express post for every seller', () => {
+  const items = [line('a', 2000000), line('b', 100000)]
+
+  expect(calculateTotals(items, { shippingMethod: 'express' }).shipping_total).toBe(180000)
+})
+
 test('takes the discount from the items and not from the shipping, as a whole number', () => {
-  expect(calculateTotals([line('a', 100005)], 10)).toMatchObject({
+  expect(calculateTotals([line('a', 100005)], { discountPercent: 10 })).toMatchObject({
     discount_total: 10000,
     shipping_total: 60000,
     total: 150005,

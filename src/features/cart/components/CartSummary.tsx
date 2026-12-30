@@ -2,8 +2,8 @@ import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { Card } from '@/shared/ui/Card'
 import { Spinner } from '@/shared/ui/Spinner'
-import { Toman } from '@/shared/ui/Toman'
 import { useCartTotals } from '../api/useCartTotals'
+import { TotalsList } from './TotalsList'
 import styles from './CartSummary.module.css'
 
 export function CartSummary() {
@@ -23,51 +23,7 @@ export function CartSummary() {
         <Spinner />
       ) : (
         <>
-          <dl className={styles.rows}>
-            <div>
-              <dt>قیمت کالاها</dt>
-              <dd>
-                <Toman amount={totals.original_total} />
-              </dd>
-            </div>
-            {totals.sale_total > 0 && (
-              <div className={styles.discount}>
-                <dt>تخفیف کالاها</dt>
-                <dd>
-                  <Toman amount={totals.sale_total} />
-                </dd>
-              </div>
-            )}
-            {totals.discount_total > 0 && (
-              <div className={styles.discount}>
-                <dt>کد تخفیف</dt>
-                <dd>
-                  <Toman amount={totals.discount_total} />
-                </dd>
-              </div>
-            )}
-            <div>
-              <dt>
-                هزینهٔ ارسال
-                <span className={styles.note}>
-                  پست معمولی، {totals.package_count.toLocaleString('fa-IR')} بسته
-                </span>
-              </dt>
-              <dd>
-                {totals.package_count > 0 && totals.shipping_total === 0 ? (
-                  'رایگان'
-                ) : (
-                  <Toman amount={totals.shipping_total} />
-                )}
-              </dd>
-            </div>
-            <div className={styles.total}>
-              <dt>جمع کل</dt>
-              <dd>
-                <Toman amount={totals.total} />
-              </dd>
-            </div>
-          </dl>
+          <TotalsList totals={totals} shippingMethod="regular" />
 
           {totals.can_checkout ? (
             <ButtonLink to="/checkout" className={styles.checkout}>

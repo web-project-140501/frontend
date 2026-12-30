@@ -2,8 +2,11 @@ import type { CartLine } from '@/shared/types/models'
 import { groupBySeller } from './groupBySeller'
 
 // For now, until the group agrees on the prices. See docs/dev.md.
-const shippingCost = 60000
-const freeShippingFrom = 2000000
+export const shippingMethods = {
+  regular: { label: 'پست معمولی', cost: 60000, free_from: 2000000 },
+  express: { label: 'پست پیشتاز', cost: 90000, free_from: Infinity },
+}
+export type ShippingMethod = keyof typeof shippingMethods
 
 export type CartTotals = {
   // The items before and after the sellers' own discounts, and the difference.
@@ -24,13 +27,17 @@ function sumItems(items: CartLine[]) {
 }
 
 // Each seller sends their own package, so each one has its own shipping cost.
-export function getShippingCost(items: CartLine[]) {
-  return sumItems(items) >= freeShippingFrom ? 0 : shippingCost
+export function getShippingCost(items: CartLine[], method: ShippingMethod) {
+  const { cost, free_from } = shippingMethods[method]
+  return sumItems(items) >= free_from ? 0 : cost
 }
 
 // The only place that calculates the totals. The discount is a percent of the items, without
 // the shipping. Sold-out items do not count.
-export function calculateTotals(items: CartLine[], discountPercent = 0): CartTotals {
+export function calculateTotals(
+  items: CartLine[],
+  { discountPercent = 0, shippingMethod = 'regular' as ShippingMethod } = {},
+): CartTotals {
   const available = items.filter(({ stock }) => stock > 0)
   const packages = groupBySeller(available)
 
@@ -41,7 +48,10 @@ export function calculateTotals(items: CartLine[], discountPercent = 0): CartTot
     0,
   )
   const discount_total = Math.floor((items_total * discountPercent) / 100)
-  const shipping_total = packages.reduce((sum, group) => sum + getShippingCost(group.items), 0)
+  const shipping_total = packages.reduce(
+    (sum, group) => sum + getShippingCost(group.items, shippingMethod),
+    0,
+  )
 
   return {
     original_total: items_total + sale_total,
