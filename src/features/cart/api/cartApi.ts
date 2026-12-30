@@ -59,6 +59,36 @@ export async function addToCart(variantId: string, addedQuantity = 1): Promise<v
   if (next !== items) writeStorage(getCartKey(), next)
 }
 
+// Unlike addToCart, this sets the exact quantity and keeps the item in its place.
+// Phase 2: PATCH /api/cart/items/<variant id>/
+export async function setQuantity(variantId: string, quantity: number): Promise<void> {
+  const items = readCart()
+  const variant = findVariant(variantId)?.variant
+  if (!variant || !items.some((item) => item.variant_id === variantId)) {
+    throw new ApiError('این کالا دیگر در سبد شما نیست.')
+  }
+  if (variant.stock <= 0) throw new ApiError('این کالا ناموجود شده است.')
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    throw new ApiError('تعداد باید یک عدد صحیح و حداقل ۱ باشد.')
+  }
+  if (quantity > variant.stock) {
+    throw new ApiError(`فقط ${variant.stock.toLocaleString('fa-IR')} عدد از این کالا موجود است.`)
+  }
+
+  writeStorage(
+    getCartKey(),
+    items.map((item) => (item.variant_id === variantId ? { ...item, quantity } : item)),
+  )
+}
+
+// Phase 2: DELETE /api/cart/items/<variant id>/
+export async function removeFromCart(variantId: string): Promise<void> {
+  writeStorage(
+    getCartKey(),
+    readCart().filter((item) => item.variant_id !== variantId),
+  )
+}
+
 // Runs right after login: moves the guest cart into the user's cart.
 // Phase 2: POST /api/cart/merge/
 export async function moveGuestCartToUser(): Promise<void> {
