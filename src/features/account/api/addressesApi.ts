@@ -11,6 +11,22 @@ function readAddresses() {
   return readStorage<Address[]>('addresses', mockAddresses)
 }
 
+function saveAddresses(addresses: Address[]) {
+  try {
+    writeStorage('addresses', addresses)
+  } catch {
+    throw new ApiError('تغییر نشانی ذخیره نشد. فضای مرورگر را بررسی کنید.')
+  }
+}
+
+// Users can change only their own addresses.
+function findOwn(addressId: string) {
+  const userId = getCurrentUserId()
+  const address = readAddresses().find(({ id, user_id }) => id === addressId && user_id === userId)
+  if (!address) throw new ApiError('این نشانی پیدا نشد.')
+  return address
+}
+
 // Returns the input without extra spaces, and with English digits in the numbers.
 function validate(input: AddressInput): AddressInput {
   const address = {
@@ -48,10 +64,20 @@ export async function addAddress(input: AddressInput): Promise<Address> {
   if (!userId) throw new ApiError('اول وارد حساب شوید.')
 
   const address = { ...validate(input), id: crypto.randomUUID(), user_id: userId }
-  try {
-    writeStorage('addresses', [...readAddresses(), address])
-  } catch {
-    throw new ApiError('نشانی ذخیره نشد. فضای مرورگر را بررسی کنید.')
-  }
+  saveAddresses([...readAddresses(), address])
   return address
+}
+
+// Phase 2: PATCH /api/addresses/<address id>/
+export async function updateAddress(addressId: string, input: AddressInput): Promise<Address> {
+  const address = { ...findOwn(addressId), ...validate(input) }
+  saveAddresses(readAddresses().map((item) => (item.id === addressId ? address : item)))
+  return address
+}
+
+// Orders keep their own copy of the address, so they do not change.
+// Phase 2: DELETE /api/addresses/<address id>/
+export async function deleteAddress(addressId: string): Promise<void> {
+  findOwn(addressId)
+  saveAddresses(readAddresses().filter(({ id }) => id !== addressId))
 }
