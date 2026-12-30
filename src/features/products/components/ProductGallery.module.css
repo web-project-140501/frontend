@@ -1,9 +1,14 @@
 .gallery {
+  position: relative;
   align-self: start;
   inline-size: 100%;
   max-inline-size: 22rem;
   min-inline-size: 0;
   justify-self: center;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
 }
 
 .image {
@@ -28,10 +33,12 @@
   font-size: 0.9375rem;
 }
 
-/* On the page the counter sits on the photo. In the large view it stays below. */
+/* On the page the counter sits in the top corner of the photo. In the large view it stays below. */
 .gallery > .counter {
-  position: relative;
-  margin-block: calc(-2rem - var(--space-2)) calc(var(--space-2) + var(--space-3));
+  position: absolute;
+  inset-block-start: calc(var(--space-3) + var(--space-2));
+  inset-inline-start: calc(var(--space-3) + var(--space-2));
+  margin: 0;
   pointer-events: none;
 }
 

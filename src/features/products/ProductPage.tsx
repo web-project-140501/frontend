@@ -96,12 +96,12 @@ function ProductDetails({ product }: { product: Product }) {
             {variant && <AddToCart key={variant.id} variant={variant} />}
           </div>
         </div>
-
-        <section className={styles.description}>
-          <h2>جزئیات کالا</h2>
-          <p>{product.description}</p>
-        </section>
       </div>
+
+      <section className={styles.description}>
+        <h2>جزئیات کالا</h2>
+        <p>{product.description}</p>
+      </section>
     </Card>
   )
 }
