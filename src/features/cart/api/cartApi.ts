@@ -1,5 +1,6 @@
 import { findVariant } from '@/features/products/api/productsApi'
 import type { CartItem, CartLine } from '@/shared/types/models'
+import { ApiError } from '@/shared/utils/ApiError'
 import { getCurrentUserId } from '@/shared/utils/session'
 import { readStorage, writeStorage } from '@/shared/utils/storage'
 
@@ -38,28 +39,48 @@ export async function getCart(): Promise<CartLine[]> {
   })
 }
 
-// Adds to the current cart, but never more than the stock.
-// Phase 2: POST /api/cart/items/
-export async function addToCart(variantId: string, addedQuantity = 1): Promise<void> {
+// Normal additions and guest transfers obey the same stock limit.
+function withItem(items: CartItem[], variantId: string, addedQuantity: number): CartItem[] {
   const variant = findVariant(variantId)?.variant
-  if (!variant) return
+  if (!variant) return items
 
-  const items = readCart()
   const oldQuantity = items.find((item) => item.variant_id === variantId)?.quantity ?? 0
   const quantity = Math.min(oldQuantity + addedQuantity, variant.stock)
-  if (quantity === 0) return
+  if (quantity === 0) return items
 
   const otherItems = items.filter((item) => item.variant_id !== variantId)
-  writeStorage(getCartKey(), [...otherItems, { variant_id: variantId, quantity }])
+  return [...otherItems, { variant_id: variantId, quantity }]
+}
+
+// Phase 2: POST /api/cart/items/
+export async function addToCart(variantId: string, addedQuantity = 1): Promise<void> {
+  const items = readCart()
+  const next = withItem(items, variantId, addedQuantity)
+  if (next !== items) writeStorage(getCartKey(), next)
 }
 
 // Runs right after login: moves the guest cart into the user's cart.
 // Phase 2: POST /api/cart/merge/
 export async function moveGuestCartToUser(): Promise<void> {
   const guestItems = readStorage<CartItem[]>(guestCartKey, [])
-  writeStorage(guestCartKey, [])
+  const key = getCartKey()
+  if (key === guestCartKey || !guestItems.length) return
 
-  for (const item of guestItems) {
-    await addToCart(item.variant_id, item.quantity)
+  const previous = readCart()
+  const merged = guestItems.reduce(
+    (items, item) => withItem(items, item.variant_id, item.quantity),
+    previous,
+  )
+  try {
+    writeStorage(key, merged)
+    try {
+      writeStorage(guestCartKey, [])
+    } catch (error) {
+      // Keep the next login from adding the same items twice.
+      writeStorage(key, previous)
+      throw error
+    }
+  } catch {
+    throw new ApiError('سبد مهمان منتقل نشد. فضای مرورگر را بررسی کنید و دوباره وارد شوید.')
   }
 }

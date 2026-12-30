@@ -5,74 +5,71 @@ import styles from './Carousel.module.css'
 type CarouselProps = {
   label: string
   children: ReactNode[]
+  index?: number
+  onIndexChange?: (index: number) => void
   showDots?: boolean
   showArrows?: boolean
+  arrowsOnHover?: boolean
   className?: string
 }
 
 export function Carousel({
   label,
   children,
+  index,
+  onIndexChange,
   showDots = true,
   showArrows = true,
+  arrowsOnHover = false,
   className = '',
 }: CarouselProps) {
   const slideCount = children.length
-  const [activeIndex, setActiveIndex] = useState(0)
+  const [localIndex, setLocalIndex] = useState(0)
+  const safeIndex = Math.min(slideCount - 1, Math.max(0, index ?? localIndex))
+  const regionRef = useRef<HTMLElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
-  const slideRefs = useRef<(HTMLDivElement | null)[]>([])
+  const settleTimer = useRef<number | undefined>(undefined)
+  const firstRender = useRef(true)
 
-  const safeIndex = slideCount > 0 ? Math.min(slideCount - 1, Math.max(0, activeIndex)) : 0
-
+  // Wait until a parent dialog has opened before measuring the track.
   useEffect(() => {
     const track = trackRef.current
-    if (!track || slideCount <= 1 || typeof IntersectionObserver === 'undefined') return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let bestIndex: number | null = null
-        let bestRatio = 0.5
-        for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= bestRatio) {
-            const rawIndex = entry.target.getAttribute('data-index')
-            if (rawIndex !== null) {
-              bestRatio = entry.intersectionRatio
-              bestIndex = Number(rawIndex)
-            }
-          }
-        }
-        if (bestIndex !== null && Number.isInteger(bestIndex)) {
-          setActiveIndex(bestIndex)
-        }
-      },
-      { root: track, threshold: [0.5, 0.75, 1] },
-    )
-
-    for (const slide of slideRefs.current) {
-      if (slide) observer.observe(slide)
+    const target = track?.children[safeIndex]
+    const first = track?.firstElementChild
+    if (!track || !(target instanceof HTMLElement) || !(first instanceof HTMLElement)) return
+    // Move only the track, so a new photo never moves the page itself.
+    const left = target.offsetLeft - first.offsetLeft
+    if (Math.abs(left - track.scrollLeft) > 1) {
+      track.scrollTo({ left, behavior: firstRender.current ? 'instant' : 'auto' })
     }
+    firstRender.current = false
+    return () => window.clearTimeout(settleTimer.current)
+  }, [safeIndex])
 
-    return () => observer.disconnect()
-  }, [slideCount])
-
-  if (slideCount === 0) return null
+  if (!slideCount) return null
 
   function goToSlide(nextIndex: number) {
-    const clamped = Math.min(slideCount - 1, Math.max(0, nextIndex))
-    setActiveIndex(clamped)
-    const target = slideRefs.current[clamped]
-    if (!target || typeof target.scrollIntoView !== 'function') return
+    const next = Math.min(slideCount - 1, Math.max(0, nextIndex))
+    if (next === safeIndex) return
+    if (index === undefined) setLocalIndex(next)
+    onIndexChange?.(next)
+  }
 
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  // A swipe changes the selection only after scrolling settles. Intermediate
+  // slides must not overwrite the destination of rapid arrow presses.
+  function handleScroll() {
+    window.clearTimeout(settleTimer.current)
+    settleTimer.current = window.setTimeout(() => {
+      const track = trackRef.current
+      if (!track?.clientWidth) return
+      goToSlide(Math.round(Math.abs(track.scrollLeft) / track.clientWidth))
+    }, 120)
+  }
 
-    // scrollIntoView avoids browser-specific negative/positive RTL scrollLeft quirks.
-    target.scrollIntoView({
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      block: 'nearest',
-      inline: 'start',
-    })
+  function step(delta: number) {
+    const next = safeIndex + delta
+    if (next === 0 || next === slideCount - 1) regionRef.current?.focus({ preventScroll: true })
+    goToSlide(next)
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
@@ -96,12 +93,13 @@ export function Carousel({
 
   return (
     <section
+      ref={regionRef}
       role="region"
       aria-roledescription="اسلایدشو"
       aria-label={label}
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className={`${styles.carousel} ${className}`}
+      className={`${styles.carousel} ${arrowsOnHover ? styles.arrowsOnHover : ''} ${className}`}
     >
       <div className={styles.viewport}>
         {showArrows && slideCount > 1 && (
@@ -109,21 +107,17 @@ export function Carousel({
             type="button"
             aria-label="اسلاید قبلی"
             disabled={safeIndex === 0}
-            onClick={() => goToSlide(safeIndex - 1)}
+            onClick={() => step(-1)}
             className={`${styles.arrow} ${styles.prev}`}
           >
             <ChevronRight size={18} aria-hidden="true" />
           </button>
         )}
 
-        <div ref={trackRef} className={styles.track}>
+        <div ref={trackRef} tabIndex={-1} onScroll={handleScroll} className={styles.track}>
           {children.map((slide, index) => (
             <div
               key={index}
-              ref={(node) => {
-                slideRefs.current[index] = node
-              }}
-              data-index={index}
               role="group"
               aria-roledescription="اسلاید"
               aria-label={`اسلاید ${(index + 1).toLocaleString('fa-IR')} از ${slideCount.toLocaleString('fa-IR')}`}
@@ -139,7 +133,7 @@ export function Carousel({
             type="button"
             aria-label="اسلاید بعدی"
             disabled={safeIndex === slideCount - 1}
-            onClick={() => goToSlide(safeIndex + 1)}
+            onClick={() => step(1)}
             className={`${styles.arrow} ${styles.next}`}
           >
             <ChevronLeft size={18} aria-hidden="true" />

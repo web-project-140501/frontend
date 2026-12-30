@@ -4,7 +4,7 @@ import styles from './RadioGroup.module.css'
 
 type RadioOption = {
   value: string
-  label: string
+  label: ReactNode
   description?: string
   icon?: LucideIcon
   // Shown at the bottom of a card, such as a price.

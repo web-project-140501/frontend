@@ -11,9 +11,11 @@ right file and remove it here. Names and dates are proposals.
 - [ ] **Product images**: real pictures to replace the mock ones in `public/`.
 - [ ] **Schedule** (all, in the base PR): keep the one in `plan.md`, or move a day. For now: keep it. Arman approved it.
 - [ ] **Prettier** (all, in the base PR): keep it for formatting, or remove it. For now: installed.
+- [ ] **Variant options** (all): each variant stores its choices, such as `options: { color: 'مشکی', size: 'XL' }`, and keeps `name`. The types and their order are in `src/shared/types/options.ts`. The first is the main choice, and each next row shows only what exists for the rows above it. Maryam's form must save `options` and check that all variants have the same types, no two are alike, and each color is in the product's colors. In phase 2 Django does this. For now: optional, and without them the page lists the full names.
 - [ ] **Extra credit** (all): related products, live tracking and stock alerts. For now: not in phase 1, decide after it.
 
 todo: domain models
 perhaps we should have 2-3 types of product cards -> big and normal variants with variant level of details
 we might add bigger variants of some components later on
 some buttons should have symbol indication by their side
+feat: transfer the guest basket after login or registration (A5)

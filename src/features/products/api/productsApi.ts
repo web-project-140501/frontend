@@ -5,8 +5,9 @@ import { paginate } from '@/shared/utils/paginate'
 import { readStorage } from '@/shared/utils/storage'
 import { getDiscountPercent, getMainVariant } from '@/features/products/utils/mainVariant'
 
-// Task A8 adds search, category, price range and the other orders here.
+// Task A8 adds search, price range and the other orders here.
 export type ProductFilters = {
+  category_id?: string
   is_suggested?: boolean
   has_discount?: boolean
   ordering?: '-created_at'
@@ -22,17 +23,28 @@ function readProducts() {
 export async function getProducts(filters: ProductFilters = {}): Promise<Page<Product>> {
   let products = readProducts()
 
+  if (filters.category_id) {
+    products = products.filter((product) => product.category_id === filters.category_id)
+  }
   if (filters.is_suggested) {
     products = products.filter((product) => product.is_suggested)
   }
   if (filters.has_discount) {
-    products = products.filter((product) => getDiscountPercent(getMainVariant(product)) > 0)
+    products = products.filter((product) => {
+      const variant = getMainVariant(product)
+      return variant && getDiscountPercent(variant) > 0
+    })
   }
   if (filters.ordering === '-created_at') {
-    products = products.toSorted((a, b) => b.created_at.localeCompare(a.created_at))
+    products = products.toSorted((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
   }
 
   return paginate(products, filters.page, filters.page_size)
+}
+
+// Phase 2: GET /api/products/<product id>/
+export async function getProduct(productId: string): Promise<Product | null> {
+  return readProducts().find((product) => product.id === productId) ?? null
 }
 
 // Phase 2: GET /api/categories/

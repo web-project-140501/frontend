@@ -1,0 +1,65 @@
+.groups {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* The space between the border and the color makes the selected one easy to see. */
+.colors label:has(.swatch) {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-card);
+}
+
+.colors label > span:has(.swatch) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.swatch {
+  display: block;
+  block-size: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+/* Browsers without corner-shape show normal round corners. */
+@supports (corner-shape: squircle) {
+  .colors label:has(.swatch) {
+    border-radius: 1.125rem;
+    corner-shape: squircle;
+  }
+
+  .swatch {
+    border-radius: 0.875rem;
+    corner-shape: squircle;
+  }
+}
+
+/* A line across the color. The light edges keep it visible on dark colors. */
+.soldOut {
+  background-image: linear-gradient(
+    to top right,
+    transparent 44%,
+    var(--color-surface) 44% 47%,
+    var(--color-danger) 47% 53%,
+    var(--color-surface) 53% 56%,
+    transparent 56%
+  );
+}
+
+.models label {
+  flex: 0 1 auto;
+  min-inline-size: 4rem;
+  justify-content: center;
+  text-wrap: balance;
+}
+
+.models label:has(:checked) {
+  background: var(--color-background);
+}
+
+.unavailable {
+  color: var(--color-danger);
+  font-size: 0.8125rem;
+}

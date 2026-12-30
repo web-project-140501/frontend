@@ -1,0 +1,101 @@
+.panel {
+  max-inline-size: 28rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.panel > img {
+  margin: 0 auto var(--space-3);
+}
+.panel h1 {
+  font-size: 1.5rem;
+}
+.hint {
+  margin-block: var(--space-2) var(--space-4);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+.panel form {
+  display: grid;
+  gap: var(--space-3);
+  text-align: start;
+}
+.panel a {
+  color: var(--color-primary-hover);
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+.panel :is(button, a):focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+.panel button[type='submit'] {
+  min-block-size: 2.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background 150ms;
+}
+.password::placeholder {
+  text-align: end;
+}
+.toggle {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-control);
+  inline-size: var(--control-medium);
+  block-size: var(--control-medium);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    background 150ms,
+    color 150ms,
+    opacity 150ms;
+}
+/* With a mouse, the eye of an empty field appears only on hover. Touch screens always show it. */
+@media (hover: hover) {
+  .password:placeholder-shown:not(:hover, :autofill) ~ :not(:hover) > .toggle:not(:focus-visible) {
+    opacity: 0;
+  }
+}
+.toggle:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+.recovery {
+  justify-self: start;
+  font-size: 0.875rem;
+}
+.switchMode {
+  margin-block-start: var(--space-4);
+  font-size: 0.9375rem;
+}
+.demos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-block-start: var(--space-6);
+  border-block-start: 1px solid var(--color-border);
+}
+.demos p {
+  grid-column: 1/-1;
+  margin-block: var(--space-4) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+.demos button {
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-1);
+}
+@media (max-width: 25rem) {
+  .demos button {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .panel button[type='submit'] {
+    transition: none;
+  }
+}

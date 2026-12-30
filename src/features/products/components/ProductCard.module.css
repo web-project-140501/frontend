@@ -2,6 +2,7 @@
   position: relative;
   /* Keeps the wishlist button under the sticky header. */
   isolation: isolate;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -125,4 +126,27 @@
   font-size: 0.875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Leave room for both the wishlist button and the sale label on small cards. */
+@container (max-width: 9.5rem) {
+  .badges {
+    inset-block-start: var(--space-1);
+    inset-inline-start: var(--space-1);
+  }
+
+  .badges > span {
+    padding-inline: var(--space-1);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .wishlist {
+    inset-block-start: var(--space-3);
+    inset-inline-end: var(--space-3);
+  }
+
+  .content {
+    padding-inline: var(--space-1);
+  }
 }

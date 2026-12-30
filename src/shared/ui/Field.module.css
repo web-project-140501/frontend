@@ -10,34 +10,118 @@
   font-weight: 500;
 }
 
-/* The title sits on the top border of the box, in the space that the padding leaves for it. */
-.titleOnBorder {
-  padding-block-start: 0.625rem;
+/* A box with its title on the border. The title waits inside an empty box, and moves up to the
+   border when the box has the focus or a value. */
+.box {
+  position: relative;
+  /* Space for the half of the title that is above the box. */
+  margin-block-start: 0.625rem;
 }
 
-.titleOnBorder > .label {
+.box > .label {
   position: absolute;
   z-index: 1;
   inset-block-start: 0;
-  inset-inline-start: 0.5rem;
-  max-inline-size: calc(100% - 1rem);
+  inset-inline-start: 0.75rem;
+  max-inline-size: calc(100% - 1.5rem);
   overflow: hidden;
-  padding-inline: var(--space-1);
-  /* Hides the border behind the title. Its upper half is outside the box, so it stays clear. */
-  background: linear-gradient(transparent 45%, var(--color-surface) 45%);
   color: var(--color-text-muted);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1.25rem;
   text-overflow: ellipsis;
   white-space: nowrap;
+  /* A click goes to the input behind it. */
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition:
+    inset 150ms ease-out,
+    font-size 150ms ease-out,
+    color 150ms ease-out;
 }
 
-.titleOnBorder:focus-within > .label {
+/* An empty box always has a placeholder, even if it is only a space. See Input and Textarea. */
+.box:has(:placeholder-shown):not(:focus-within, :has(:autofill)) > .label {
+  inset-block-start: 50%;
+  font-size: 0.875rem;
+}
+
+.box:has(> .icon):has(:placeholder-shown):not(:focus-within, :has(:autofill)) > .label {
+  inset-inline-start: 2.5rem;
+  max-inline-size: calc(100% - 5.5rem);
+}
+
+/* The first line of a textarea, not its middle. */
+.box:has(> .textarea):has(:placeholder-shown):not(:focus-within) > .label {
+  inset-block-start: 1.4375rem;
+}
+
+/* The title takes the place of the placeholder until the user is in the box. */
+.box:not(:focus-within) > .input::placeholder {
+  color: transparent;
+}
+
+.outline {
+  position: absolute;
+  /* The border goes through the middle of the legend, so half of its height is above the box. */
+  inset: -0.375rem 0 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0 calc(0.4375rem - 1px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  pointer-events: none;
+  transition: border-color 150ms ease-out;
+}
+
+.outline > legend {
+  block-size: 0.75rem;
+  max-inline-size: 100%;
+  overflow: hidden;
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 0.75rem;
+  white-space: nowrap;
+  visibility: hidden;
+  transition: max-inline-size 150ms ease-out;
+}
+
+/* The same text as the title, only for its width. */
+.outline > legend::before {
+  padding-inline: 0.3125rem;
+  content: attr(data-title);
+}
+
+/* No gap while the title is inside. */
+.box:has(:placeholder-shown):not(:focus-within, :has(:autofill)) > .outline > legend {
+  max-inline-size: 0;
+}
+
+.box:hover > .outline {
+  border-color: var(--color-text-muted);
+}
+
+/* The thicker border goes inward, so nothing moves. */
+.box:focus-within > .outline {
+  padding-inline: calc(0.4375rem - 2px);
+  border-width: 2px;
+  border-color: var(--color-primary);
+}
+
+.box:focus-within > .label {
   color: var(--color-primary);
 }
 
-.titleOnBorder:has([aria-invalid='true']) > .label {
+.box:has([aria-invalid='true']) > .outline {
+  border-color: var(--color-danger);
+}
+
+.box:has([aria-invalid='true']) > .label {
   color: var(--color-danger);
+}
+
+.box:has(.input:disabled) > .outline {
+  border-color: var(--color-border);
 }
 
 .input {
@@ -55,6 +139,7 @@
 .input::placeholder {
   color: var(--color-text-muted);
   opacity: 1;
+  transition: color 150ms ease-out;
 }
 
 .input:hover:not(:focus-visible, :disabled, [aria-invalid='true']) {
@@ -79,6 +164,47 @@
   cursor: not-allowed;
 }
 
+/* The outline above draws these borders. As a block it leaves no space under it, so the outline
+   has the same height as the input. */
+.box .input.input {
+  display: block;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* The icon and the button sit inside the box of the input. */
+.icon,
+.action {
+  position: absolute;
+  inset-block: 0;
+  display: grid;
+  place-items: center;
+}
+
+.icon {
+  inset-inline-start: var(--space-3);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: color 150ms ease-out;
+}
+
+.box:focus-within > .icon {
+  color: var(--color-primary);
+}
+
+.action {
+  inset-inline-end: var(--space-1);
+}
+
+/* Left and right, because an email or a password is a left-to-right input in a right-to-left box. */
+.withIcon {
+  padding-right: 2.5rem;
+}
+
+.withAction {
+  padding-left: 2.875rem;
+}
+
 /* Keeps its size. Longer text scrolls. */
 .textarea {
   padding-block: var(--space-3);
@@ -93,13 +219,19 @@
 
 /* Phones zoom into a field whose text is smaller than this. */
 @media (pointer: coarse) {
-  .input {
+  .input,
+  .box:has(:placeholder-shown):not(:focus-within, :has(:autofill)) > .label {
     font-size: 1rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .input {
+  .input,
+  .input::placeholder,
+  .icon,
+  .box > .label,
+  .outline,
+  .outline > legend {
     transition: none;
   }
 }

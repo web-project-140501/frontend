@@ -1,0 +1,89 @@
+.actions {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+  font-size: 0.875rem;
+}
+
+.actions > div:has(input),
+.summary {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.actions > div:has(input) > p {
+  flex-basis: 100%;
+}
+
+.actions .buy {
+  min-block-size: 2.75rem;
+  font-weight: 700;
+}
+
+.actions :focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}
+
+.summary a {
+  color: var(--color-primary-hover);
+  text-underline-offset: 0.2em;
+}
+
+.actions [role='alert'] {
+  color: var(--color-danger);
+}
+
+@media (width < 40rem) {
+  .actions {
+    margin-block-start: var(--space-2);
+    gap: var(--space-2);
+  }
+
+  .actions .quantity {
+    height: 2.75rem;
+  }
+
+  .quantity button {
+    width: var(--control-large);
+  }
+
+  .quantity input {
+    font-size: 1rem;
+  }
+
+  .actions:has(input:not([aria-invalid])) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .actions:has(input:not([aria-invalid])) label {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .actions .buy {
+    padding-inline: var(--space-1);
+    gap: var(--space-1);
+  }
+
+  .summary,
+  .actions > p {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width < 22rem) {
+  .buy svg {
+    display: none;
+  }
+  .actions .buy {
+    font-size: 0.8125rem;
+  }
+}

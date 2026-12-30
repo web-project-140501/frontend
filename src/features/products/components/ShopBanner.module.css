@@ -1,0 +1,144 @@
+.banner {
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-card);
+  background: linear-gradient(
+    110deg,
+    var(--color-accent),
+    var(--color-secondary) 56%,
+    var(--color-surface-muted)
+  );
+}
+
+.copy {
+  max-inline-size: 54%;
+}
+
+.copy h1 {
+  font-size: clamp(1.25rem, 5.6vw, 3rem);
+  line-height: 1.45;
+}
+
+.copy h1 span {
+  color: var(--color-primary-hover);
+}
+
+.copy p {
+  margin-block: var(--space-1) var(--space-4);
+  font-size: clamp(0.8125rem, 2.4vw, 1.125rem);
+}
+
+.copy .action {
+  padding-inline: var(--space-4);
+  font-weight: 700;
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.art,
+.banner::before {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 50%;
+  inset-inline-end: 1%;
+  transform: translateY(-50%);
+  inline-size: 44%;
+  aspect-ratio: 1.75;
+}
+
+.banner::before {
+  content: '';
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgb(255 255 255 / 55%) 0 44%,
+    rgb(255 255 255 / 32%) 44% 53%,
+    rgb(255 255 255 / 16%) 53% 62%,
+    transparent 62%
+  );
+}
+
+.art,
+.art img {
+  mix-blend-mode: multiply;
+}
+
+.art img {
+  position: absolute;
+}
+
+.phone {
+  width: 44%;
+  top: 10%;
+  inset-inline-end: 29%;
+  transform: rotate(10deg);
+}
+
+.speaker {
+  width: 35%;
+  top: 32%;
+  inset-inline-end: -2%;
+  transform: rotate(-8deg);
+}
+
+.buds {
+  width: 32%;
+  top: 34%;
+  inset-inline-start: -2%;
+  transform: rotate(12deg);
+}
+
+@media (min-width: 40rem) {
+  .banner {
+    padding: var(--space-8) 7%;
+  }
+  .copy p {
+    margin-block-end: var(--space-6);
+  }
+  .art,
+  .banner::before {
+    inline-size: min(44%, 26rem);
+    inset-inline-end: 3%;
+  }
+  .copy .action {
+    min-height: var(--control-large);
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 62rem) {
+  .art,
+  .banner::before {
+    inset-inline-end: 6%;
+  }
+}
+
+@media (max-width: 32rem) {
+  .art,
+  .banner::before {
+    inline-size: 45%;
+    inset-inline-end: 0;
+    aspect-ratio: 1;
+  }
+  .buds {
+    display: none;
+  }
+  .phone {
+    width: 68%;
+    inset-inline-end: 3%;
+    top: 4%;
+  }
+  .speaker {
+    width: 44%;
+    inset-inline-end: 55%;
+    top: 58%;
+    transform: rotate(6deg);
+  }
+}

@@ -1,13 +1,32 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { QuantityInput } from '@/shared/ui/QuantityInput'
 
 function Example({ start = 2 }: { start?: number }) {
   const [value, setValue] = useState(start)
   return <QuantityInput value={value} onChange={setValue} max={12} />
 }
+
+test('a form can keep an invalid draft visible and wait for a correction', async () => {
+  const user = userEvent.setup()
+  const onChange = vi.fn()
+  const onValidityChange = vi.fn()
+  render(
+    <QuantityInput value={1} max={3} onChange={onChange} onValidityChange={onValidityChange} />,
+  )
+  const input = screen.getByRole('spinbutton')
+  await user.clear(input)
+  await user.type(input, '۵{Enter}')
+  await user.tab()
+  expect(input).toHaveValue('۵')
+  expect(onValidityChange).toHaveBeenLastCalledWith(false)
+  expect(onChange).not.toHaveBeenCalled()
+  await user.click(screen.getByRole('button', { name: 'افزایش تعداد' }))
+  expect(onValidityChange).toHaveBeenLastCalledWith(true)
+  expect(onChange).toHaveBeenCalledWith(2)
+})
 
 test('shows Persian digits and changes with the buttons and arrow keys', async () => {
   const user = userEvent.setup()
