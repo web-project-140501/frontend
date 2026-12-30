@@ -46,6 +46,7 @@ export const mockProducts: Product[] = [
       {
         id: 'poco-m7-1',
         name: 'مشکی',
+        options: { color: 'مشکی' },
         price: 69899000,
         original_price: 74822600,
         stock: 7,
@@ -53,6 +54,7 @@ export const mockProducts: Product[] = [
       {
         id: 'poco-m7-2',
         name: 'آبی',
+        options: { color: 'آبی' },
         price: 70899000,
         original_price: null,
         stock: 3,
@@ -60,6 +62,7 @@ export const mockProducts: Product[] = [
       {
         id: 'poco-m7-3',
         name: 'نقره‌ای',
+        options: { color: 'نقره‌ای' },
         price: 75000000,
         original_price: null,
         stock: 12,
@@ -83,6 +86,7 @@ export const mockProducts: Product[] = [
       {
         id: 'bynet-hoodie-1',
         name: 'سرمه‌ای، سایز XL',
+        options: { color: 'سرمه‌ای', size: 'XL' },
         price: 4540000,
         original_price: 6980000,
         stock: 7,
@@ -90,6 +94,7 @@ export const mockProducts: Product[] = [
       {
         id: 'bynet-hoodie-2',
         name: 'سرمه‌ای، سایز XXL',
+        options: { color: 'سرمه‌ای', size: 'XXL' },
         price: 4540000,
         original_price: 6980000,
         stock: 12,
@@ -97,6 +102,7 @@ export const mockProducts: Product[] = [
       {
         id: 'bynet-hoodie-3',
         name: 'سرمه‌ای، سایز 3XL',
+        options: { color: 'سرمه‌ای', size: '3XL' },
         price: 4540000,
         original_price: 6980000,
         stock: 0,
@@ -104,6 +110,7 @@ export const mockProducts: Product[] = [
       {
         id: 'bynet-hoodie-4',
         name: 'طوسی روشن، سایز L',
+        options: { color: 'طوسی روشن', size: 'L' },
         price: 4540000,
         original_price: 6980000,
         stock: 1,
@@ -111,6 +118,7 @@ export const mockProducts: Product[] = [
       {
         id: 'bynet-hoodie-5',
         name: 'طوسی روشن، سایز XL',
+        options: { color: 'طوسی روشن', size: 'XL' },
         price: 4540000,
         original_price: 6980000,
         stock: 2,
@@ -118,6 +126,7 @@ export const mockProducts: Product[] = [
       {
         id: 'bynet-hoodie-6',
         name: 'طوسی روشن، سایز XXL',
+        options: { color: 'طوسی روشن', size: 'XXL' },
         price: 4540000,
         original_price: 6980000,
         stock: 8,
@@ -141,6 +150,7 @@ export const mockProducts: Product[] = [
       {
         id: 'cmf-buds-1',
         name: 'سفید',
+        options: { color: 'سفید' },
         price: 9719400,
         original_price: 11434500,
         stock: 7,
@@ -148,6 +158,7 @@ export const mockProducts: Product[] = [
       {
         id: 'cmf-buds-2',
         name: 'سرمه‌ای',
+        options: { color: 'سرمه‌ای' },
         price: 9800000,
         original_price: null,
         stock: 0,
@@ -155,6 +166,7 @@ export const mockProducts: Product[] = [
       {
         id: 'cmf-buds-3',
         name: 'خاکستری',
+        options: { color: 'خاکستری' },
         price: 10000000,
         original_price: null,
         stock: 5,
@@ -201,6 +213,7 @@ export const mockProducts: Product[] = [
       {
         id: 'humtto-shoes-1',
         name: 'مشکی، سایز ۴۱',
+        options: { color: 'مشکی', size: '۴۱' },
         price: 14273000,
         original_price: 20390000,
         stock: 7,
@@ -208,6 +221,7 @@ export const mockProducts: Product[] = [
       {
         id: 'humtto-shoes-2',
         name: 'مشکی، سایز ۴۵',
+        options: { color: 'مشکی', size: '۴۵' },
         price: 14273000,
         original_price: 20390000,
         stock: 2,
@@ -215,6 +229,7 @@ export const mockProducts: Product[] = [
       {
         id: 'humtto-shoes-3',
         name: 'طوسی، سایز ۴۶',
+        options: { color: 'طوسی', size: '۴۶' },
         price: 14273000,
         original_price: 20390000,
         stock: 8,
@@ -222,6 +237,7 @@ export const mockProducts: Product[] = [
       {
         id: 'humtto-shoes-4',
         name: 'کرم، سایز ۴۱',
+        options: { color: 'کرم', size: '۴۱' },
         price: 14273000,
         original_price: 20390000,
         stock: 3,
@@ -229,6 +245,7 @@ export const mockProducts: Product[] = [
       {
         id: 'humtto-shoes-5',
         name: 'کرم، سایز ۴۲',
+        options: { color: 'کرم', size: '۴۲' },
         price: 14273000,
         original_price: 20390000,
         stock: 12,
@@ -252,6 +269,7 @@ export const mockProducts: Product[] = [
       {
         id: 'jbl-go-5-1',
         name: 'آبی',
+        options: { color: 'آبی' },
         price: 10395100,
         original_price: 11812600,
         stock: 7,
@@ -259,6 +277,7 @@ export const mockProducts: Product[] = [
       {
         id: 'jbl-go-5-2',
         name: 'صورتی',
+        options: { color: 'صورتی' },
         price: 10446900,
         original_price: 11871400,
         stock: 8,
@@ -266,6 +285,7 @@ export const mockProducts: Product[] = [
       {
         id: 'jbl-go-5-3',
         name: 'مشکی',
+        options: { color: 'مشکی' },
         price: 10750000,
         original_price: null,
         stock: 3,
@@ -273,6 +293,7 @@ export const mockProducts: Product[] = [
       {
         id: 'jbl-go-5-4',
         name: 'سرمه‌ای',
+        options: { color: 'سرمه‌ای' },
         price: 10690000,
         original_price: null,
         stock: 12,
@@ -296,6 +317,7 @@ export const mockProducts: Product[] = [
       {
         id: 'classic-shirt-1',
         name: 'آبی روشن، سایز M',
+        options: { color: 'آبی روشن', size: 'M' },
         price: 1930000,
         original_price: 5994400,
         stock: 7,
@@ -303,6 +325,7 @@ export const mockProducts: Product[] = [
       {
         id: 'classic-shirt-2',
         name: 'آبی روشن، سایز L',
+        options: { color: 'آبی روشن', size: 'L' },
         price: 1930000,
         original_price: 5994400,
         stock: 3,
@@ -310,6 +333,7 @@ export const mockProducts: Product[] = [
       {
         id: 'classic-shirt-3',
         name: 'آبی روشن، سایز XL',
+        options: { color: 'آبی روشن', size: 'XL' },
         price: 1930000,
         original_price: 5994400,
         stock: 12,
@@ -317,6 +341,7 @@ export const mockProducts: Product[] = [
       {
         id: 'classic-shirt-4',
         name: 'سرمه‌ای، سایز M',
+        options: { color: 'سرمه‌ای', size: 'M' },
         price: 1930000,
         original_price: 5994400,
         stock: 0,
@@ -324,6 +349,7 @@ export const mockProducts: Product[] = [
       {
         id: 'classic-shirt-5',
         name: 'سرمه‌ای، سایز L',
+        options: { color: 'سرمه‌ای', size: 'L' },
         price: 1930000,
         original_price: 5994400,
         stock: 5,
@@ -331,6 +357,7 @@ export const mockProducts: Product[] = [
       {
         id: 'classic-shirt-6',
         name: 'سرمه‌ای، سایز XL',
+        options: { color: 'سرمه‌ای', size: 'XL' },
         price: 1930000,
         original_price: 5994400,
         stock: 2,
@@ -354,6 +381,7 @@ export const mockProducts: Product[] = [
       {
         id: 'galaxy-a07-1',
         name: 'یاسی',
+        options: { color: 'یاسی' },
         price: 42800000,
         original_price: null,
         stock: 7,
@@ -361,6 +389,7 @@ export const mockProducts: Product[] = [
       {
         id: 'galaxy-a07-2',
         name: 'سبز',
+        options: { color: 'سبز' },
         price: 42800000,
         original_price: null,
         stock: 12,
@@ -368,6 +397,7 @@ export const mockProducts: Product[] = [
       {
         id: 'galaxy-a07-3',
         name: 'مشکی',
+        options: { color: 'مشکی' },
         price: 42650000,
         original_price: null,
         stock: 0,
@@ -391,6 +421,7 @@ export const mockProducts: Product[] = [
       {
         id: 'oversize-tshirt-1',
         name: 'آبی روشن، سایز XL',
+        options: { color: 'آبی روشن', size: 'XL' },
         price: 1998000,
         original_price: 2598000,
         stock: 7,
@@ -398,6 +429,7 @@ export const mockProducts: Product[] = [
       {
         id: 'oversize-tshirt-2',
         name: 'آبی روشن، سایز XXL',
+        options: { color: 'آبی روشن', size: 'XXL' },
         price: 1998000,
         original_price: 2598000,
         stock: 0,
@@ -405,6 +437,7 @@ export const mockProducts: Product[] = [
       {
         id: 'oversize-tshirt-3',
         name: 'آبی روشن، سایز 3XL',
+        options: { color: 'آبی روشن', size: '3XL' },
         price: 1998000,
         original_price: 2598000,
         stock: 5,
@@ -412,6 +445,7 @@ export const mockProducts: Product[] = [
       {
         id: 'oversize-tshirt-4',
         name: 'سبز کله غازی، سایز XL',
+        options: { color: 'سبز کله غازی', size: 'XL' },
         price: 1998000,
         original_price: 2598000,
         stock: 2,
@@ -419,6 +453,7 @@ export const mockProducts: Product[] = [
       {
         id: 'oversize-tshirt-5',
         name: 'سبز کله غازی، سایز XXL',
+        options: { color: 'سبز کله غازی', size: 'XXL' },
         price: 1998000,
         original_price: 2598000,
         stock: 8,
@@ -426,6 +461,7 @@ export const mockProducts: Product[] = [
       {
         id: 'oversize-tshirt-6',
         name: 'سبز کله غازی، سایز 3XL',
+        options: { color: 'سبز کله غازی', size: '3XL' },
         price: 1998000,
         original_price: 2598000,
         stock: 3,
@@ -449,6 +485,7 @@ export const mockProducts: Product[] = [
       {
         id: 'anker-r50i-1',
         name: 'مشکی',
+        options: { color: 'مشکی' },
         price: 4899000,
         original_price: 5764000,
         stock: 7,
@@ -456,6 +493,7 @@ export const mockProducts: Product[] = [
       {
         id: 'anker-r50i-2',
         name: 'سبز تیره',
+        options: { color: 'سبز تیره' },
         price: 4999000,
         original_price: 5882000,
         stock: 5,
@@ -463,6 +501,7 @@ export const mockProducts: Product[] = [
       {
         id: 'anker-r50i-3',
         name: 'سبز',
+        options: { color: 'سبز' },
         price: 5182500,
         original_price: 6097000,
         stock: 2,
@@ -470,6 +509,7 @@ export const mockProducts: Product[] = [
       {
         id: 'anker-r50i-4',
         name: 'صورتی',
+        options: { color: 'صورتی' },
         price: 5380000,
         original_price: null,
         stock: 8,
@@ -493,6 +533,7 @@ export const mockProducts: Product[] = [
       {
         id: 'women-hoodie-1',
         name: 'سبز کله غازی، سایز L',
+        options: { color: 'سبز کله غازی', size: 'L' },
         price: 1605000,
         original_price: 4500000,
         stock: 7,
@@ -500,6 +541,7 @@ export const mockProducts: Product[] = [
       {
         id: 'women-hoodie-2',
         name: 'سبز کله غازی، سایز XL',
+        options: { color: 'سبز کله غازی', size: 'XL' },
         price: 1703000,
         original_price: 4500000,
         stock: 2,
@@ -507,6 +549,7 @@ export const mockProducts: Product[] = [
       {
         id: 'women-hoodie-3',
         name: 'سبز کله غازی، سایز XXL',
+        options: { color: 'سبز کله غازی', size: 'XXL' },
         price: 1868000,
         original_price: 4500000,
         stock: 8,
@@ -514,6 +557,7 @@ export const mockProducts: Product[] = [
       {
         id: 'women-hoodie-4',
         name: 'سرمه‌ای، سایز L',
+        options: { color: 'سرمه‌ای', size: 'L' },
         price: 1605000,
         original_price: 4500000,
         stock: 3,
@@ -521,6 +565,7 @@ export const mockProducts: Product[] = [
       {
         id: 'women-hoodie-5',
         name: 'سرمه‌ای، سایز XL',
+        options: { color: 'سرمه‌ای', size: 'XL' },
         price: 1703000,
         original_price: 4500000,
         stock: 12,
@@ -528,6 +573,7 @@ export const mockProducts: Product[] = [
       {
         id: 'women-hoodie-6',
         name: 'سرمه‌ای، سایز XXL',
+        options: { color: 'سرمه‌ای', size: 'XXL' },
         price: 1868000,
         original_price: 4500000,
         stock: 0,
@@ -551,6 +597,7 @@ export const mockProducts: Product[] = [
       {
         id: 'xiaomi-powerbank-1',
         name: 'کرم',
+        options: { color: 'کرم' },
         price: 5599000,
         original_price: 6222000,
         stock: 7,
@@ -574,6 +621,7 @@ export const mockProducts: Product[] = [
       {
         id: 'straight-jeans-1',
         name: 'طوسی روشن، سایز ۳۱',
+        options: { color: 'طوسی روشن', size: '۳۱' },
         price: 3951900,
         original_price: 7893800,
         stock: 7,
@@ -581,6 +629,7 @@ export const mockProducts: Product[] = [
       {
         id: 'straight-jeans-2',
         name: 'طوسی روشن، سایز ۳۲',
+        options: { color: 'طوسی روشن', size: '۳۲' },
         price: 3951900,
         original_price: 7893800,
         stock: 3,
@@ -588,6 +637,7 @@ export const mockProducts: Product[] = [
       {
         id: 'straight-jeans-3',
         name: 'طوسی روشن، سایز ۳۳',
+        options: { color: 'طوسی روشن', size: '۳۳' },
         price: 3951900,
         original_price: 7893800,
         stock: 12,
@@ -595,6 +645,7 @@ export const mockProducts: Product[] = [
       {
         id: 'straight-jeans-4',
         name: 'طوسی تیره، سایز ۳۱',
+        options: { color: 'طوسی تیره', size: '۳۱' },
         price: 3951900,
         original_price: 7893800,
         stock: 0,
@@ -602,6 +653,7 @@ export const mockProducts: Product[] = [
       {
         id: 'straight-jeans-5',
         name: 'طوسی تیره، سایز ۳۲',
+        options: { color: 'طوسی تیره', size: '۳۲' },
         price: 3951900,
         original_price: 7893800,
         stock: 5,
@@ -609,6 +661,7 @@ export const mockProducts: Product[] = [
       {
         id: 'straight-jeans-6',
         name: 'طوسی تیره، سایز ۳۳',
+        options: { color: 'طوسی تیره', size: '۳۳' },
         price: 3951900,
         original_price: 7893800,
         stock: 2,
@@ -632,6 +685,7 @@ export const mockProducts: Product[] = [
       {
         id: 'clay-mug-1',
         name: 'مشکی',
+        options: { color: 'مشکی' },
         price: 1029710,
         original_price: null,
         stock: 0,

@@ -1,3 +1,4 @@
+import type { OptionType } from './options'
 import type {
   ApplicationStatus,
   PackageStatus,
@@ -57,7 +58,11 @@ export type ProductColor = {
 
 export type ProductVariant = {
   id: string
+  // The full name for the cart and orders, such as «مشکی، سایز ۴۱».
   name: string
+  // The same choices as separate values. A color is the name of one of the product's colors.
+  // Without them the product page shows a list of the full names.
+  options?: Partial<Record<OptionType, string>>
   price: number
   original_price: number | null
   stock: number
