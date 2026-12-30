@@ -134,7 +134,7 @@ export function SellerProductsPage() {
                       {product.variants.length.toLocaleString('fa-IR')} گونه
                     </td>
                     <td className={styles.nowrap}>
-                      <Toman amount={mainVariant.price} />
+                      {mainVariant ? <Toman amount={mainVariant.price} /> : '—'}
                     </td>
                     <td className={styles.nowrap}>{getStockBadge(totalStock)}</td>
                     <td className={styles.nowrap}>
