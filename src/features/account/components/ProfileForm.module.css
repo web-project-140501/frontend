@@ -1,0 +1,9 @@
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.save {
+  justify-self: start;
+  min-inline-size: 6rem;
+}
