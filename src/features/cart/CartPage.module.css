@@ -1,0 +1,28 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.page h1 {
+  font-size: 1.5rem;
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.seller {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-border);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.seller svg {
+  color: var(--color-primary);
+}
