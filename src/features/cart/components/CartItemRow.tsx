@@ -1,21 +1,17 @@
-import { Trash2 } from 'lucide-react'
 import { Link } from 'react-router'
 import { Price } from '@/features/products/components/Price'
 import type { CartLine } from '@/shared/types/models'
-import { Badge } from '@/shared/ui/Badge'
-import { QuantityInput } from '@/shared/ui/QuantityInput'
 import { Toman } from '@/shared/ui/Toman'
+import { CartItemQuantity } from './CartItemQuantity'
 import styles from './CartItemRow.module.css'
 
 type CartItemRowProps = {
   item: CartLine
-  onQuantityChange: (quantity: number) => void
-  onRemove: () => void
+  onRemoved: () => void
 }
 
-export function CartItemRow({ item, onQuantityChange, onRemove }: CartItemRowProps) {
+export function CartItemRow({ item, onRemoved }: CartItemRowProps) {
   const { title, variant_name, quantity, price, original_price, stock } = item
-  const name = `${title}، ${variant_name}`
   const soldOut = stock <= 0
 
   return (
@@ -40,37 +36,7 @@ export function CartItemRow({ item, onQuantityChange, onRemove }: CartItemRowPro
       </div>
 
       <div className={styles.actions}>
-        {soldOut ? (
-          <>
-            <Badge variant="danger">ناموجود</Badge>
-            <button
-              type="button"
-              aria-label={`حذف ${name}`}
-              onClick={onRemove}
-              className={styles.remove}
-            >
-              <Trash2 size={18} aria-hidden="true" />
-            </button>
-          </>
-        ) : (
-          <div className={styles.quantity}>
-            <QuantityInput
-              variant="filled"
-              label={`تعداد ${name}`}
-              onRemove={onRemove}
-              removeLabel={`حذف ${name}`}
-              value={quantity}
-              max={stock}
-              onChange={onQuantityChange}
-              // The stock can drop after the item was added.
-              error={
-                quantity > stock
-                  ? `فقط ${stock.toLocaleString('fa-IR')} عدد موجود است. تعداد را کم کنید.`
-                  : undefined
-              }
-            />
-          </div>
-        )}
+        <CartItemQuantity item={item} onRemoved={onRemoved} />
       </div>
 
       {!soldOut && (

@@ -34,6 +34,7 @@ export function useCart() {
       items.find((item) => item.variant_id === variantId)?.quantity ?? 0,
     addToCart: addMutation.mutate,
     setQuantity: quantityMutation.mutate,
-    removeFromCart: removeMutation.mutate,
+    // A promise, because the row that asked for it is gone when it ends.
+    removeFromCart: removeMutation.mutateAsync,
   }
 }

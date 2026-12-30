@@ -1,0 +1,39 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Each row has its own label for screen readers. The buttons are clear enough to see. */
+.quantity label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.remove {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--control-small);
+  block-size: var(--control-small);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.remove:hover {
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+}
+
+.wrapper button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}

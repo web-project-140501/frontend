@@ -1,9 +1,7 @@
 import { Store } from 'lucide-react'
-import { useRef, useState } from 'react'
-import type { CartLine } from '@/shared/types/models'
+import { useRef } from 'react'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { Card } from '@/shared/ui/Card'
-import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Spinner } from '@/shared/ui/Spinner'
@@ -15,9 +13,8 @@ import { groupBySeller } from './utils/groupBySeller'
 import styles from './CartPage.module.css'
 
 export function CartPage() {
-  const { items, count, isPending, isError, refetch, setQuantity, removeFromCart } = useCart()
+  const { items, count, isPending, isError, refetch } = useCart()
   const { toast } = useToast()
-  const [removing, setRemoving] = useState<CartLine | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
 
   if (isPending) return <Spinner />
@@ -33,18 +30,10 @@ export function CartPage() {
     )
   }
 
-  const showError = (error: Error) => toast({ variant: 'danger', description: error.message })
-
-  function remove({ variant_id, title }: CartLine) {
-    setRemoving(null)
-    removeFromCart(variant_id, {
-      onError: showError,
-      onSuccess: () => {
-        toast({ variant: 'success', description: `«${title}» از سبد حذف شد.` })
-        // The button that had the focus is gone.
-        heading.current?.focus()
-      },
-    })
+  function handleRemoved(title: string) {
+    toast({ variant: 'success', description: `«${title}» از سبد حذف شد.` })
+    // The button that had the focus is gone.
+    heading.current?.focus()
   }
 
   return (
@@ -65,10 +54,7 @@ export function CartPage() {
                   <CartItemRow
                     key={item.variant_id}
                     item={item}
-                    onQuantityChange={(quantity) =>
-                      setQuantity({ variantId: item.variant_id, quantity }, { onError: showError })
-                    }
-                    onRemove={() => setRemoving(item)}
+                    onRemoved={() => handleRemoved(item.title)}
                   />
                 ))}
               </ul>
@@ -77,16 +63,6 @@ export function CartPage() {
         </Card>
         <CartSummary />
       </div>
-
-      {removing && (
-        <ConfirmDialog
-          title="حذف از سبد"
-          description={`«${removing.title}، ${removing.variant_name}» از سبد خرید حذف شود؟`}
-          confirmLabel="حذف"
-          onConfirm={() => remove(removing)}
-          onCancel={() => setRemoving(null)}
-        />
-      )}
     </div>
   )
 }
