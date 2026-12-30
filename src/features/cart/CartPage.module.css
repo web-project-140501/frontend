@@ -4,7 +4,7 @@
 }
 
 .page h1 {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
 }
 
 .count {
@@ -33,6 +33,10 @@
   align-content: start;
   gap: var(--space-4);
   min-inline-size: 0;
+}
+
+.sellers {
+  gap: var(--space-6);
 }
 
 /* The summary stays in view, under the header, while the items scroll. */

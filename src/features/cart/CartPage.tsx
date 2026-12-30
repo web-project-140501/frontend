@@ -49,14 +49,13 @@ export function CartPage() {
 
   return (
     <div className={styles.page}>
-      <h1 ref={heading} tabIndex={-1}>
-        سبد خرید <span className={styles.count}>{count.toLocaleString('fa-IR')} کالا</span>
-      </h1>
-
       <div className={styles.content}>
-        <div className={styles.sellers}>
+        <Card className={styles.sellers}>
+          <h1 ref={heading} tabIndex={-1}>
+            سبد خرید <span className={styles.count}>{count.toLocaleString('fa-IR')} کالا</span>
+          </h1>
           {groupBySeller(items).map((group) => (
-            <Card as="section" key={group.seller_id} aria-labelledby={`seller-${group.seller_id}`}>
+            <section key={group.seller_id} aria-labelledby={`seller-${group.seller_id}`}>
               <h2 id={`seller-${group.seller_id}`} className={styles.seller}>
                 <Store size={18} aria-hidden="true" />
                 {group.seller_name}
@@ -73,9 +72,9 @@ export function CartPage() {
                   />
                 ))}
               </ul>
-            </Card>
+            </section>
           ))}
-        </div>
+        </Card>
         <CartSummary />
       </div>
 
