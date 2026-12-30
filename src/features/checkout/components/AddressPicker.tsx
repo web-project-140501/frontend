@@ -2,12 +2,12 @@ import { ChevronLeft, CircleCheck, MapPin, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { useAddresses } from '@/features/account/api/useAddresses'
 import { AddressForm } from '@/features/account/components/AddressForm'
+import { AddressInfo } from '@/features/account/components/AddressInfo'
 import type { Address } from '@/shared/types/models'
 import { Button } from '@/shared/ui/Button'
 import { Dialog } from '@/shared/ui/Dialog'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Spinner } from '@/shared/ui/Spinner'
-import { toPersianDigits } from '@/shared/utils/digits'
 import styles from './AddressPicker.module.css'
 
 const formId = 'checkout-address'
@@ -17,20 +17,6 @@ type AddressPickerProps = {
   isOpen: boolean
   onOpenChange: (isOpen: boolean) => void
   onSelect: (addressId: string) => void
-}
-
-function AddressInfo({ address }: { address: Address }) {
-  return (
-    <span className={styles.info}>
-      <strong>{address.title}</strong>
-      <span>
-        {address.province}، {address.city}، {address.street}
-      </span>
-      <span className={styles.receiver}>
-        {address.receiver_name}، <bdi>{toPersianDigits(address.phone)}</bdi>
-      </span>
-    </span>
-  )
 }
 
 // A button with the chosen address. It opens the list of addresses, where a new one can be added.
@@ -49,7 +35,7 @@ export function AddressPicker({ address, isOpen, onOpenChange, onSelect }: Addre
         {address ? (
           <AddressInfo address={address} />
         ) : (
-          <span className={styles.info}>
+          <span className={styles.empty}>
             <strong>افزودن نشانی</strong>
             <span>هنوز نشانی ندارید.</span>
           </span>

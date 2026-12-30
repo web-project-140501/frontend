@@ -1,0 +1,13 @@
+.info {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+}
+
+.receiver {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
