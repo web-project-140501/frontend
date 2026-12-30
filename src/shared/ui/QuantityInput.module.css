@@ -89,3 +89,38 @@
   text-align: center;
   pointer-events: none;
 }
+
+.stepButton.removeButton:hover:not(:disabled) {
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+}
+
+/* Filled: bigger, one soft shape without lines. */
+.filled {
+  height: var(--control-large);
+  border: none;
+  border-radius: var(--radius-card);
+  background: var(--color-surface-muted);
+}
+
+.filled .stepButton {
+  width: var(--control-large);
+}
+
+.filled .stepButton::after {
+  content: none;
+}
+
+.filled .stepButton:hover:not(:disabled, .removeButton) {
+  background: var(--color-secondary-hover);
+}
+
+.filled .input {
+  width: 2.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.filled.controlError {
+  box-shadow: inset 0 0 0 1px var(--color-danger);
+}

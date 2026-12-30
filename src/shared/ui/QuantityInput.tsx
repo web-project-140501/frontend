@@ -1,4 +1,4 @@
-import { Minus, Plus } from 'lucide-react'
+import { Minus, Plus, Trash2 } from 'lucide-react'
 import { useId, useState, type KeyboardEvent } from 'react'
 import { toEnglishDigits, toPersianDigits } from '@/shared/utils/digits'
 import { Field } from './Field'
@@ -10,6 +10,11 @@ type QuantityInputProps = {
   // Forms that block submission keep an invalid draft visible until it is corrected.
   onValidityChange?: (valid: boolean) => void
   label?: string
+  // Filled is bigger, with a soft background and no lines.
+  variant?: 'outline' | 'filled'
+  // At the lowest value, the minus button becomes a remove button.
+  onRemove?: () => void
+  removeLabel?: string
   min?: number
   max?: number
   disabled?: boolean
@@ -23,6 +28,9 @@ export function QuantityInput({
   onChange,
   onValidityChange,
   label = 'تعداد',
+  variant = 'outline',
+  onRemove,
+  removeLabel = 'حذف',
   min = 1,
   max = Infinity,
   disabled = false,
@@ -35,7 +43,10 @@ export function QuantityInput({
   const highest = Math.max(min, max)
   const [draft, setDraft] = useState<string | null>(null)
 
-  const canDecrement = !disabled && value > min
+  const removes = onRemove !== undefined && value <= min
+  const canDecrement = !disabled && (removes || value > min)
+  const iconSize = variant === 'filled' ? 18 : 16
+  const DecrementIcon = removes ? Trash2 : Minus
   const canIncrement = !disabled && value < highest
   const showsMax = !disabled && !error && value >= highest
   let descriptionId: string | undefined
@@ -80,7 +91,7 @@ export function QuantityInput({
   return (
     <Field id={fieldId} label={label} error={error}>
       <div
-        className={`${styles.control} ${error ? styles.controlError : ''} ${disabled ? styles.controlDisabled : ''} ${className}`}
+        className={`${styles.control} ${variant === 'filled' ? styles.filled : ''} ${error ? styles.controlError : ''} ${disabled ? styles.controlDisabled : ''} ${className}`}
       >
         <button
           type="button"
@@ -89,7 +100,7 @@ export function QuantityInput({
           onClick={() => setValue(value + 1)}
           className={styles.stepButton}
         >
-          <Plus size={16} aria-hidden="true" />
+          <Plus size={iconSize} aria-hidden="true" />
         </button>
 
         {/* A number input cannot show Persian digits, so this is a text input with the same role. */}
@@ -121,12 +132,12 @@ export function QuantityInput({
 
         <button
           type="button"
-          aria-label="کاهش تعداد"
+          aria-label={removes ? removeLabel : 'کاهش تعداد'}
           disabled={!canDecrement}
-          onClick={() => setValue(value - 1)}
-          className={styles.stepButton}
+          onClick={() => (removes ? onRemove() : setValue(value - 1))}
+          className={`${styles.stepButton} ${removes ? styles.removeButton : ''}`}
         >
-          <Minus size={16} aria-hidden="true" />
+          <DecrementIcon size={iconSize} aria-hidden="true" />
         </button>
       </div>
     </Field>
