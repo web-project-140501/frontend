@@ -55,6 +55,30 @@ test('starts on the cheapest available variant even if the first one is cheaper'
   expect(screen.getByText('۴٬۴۰۰٬۰۰۰')).toBeInTheDocument()
 })
 
+test('chooses the color and size separately and keeps the size in the new color', async () => {
+  const user = userEvent.setup()
+  const [headphone] = testProducts
+  const [variant] = headphone.variants
+  vi.mocked(productsApi.getProduct).mockResolvedValueOnce({
+    ...headphone,
+    variants: [
+      { ...variant, id: '1', options: { color: 'مشکی', size: 'M' } },
+      { ...variant, id: '2', options: { color: 'مشکی', size: 'L' } },
+      { ...variant, id: '3', options: { color: 'سفید', size: 'L' }, stock: 0 },
+    ],
+  })
+  renderApp('/products/headphone')
+
+  expect(await screen.findByRole('group', { name: 'رنگ: مشکی' })).toBeInTheDocument()
+  expect(screen.getByRole('radio', { name: 'M' })).toBeChecked()
+  await user.click(screen.getByRole('radio', { name: 'L' }))
+  await user.click(screen.getByRole('radio', { name: 'سفید ناموجود' }))
+
+  expect(screen.getByRole('group', { name: 'رنگ: سفید' })).toBeInTheDocument()
+  expect(screen.getByRole('radio', { name: /L/ })).toBeChecked()
+  expect(screen.queryByRole('radio', { name: 'M' })).not.toBeInTheDocument()
+})
+
 test.each([
   ['mugs', '۱۲ عدد موجود'],
   ['coffee-maker', 'ناموجود'],
