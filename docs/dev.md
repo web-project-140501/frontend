@@ -18,3 +18,4 @@ todo: domain models
 perhaps we should have 2-3 types of product cards -> big and normal variants with variant level of details
 we might add bigger variants of some components later on
 some buttons should have symbol indication by their side
+feat: transfer the guest basket after login or registration (A5)
