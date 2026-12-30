@@ -12,7 +12,7 @@ right file and remove it here. Names and dates are proposals.
 - [ ] **Schedule** (all, in the base PR): keep the one in `plan.md`, or move a day. For now: keep it. Arman approved it.
 - [ ] **Prettier** (all, in the base PR): keep it for formatting, or remove it. For now: installed.
 - [ ] **Variant options** (all): each variant stores its choices, such as `options: { color: 'مشکی', size: 'XL' }`, and keeps `name`. The types and their order are in `src/shared/types/options.ts`. The first is the main choice, and each next row shows only what exists for the rows above it. Maryam's form must save `options` and check that all variants have the same types, no two are alike, and each color is in the product's colors. In phase 2 Django does this. For now: optional, and without them the page lists the full names.
-- [ ] **Shipping price** (all): the spec gives none. Suggested: regular post costs 60,000 toman for each seller and is free when the items of that seller reach 2,000,000, and express post always costs 90,000. For now: the cart uses regular post, in `src/features/cart/utils/totals.ts`.
+- [ ] **Shipping price** (all): the spec gives none. Suggested: regular post costs 60,000 toman for each seller and is free when the items of that seller reach 2,000,000, and express post always costs 90,000. For now: the cart shows regular post and the checkout offers both, with these prices in `src/features/cart/utils/totals.ts`.
 - [ ] **Extra credit** (all): related products, live tracking and stock alerts. For now: not in phase 1, decide after it.
 
 todo: domain models

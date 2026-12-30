@@ -1,0 +1,48 @@
+.page,
+.main {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.main .progress {
+  padding-block: var(--space-2);
+}
+
+.step {
+  display: grid;
+  gap: var(--space-6);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.summary {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.summary h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.summary .next {
+  min-block-size: 2.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* The same layout as the cart: the summary stays in view, under the header. */
+@media (min-width: 60rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+
+  .summary {
+    position: sticky;
+    inset-block-start: 8.5rem;
+  }
+}
