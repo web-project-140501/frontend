@@ -1,0 +1,30 @@
+.summary {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.summary h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.summary .checkout {
+  min-block-size: 2.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.summary :is(a, button):focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.problem {
+  color: var(--color-danger);
+  font-size: 0.8125rem;
+}
+
+.error {
+  display: grid;
+  gap: var(--space-3);
+}

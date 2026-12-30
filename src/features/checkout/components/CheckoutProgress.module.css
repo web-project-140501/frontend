@@ -1,0 +1,88 @@
+.steps {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  /* The space around the first and the last step stays outside the line of the content. */
+  margin-inline: calc(-1 * var(--space-3));
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+/* A thin line to each step from the one before it. */
+.steps li:not(:first-child) {
+  flex: 1;
+}
+
+.steps li:not(:first-child)::before {
+  flex: 1;
+  min-inline-size: var(--space-3);
+  block-size: 1px;
+  background: var(--color-border);
+  content: '';
+}
+
+.steps .reached {
+  color: var(--color-primary);
+}
+
+.steps .reached::before {
+  background: var(--color-primary);
+}
+
+/* The icon and the name together, so all of it can be clicked. */
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.step svg {
+  flex-shrink: 0;
+}
+
+button.step {
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: not-allowed;
+}
+
+h1.step {
+  cursor: default;
+  font-weight: 700;
+}
+
+h1.step:focus {
+  outline: none;
+}
+
+a.step:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}
+
+/* Only the finished and the current steps keep their name in sight. */
+@media (max-width: 30rem) {
+  button.step span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

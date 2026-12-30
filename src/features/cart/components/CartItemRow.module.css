@@ -1,0 +1,86 @@
+/* Phone: the picture and the texts, then the quantity and the price under them. */
+.row {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+}
+
+.row:not(:last-child) {
+  border-block-end: 1px solid var(--color-border);
+}
+
+.image {
+  inline-size: 5rem;
+  block-size: 5rem;
+  object-fit: contain;
+  border-radius: var(--radius-control);
+}
+
+.info {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.title a {
+  text-decoration: none;
+}
+
+.title a:hover {
+  color: var(--color-primary);
+}
+
+.variant {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.row a:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.price > p {
+  min-block-size: 0;
+  margin: 0;
+}
+
+@media (width < 40rem) {
+  .row {
+    align-items: center;
+  }
+
+  /* One line for the quantity and the price. */
+  .actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    /* Leaves space for the price when there is a message under the quantity. */
+    max-inline-size: calc(100% - 8.5rem);
+  }
+
+  .price {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 40rem) {
+  .row {
+    grid-template-columns: 6rem minmax(0, 1fr) 11rem 9rem;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .image {
+    inline-size: 6rem;
+    block-size: 6rem;
+  }
+}

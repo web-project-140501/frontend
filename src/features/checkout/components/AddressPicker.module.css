@@ -1,0 +1,56 @@
+.picker {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.picker > h2 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.address {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.address:hover,
+.address[aria-current] {
+  border-color: var(--color-primary);
+}
+
+.address:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}
+
+.address > svg {
+  flex-shrink: 0;
+}
+
+.icon {
+  color: var(--color-primary);
+}
+
+.empty {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
