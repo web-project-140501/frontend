@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { cleanup, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { setCurrentUserId } from '@/shared/utils/session'
@@ -85,4 +85,36 @@ test('seller saves a product that has more pictures than the limit', async () =>
   await user.click(await screen.findByRole('button', { name: 'ذخیرهٔ تغییرها' }))
 
   expect(await screen.findByRole('heading', { name: 'کالاهای من' })).toBeInTheDocument()
+})
+
+test('seller adds a variant with a color and size, and the product page offers them', async () => {
+  const user = userEvent.setup()
+  setCurrentUserId('seller-digino')
+  renderApp('/seller/products/headphone')
+
+  // Renaming a color keeps it chosen in its variants.
+  await user.selectOptions((await screen.findAllByLabelText('رنگ'))[0], 'مشکی')
+  await user.type(screen.getByLabelText('نام رنگ ۱'), ' مات')
+  await user.selectOptions(screen.getAllByLabelText('رنگ')[1], 'سفید')
+
+  await user.click(screen.getByRole('button', { name: 'افزودن گونه' }))
+  await user.type(screen.getAllByLabelText('نام گونه')[2], 'سفید، سایز L')
+  await user.type(screen.getAllByLabelText('قیمت فروش (تومان)')[2], '۴۵۰۰۰۰۰')
+  await user.type(screen.getAllByLabelText('سایز (اختیاری)')[2], 'L')
+  await user.click(screen.getByRole('button', { name: 'ذخیرهٔ تغییرها' }))
+
+  // The new variant has no color, and the others have no size.
+  expect(screen.getAllByText(/را برای همهٔ گونه‌ها مشخص کنید/)).toHaveLength(3)
+
+  await user.selectOptions(screen.getAllByLabelText('رنگ')[2], 'سفید')
+  await user.type(screen.getAllByLabelText('سایز (اختیاری)')[0], 'M')
+  await user.type(screen.getAllByLabelText('سایز (اختیاری)')[1], 'M')
+  await user.click(screen.getByRole('button', { name: 'ذخیرهٔ تغییرها' }))
+  expect(await screen.findByRole('heading', { name: 'کالاهای من' })).toBeInTheDocument()
+
+  cleanup()
+  renderApp('/products/headphone')
+  await user.click(await screen.findByRole('radio', { name: 'سفید' }))
+  expect(screen.getByRole('radio', { name: 'M' })).toBeInTheDocument()
+  expect(screen.getByRole('radio', { name: 'L' })).toBeInTheDocument()
 })

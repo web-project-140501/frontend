@@ -157,34 +157,34 @@ async function saveProductWithOptions() {
   return product
 }
 
-test('keeps the variant options when a product is edited', async () => {
+test('saves the color and size of new and edited variants', async () => {
   const product = await saveProductWithOptions()
-  const variants = product.variants.map(({ id, name, price, original_price }) => ({
-    id,
-    name,
-    price,
-    original_price,
-    stock: 9,
-  }))
+  const [first] = product.variants
 
-  const updated = await updateSellerProduct(product.id, { ...product, variants })
+  const updated = await updateSellerProduct(product.id, {
+    ...product,
+    variants: [
+      { ...first, options: { color: 'مشکی', size: ' M ' } },
+      { ...first, id: undefined, options: { color: 'آبی', size: 'M' } },
+    ],
+  })
 
   expect(updated.variants.map(({ options }) => options)).toEqual([
-    { color: 'مشکی' },
-    { color: 'آبی' },
+    { color: 'مشکی', size: 'M' },
+    { color: 'آبی', size: 'M' },
   ])
 })
 
-test('drops the options when they no longer match every variant', async () => {
+test('rejects options that are missing, repeated or not in the product colors', async () => {
   const product = await saveProductWithOptions()
   const [first, second] = product.variants
+  const save = (options: Product['variants'][number]['options']) =>
+    updateSellerProduct(product.id, { ...product, variants: [first, { ...second, options }] })
+  const colorError = { fieldErrors: { 'variants.1.color': expect.any(String) } }
 
-  const renamed = await updateSellerProduct(product.id, {
-    ...product,
-    variants: [first, { ...second, name: 'قرمز' }],
-  })
-
-  expect(renamed.variants.every(({ options }) => options === undefined)).toBe(true)
+  await expect(save({})).rejects.toMatchObject(colorError)
+  await expect(save({ color: 'مشکی' })).rejects.toMatchObject(colorError)
+  await expect(save({ color: 'قرمز' })).rejects.toMatchObject(colorError)
 })
 
 test('keeps pictures over the limit but does not add more', async () => {

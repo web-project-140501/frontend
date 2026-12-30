@@ -1,6 +1,7 @@
 import { Plus, Trash2, X } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import type { Category, Product, ProductColor } from '@/shared/types/models'
+import { optionLabels } from '@/shared/types/options'
 import { Alert } from '@/shared/ui/Alert'
 import { Button } from '@/shared/ui/Button'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
@@ -17,12 +18,16 @@ import {
   maxProductImages,
   type SellerProductInput,
 } from '@/features/seller/api/sellerProductsApi'
+import { getOptionErrors } from '@/features/seller/utils/variantOptions'
 import styles from './SellerProductForm.module.css'
 
 type VariantDraft = {
   key: string
   id?: string
   name: string
+  // The key of a row in the colors, so renaming that color keeps the choice.
+  color: string
+  size: string
   price: string
   originalPrice: string
   stock: string
@@ -47,6 +52,8 @@ function createVariantDraft(): VariantDraft {
   return {
     key: crypto.randomUUID(),
     name: '',
+    color: '',
+    size: '',
     price: '',
     originalPrice: '',
     stock: '1',
@@ -64,12 +71,14 @@ function parseOptionalInteger(raw: string): number | null {
   return parseInteger(trimmed)
 }
 
-function buildInitialVariants(product?: Product): VariantDraft[] {
+function buildInitialVariants(colors: ColorDraft[], product?: Product): VariantDraft[] {
   if (!product || product.variants.length === 0) return [createVariantDraft()]
   return product.variants.map((variant) => ({
     key: variant.id,
     id: variant.id,
     name: variant.name,
+    color: colors.find(({ name }) => name === variant.options?.color)?.key ?? '',
+    size: variant.options?.size ?? '',
     price: String(variant.price),
     originalPrice: variant.original_price === null ? '' : String(variant.original_price),
     stock: String(variant.stock),
@@ -98,10 +107,10 @@ export function SellerProductForm({
   const [categoryId, setCategoryId] = useState(
     initialProduct?.category_id ?? categories[0]?.id ?? '',
   )
-  const [variants, setVariants] = useState<VariantDraft[]>(() =>
-    buildInitialVariants(initialProduct),
-  )
   const [colors, setColors] = useState<ColorDraft[]>(() => buildInitialColors(initialProduct))
+  const [variants, setVariants] = useState<VariantDraft[]>(() =>
+    buildInitialVariants(colors, initialProduct),
+  )
   const [existingImages, setExistingImages] = useState<string[]>(initialProduct?.images ?? [])
   const [imageFiles, setImageFiles] = useState<File[]>([])
   const [fileInputKey, setFileInputKey] = useState(0)
@@ -111,6 +120,7 @@ export function SellerProductForm({
   const apiErrors = submitError instanceof ApiError ? submitError.fieldErrors : {}
   const errors = { ...apiErrors, ...fieldErrors }
   const bannerError = formError ?? submitError?.message ?? null
+  const namedColors = colors.filter(({ name }) => name.trim())
   const remainingSlots = Math.max(0, maxProductImages - existingImages.length)
 
   function clearError(key: string) {
@@ -145,6 +155,18 @@ export function SellerProductForm({
     const index = colors.findIndex((item) => item.key === key)
     if (index >= 0) clearError(`colors.${index}.${field}`)
     setColors((prev) => prev.map((item) => (item.key === key ? { ...item, [field]: value } : item)))
+  }
+
+  // The errors are saved by row number, so they would move to another row.
+  function removeVariant(key: string) {
+    setVariants((prev) => prev.filter((item) => item.key !== key))
+    setFieldErrors({})
+  }
+
+  function removeColor(key: string) {
+    setColors((prev) => prev.filter((item) => item.key !== key))
+    setVariants((prev) => prev.map((item) => (item.color === key ? { ...item, color: '' } : item)))
+    setFieldErrors({})
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -194,11 +216,17 @@ export function SellerProductForm({
       return {
         id: variant.id,
         name,
+        options: {
+          color: colors.find(({ key }) => key === variant.color)?.name.trim(),
+          size: variant.size.trim(),
+        },
         price,
         original_price: originalPrice,
         stock,
       }
     })
+
+    Object.assign(nextErrors, getOptionErrors(parsedVariants, parsedColors))
 
     if (imageFiles.length > remainingSlots) {
       nextErrors.images = `حداکثر ${maxProductImages.toLocaleString('fa-IR')} تصویر می‌توانید ثبت کنید.`
@@ -278,85 +306,6 @@ export function SellerProductForm({
         />
       </Card>
 
-      <Card as="section" aria-labelledby="product-variants-title" className={styles.section}>
-        <div className={styles.sectionHeader}>
-          <h2 id="product-variants-title" className={styles.sectionTitle}>
-            گونه‌ها و موجودی
-          </h2>
-          <Button
-            variant="secondary"
-            onClick={() => setVariants((prev) => [...prev, createVariantDraft()])}
-            disabled={isPending}
-            className={styles.iconButton}
-          >
-            <Plus size={16} aria-hidden="true" />
-            افزودن گونه
-          </Button>
-        </div>
-
-        {errors.variants && <p className={styles.sectionError}>{errors.variants}</p>}
-
-        <div className={styles.rows}>
-          {variants.map((variant, index) => (
-            <fieldset key={variant.key} className={styles.variantRow}>
-              <legend className={styles.rowLegend}>
-                گونهٔ {(index + 1).toLocaleString('fa-IR')}
-              </legend>
-              <div className={styles.variantFields}>
-                <Input
-                  label="نام گونه"
-                  placeholder="مثلاً مشکی، ۱۲۸ گیگابایت"
-                  value={variant.name}
-                  onChange={(event) => updateVariant(variant.key, 'name', event.target.value)}
-                  error={errors[`variants.${index}.name`]}
-                  disabled={isPending}
-                />
-                <Input
-                  label="قیمت فروش (تومان)"
-                  inputMode="numeric"
-                  value={variant.price}
-                  onChange={(event) => updateVariant(variant.key, 'price', event.target.value)}
-                  error={errors[`variants.${index}.price`]}
-                  disabled={isPending}
-                />
-                <Input
-                  label="قیمت قبل تخفیف (اختیاری)"
-                  inputMode="numeric"
-                  value={variant.originalPrice}
-                  onChange={(event) =>
-                    updateVariant(variant.key, 'originalPrice', event.target.value)
-                  }
-                  error={errors[`variants.${index}.original_price`]}
-                  disabled={isPending}
-                />
-                <Input
-                  label="موجودی"
-                  inputMode="numeric"
-                  value={variant.stock}
-                  onChange={(event) => updateVariant(variant.key, 'stock', event.target.value)}
-                  error={errors[`variants.${index}.stock`]}
-                  disabled={isPending}
-                />
-              </div>
-              {variants.length > 1 && (
-                <Button
-                  variant="danger"
-                  onClick={() =>
-                    setVariants((prev) => prev.filter((item) => item.key !== variant.key))
-                  }
-                  aria-label={`حذف گونهٔ ${(index + 1).toLocaleString('fa-IR')}`}
-                  disabled={isPending}
-                  className={styles.removeRowButton}
-                >
-                  <Trash2 size={16} aria-hidden="true" />
-                  حذف گونه
-                </Button>
-              )}
-            </fieldset>
-          ))}
-        </div>
-      </Card>
-
       <Card as="section" aria-labelledby="product-colors-title" className={styles.section}>
         <div className={styles.sectionHeader}>
           <h2 id="product-colors-title" className={styles.sectionTitle}>
@@ -377,7 +326,7 @@ export function SellerProductForm({
 
         {colors.length === 0 ? (
           <p className={styles.hint}>
-            در صورت نیاز می‌توانید رنگ‌های کالا را برای نمایش روی کارت اضافه کنید.
+            رنگ‌های کالا را اضافه کنید تا بتوانید برای هر گونه یک رنگ انتخاب کنید.
           </p>
         ) : (
           <div className={styles.rows}>
@@ -415,7 +364,7 @@ export function SellerProductForm({
                 <Button
                   variant="danger"
                   aria-label={`حذف رنگ ${(index + 1).toLocaleString('fa-IR')}`}
-                  onClick={() => setColors((prev) => prev.filter((item) => item.key !== color.key))}
+                  onClick={() => removeColor(color.key)}
                   disabled={isPending}
                   className={styles.removeColorButton}
                 >
@@ -425,6 +374,106 @@ export function SellerProductForm({
             ))}
           </div>
         )}
+      </Card>
+
+      <Card as="section" aria-labelledby="product-variants-title" className={styles.section}>
+        <div className={styles.sectionHeader}>
+          <h2 id="product-variants-title" className={styles.sectionTitle}>
+            گونه‌ها و موجودی
+          </h2>
+          <Button
+            variant="secondary"
+            onClick={() => setVariants((prev) => [...prev, createVariantDraft()])}
+            disabled={isPending}
+            className={styles.iconButton}
+          >
+            <Plus size={16} aria-hidden="true" />
+            افزودن گونه
+          </Button>
+        </div>
+
+        {errors.variants && <p className={styles.sectionError}>{errors.variants}</p>}
+
+        <div className={styles.rows}>
+          {variants.map((variant, index) => (
+            <fieldset key={variant.key} className={styles.variantRow}>
+              <legend className={styles.rowLegend}>
+                گونهٔ {(index + 1).toLocaleString('fa-IR')}
+              </legend>
+              <div className={styles.variantFields}>
+                <Input
+                  label="نام گونه"
+                  placeholder="مثلاً مشکی، ۱۲۸ گیگابایت"
+                  value={variant.name}
+                  onChange={(event) => updateVariant(variant.key, 'name', event.target.value)}
+                  error={errors[`variants.${index}.name`]}
+                  disabled={isPending}
+                />
+                {namedColors.length > 0 && (
+                  <Select
+                    label={optionLabels.color}
+                    value={variant.color}
+                    onChange={(event) => updateVariant(variant.key, 'color', event.target.value)}
+                    error={errors[`variants.${index}.color`]}
+                    disabled={isPending}
+                  >
+                    <option value="">بدون رنگ</option>
+                    {namedColors.map((color) => (
+                      <option key={color.key} value={color.key}>
+                        {color.name}
+                      </option>
+                    ))}
+                  </Select>
+                )}
+                <Input
+                  label={`${optionLabels.size} (اختیاری)`}
+                  value={variant.size}
+                  onChange={(event) => updateVariant(variant.key, 'size', event.target.value)}
+                  error={errors[`variants.${index}.size`]}
+                  disabled={isPending}
+                />
+                <Input
+                  label="قیمت فروش (تومان)"
+                  inputMode="numeric"
+                  value={variant.price}
+                  onChange={(event) => updateVariant(variant.key, 'price', event.target.value)}
+                  error={errors[`variants.${index}.price`]}
+                  disabled={isPending}
+                />
+                <Input
+                  label="قیمت قبل تخفیف (اختیاری)"
+                  inputMode="numeric"
+                  value={variant.originalPrice}
+                  onChange={(event) =>
+                    updateVariant(variant.key, 'originalPrice', event.target.value)
+                  }
+                  error={errors[`variants.${index}.original_price`]}
+                  disabled={isPending}
+                />
+                <Input
+                  label="موجودی"
+                  inputMode="numeric"
+                  value={variant.stock}
+                  onChange={(event) => updateVariant(variant.key, 'stock', event.target.value)}
+                  error={errors[`variants.${index}.stock`]}
+                  disabled={isPending}
+                />
+              </div>
+              {variants.length > 1 && (
+                <Button
+                  variant="danger"
+                  onClick={() => removeVariant(variant.key)}
+                  aria-label={`حذف گونهٔ ${(index + 1).toLocaleString('fa-IR')}`}
+                  disabled={isPending}
+                  className={styles.removeRowButton}
+                >
+                  <Trash2 size={16} aria-hidden="true" />
+                  حذف گونه
+                </Button>
+              )}
+            </fieldset>
+          ))}
+        </div>
       </Card>
 
       <Card as="section" aria-labelledby="product-images-title" className={styles.section}>

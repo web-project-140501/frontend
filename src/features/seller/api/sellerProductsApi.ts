@@ -8,6 +8,7 @@ import type {
   ProductVariant,
   SellerApplication,
 } from '@/shared/types/models'
+import { cleanOptions, getOptionErrors } from '@/features/seller/utils/variantOptions'
 import { ApiError } from '@/shared/utils/ApiError'
 import { paginate } from '@/shared/utils/paginate'
 import { getCurrentUserId } from '@/shared/utils/session'
@@ -32,6 +33,7 @@ export type SellerProductItem = Product & {
 export type SellerProductVariantInput = {
   id?: string
   name: string
+  options?: ProductVariant['options']
   price: number
   original_price: number | null
   stock: number
@@ -194,11 +196,14 @@ function validateProductFields(input: SellerProductInput, categories: Category[]
     return {
       id: variant.id?.trim() || `variant-${crypto.randomUUID()}`,
       name,
+      options: cleanOptions(variant.options),
       price: variant.price,
       original_price: variant.original_price,
       stock: variant.stock,
     }
   })
+
+  Object.assign(fieldErrors, getOptionErrors(input.variants, input.colors))
 
   if (Object.keys(fieldErrors).length > 0) {
     throw new ApiError('لطفاً خطاهای فرم را برطرف کنید.', fieldErrors)
@@ -264,24 +269,6 @@ export async function getSellerProduct(productId: string): Promise<SellerProduct
   return withCategoryName(products[index], readCategories())
 }
 
-// The form does not edit the options, so they come from the saved variants. They stay only while
-// every variant still matches its own. Otherwise the product page lists the full names.
-function keepOptions(
-  variants: ProductVariant[],
-  colors: ProductColor[],
-  saved: ProductVariant[],
-): ProductVariant[] {
-  const withOptions = variants.map((variant) => {
-    const match = saved.find(({ id, name }) => id === variant.id && name === variant.name)
-    return { ...variant, options: match?.options }
-  })
-  const allMatch = withOptions.every(
-    ({ options }) =>
-      options && (!options.color || colors.some(({ name }) => name === options.color)),
-  )
-  return allMatch ? withOptions : variants
-}
-
 // Phase 2: PATCH /api/seller/products/:id/
 export async function updateSellerProduct(
   productId: string,
@@ -305,7 +292,7 @@ export async function updateSellerProduct(
   const updated: Product = {
     ...existing,
     ...validated,
-    variants: keepOptions(variants, validated.colors, existing.variants),
+    variants,
     images,
   }
 
