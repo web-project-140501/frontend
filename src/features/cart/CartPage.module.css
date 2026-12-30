@@ -26,3 +26,24 @@
 .seller svg {
   color: var(--color-primary);
 }
+
+.content,
+.sellers {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+/* The summary stays in view, under the header, while the items scroll. */
+@media (min-width: 60rem) {
+  .content {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+
+  .content > :last-child {
+    position: sticky;
+    inset-block-start: 8.5rem;
+  }
+}

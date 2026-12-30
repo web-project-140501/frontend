@@ -3,6 +3,7 @@ import type { CartItem, CartLine } from '@/shared/types/models'
 import { ApiError } from '@/shared/utils/ApiError'
 import { getCurrentUserId } from '@/shared/utils/session'
 import { readStorage, writeStorage } from '@/shared/utils/storage'
+import { calculateTotals, type CartTotals } from '../utils/totals'
 
 const guestCartKey = 'cart-guest'
 
@@ -37,6 +38,11 @@ export async function getCart(): Promise<CartLine[]> {
       stock: variant.stock,
     }
   })
+}
+
+// Phase 2: GET /api/cart/totals/
+export async function getCartTotals(): Promise<CartTotals> {
+  return calculateTotals(await getCart())
 }
 
 // Normal additions and guest transfers obey the same stock limit.

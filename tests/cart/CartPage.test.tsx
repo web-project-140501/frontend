@@ -42,7 +42,8 @@ test('changes the quantity up to the stock, with the price and the header count'
   await user.click(more)
 
   expect(await screen.findByRole('link', { name: 'سبد خرید، ۲ کالا' })).toBeInTheDocument()
-  expect(screen.getByText('۸٬۸۰۰٬۰۰۰')).toBeInTheDocument()
+  const seller = within(screen.getByRole('region', { name: 'دیجینو' }))
+  expect(seller.getByText('۸٬۸۰۰٬۰۰۰')).toBeInTheDocument()
   expect(more).toBeDisabled()
 })
 
@@ -129,4 +130,41 @@ test('turns the minus button into a remove button only when one is left', async 
   await user.click(less)
   expect(await screen.findByRole('button', { name: 'حذف هدفون بی‌سیم، مشکی' })).toHaveFocus()
   expect(screen.queryByRole('button', { name: 'کاهش تعداد' })).not.toBeInTheDocument()
+})
+
+test('updates the total with the quantity and opens the checkout', async () => {
+  const user = userEvent.setup()
+  await cartApi.addToCart('headphone-2')
+  renderApp('/cart')
+  const summary = within(await screen.findByRole('region', { name: 'خلاصهٔ سبد' }))
+  expect(await summary.findByText('رایگان')).toBeInTheDocument()
+  expect(summary.getAllByText('۴٬۴۰۰٬۰۰۰')).toHaveLength(2)
+
+  await user.click(screen.getByRole('button', { name: 'افزایش تعداد' }))
+  expect(await summary.findAllByText('۸٬۸۰۰٬۰۰۰')).toHaveLength(2)
+
+  // A guest signs in first.
+  await user.click(summary.getByRole('link', { name: 'ادامهٔ خرید' }))
+  expect(await screen.findByRole('heading', { name: 'ورود به بلوما' })).toBeInTheDocument()
+})
+
+test('does not open the checkout while an item is sold out', async () => {
+  await cartApi.addToCart('headphone-1')
+  setStock('headphone-1', 0)
+  renderApp('/cart')
+
+  const button = await screen.findByRole('button', { name: 'ادامهٔ خرید' })
+  expect(button).toBeDisabled()
+  expect(button).toHaveAccessibleDescription(/موجودی بعضی کالاها کافی نیست/)
+})
+
+test('shows the discount of the items in the summary', async () => {
+  await cartApi.addToCart('phone-1', 2)
+  renderApp('/cart')
+  const summary = within(await screen.findByRole('region', { name: 'خلاصهٔ سبد' }))
+
+  expect(await summary.findByText('تخفیف کالاها')).toBeInTheDocument()
+  expect(summary.getByText('۶۲٬۰۰۰٬۰۰۰')).toBeInTheDocument()
+  expect(summary.getByText('۳٬۰۰۰٬۰۰۰')).toBeInTheDocument()
+  expect(summary.getByText('۵۹٬۰۰۰٬۰۰۰')).toBeInTheDocument()
 })

@@ -1,0 +1,70 @@
+.summary {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.summary h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-3);
+  font-size: 0.9375rem;
+}
+
+.rows > div {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.rows dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.note {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.discount dd {
+  color: var(--color-success);
+}
+
+.rows .total {
+  align-items: center;
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--color-border);
+  font-weight: 700;
+}
+
+.total dd {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.summary .checkout {
+  min-block-size: 2.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.summary :is(a, button):focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.problem {
+  color: var(--color-danger);
+  font-size: 0.8125rem;
+}
+
+.error {
+  display: grid;
+  gap: var(--space-3);
+}

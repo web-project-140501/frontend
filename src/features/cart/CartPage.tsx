@@ -10,6 +10,7 @@ import { Spinner } from '@/shared/ui/Spinner'
 import { useToast } from '@/shared/ui/useToast'
 import { useCart } from './api/useCart'
 import { CartItemRow } from './components/CartItemRow'
+import { CartSummary } from './components/CartSummary'
 import { groupBySeller } from './utils/groupBySeller'
 import styles from './CartPage.module.css'
 
@@ -52,26 +53,31 @@ export function CartPage() {
         سبد خرید <span className={styles.count}>{count.toLocaleString('fa-IR')} کالا</span>
       </h1>
 
-      {groupBySeller(items).map((group) => (
-        <Card as="section" key={group.seller_id} aria-labelledby={`seller-${group.seller_id}`}>
-          <h2 id={`seller-${group.seller_id}`} className={styles.seller}>
-            <Store size={18} aria-hidden="true" />
-            {group.seller_name}
-          </h2>
-          <ul>
-            {group.items.map((item) => (
-              <CartItemRow
-                key={item.variant_id}
-                item={item}
-                onQuantityChange={(quantity) =>
-                  setQuantity({ variantId: item.variant_id, quantity }, { onError: showError })
-                }
-                onRemove={() => setRemoving(item)}
-              />
-            ))}
-          </ul>
-        </Card>
-      ))}
+      <div className={styles.content}>
+        <div className={styles.sellers}>
+          {groupBySeller(items).map((group) => (
+            <Card as="section" key={group.seller_id} aria-labelledby={`seller-${group.seller_id}`}>
+              <h2 id={`seller-${group.seller_id}`} className={styles.seller}>
+                <Store size={18} aria-hidden="true" />
+                {group.seller_name}
+              </h2>
+              <ul>
+                {group.items.map((item) => (
+                  <CartItemRow
+                    key={item.variant_id}
+                    item={item}
+                    onQuantityChange={(quantity) =>
+                      setQuantity({ variantId: item.variant_id, quantity }, { onError: showError })
+                    }
+                    onRemove={() => setRemoving(item)}
+                  />
+                ))}
+              </ul>
+            </Card>
+          ))}
+        </div>
+        <CartSummary />
+      </div>
 
       {removing && (
         <ConfirmDialog
