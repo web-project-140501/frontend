@@ -60,6 +60,13 @@
   background: var(--color-surface-muted);
 }
 
+/* With arrowsOnHover, a mouse shows the arrows on hover. The keyboard and touch screens still show them. */
+@media (hover: hover) {
+  .arrowsOnHover:not(:hover, :focus-visible, :has(:focus-visible)) .arrow {
+    opacity: 0;
+  }
+}
+
 /* Nothing to go to on this side. */
 .arrow:disabled {
   opacity: 0;

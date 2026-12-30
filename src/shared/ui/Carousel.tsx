@@ -9,6 +9,7 @@ type CarouselProps = {
   onIndexChange?: (index: number) => void
   showDots?: boolean
   showArrows?: boolean
+  arrowsOnHover?: boolean
   className?: string
 }
 
@@ -19,6 +20,7 @@ export function Carousel({
   onIndexChange,
   showDots = true,
   showArrows = true,
+  arrowsOnHover = false,
   className = '',
 }: CarouselProps) {
   const slideCount = children.length
@@ -97,7 +99,7 @@ export function Carousel({
       aria-label={label}
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className={`${styles.carousel} ${className}`}
+      className={`${styles.carousel} ${arrowsOnHover ? styles.arrowsOnHover : ''} ${className}`}
     >
       <div className={styles.viewport}>
         {showArrows && slideCount > 1 && (
