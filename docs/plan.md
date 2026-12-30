@@ -46,7 +46,7 @@ The cart, checkout and the customer account. Points: 1000.
 |---|---|---|
 | S1 Cart | Change the quantity, remove items, group by seller, respect the stock | Done |
 | S2 Totals | Products, discount, shipping and the final total | Done |
-| S3 Discount code | Apply a valid code, and a clear message for an invalid one | To do |
+| S3 Discount code | Apply a valid code, and a clear message for an invalid one | Done |
 | S4 Checkout | Choose or add an address, unique order number, one package per seller | To do |
 | S5 Order complete | Order summary, packages and the mock payment status | To do |
 | S6 Profile and addresses | Edit the profile. Add, edit and delete addresses | To do |
