@@ -1,0 +1,103 @@
+.scroll {
+  position: relative;
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.scroll table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: start;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.scroll :is(th, td) {
+  position: relative;
+  padding: var(--space-3);
+  text-align: start;
+  border-block-end: 1px solid var(--color-border);
+  vertical-align: top;
+}
+.scroll tr:last-child td,
+.scroll tbody tr:last-child th {
+  border-block-end: 0;
+}
+.scroll tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  inline-size: 6rem;
+  min-inline-size: 6rem;
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+.scroll tr > :not(:first-child) {
+  min-inline-size: 10.5rem;
+  border-inline-start: 1px solid var(--color-border);
+}
+.scroll a {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.scroll img {
+  inline-size: min(100%, 9rem);
+  margin: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-control);
+}
+.scroll button {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  display: grid;
+  place-content: center;
+  inline-size: var(--control-small);
+  block-size: var(--control-small);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--color-surface);
+}
+.scroll button:hover {
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+}
+.scroll a:hover {
+  color: var(--color-primary-hover);
+}
+.scroll:focus-visible,
+.scroll :focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+.scroll li {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+.scroll li + li {
+  margin-block-start: var(--space-3);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--color-border);
+}
+.scroll bdi {
+  font-weight: 700;
+}
+@media (min-width: 48rem) {
+  .scroll :is(th, td) {
+    padding: var(--space-4);
+  }
+  .scroll tr > :first-child {
+    inline-size: 9rem;
+  }
+  .scroll tr > :not(:first-child) {
+    min-inline-size: 13rem;
+  }
+  .scroll th {
+    font-size: 1rem;
+  }
+}
