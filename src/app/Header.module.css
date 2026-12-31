@@ -213,6 +213,27 @@
   outline-offset: -3px;
 }
 
+/* Leave the comparison's compact product row in view as the page scrolls. */
+.comparison ~ main {
+  --comparison-inset: 7.625rem;
+}
+@media (max-width: 52rem) {
+  .comparison ~ main {
+    --comparison-inset: 10.625rem;
+  }
+}
+.comparison.collapsed:not(:focus-within, :has(.cartPreview)) {
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+.comparison.collapsed:not(:focus-within, :has(.cartPreview)) ~ main {
+  --comparison-inset: var(--space-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .comparison.animated:not(:has(.cartPreview)) {
+    transition: transform 180ms ease-out;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .backdrop,
   .cartPreview {

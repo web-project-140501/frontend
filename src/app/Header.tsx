@@ -1,5 +1,5 @@
 import { LogIn, UserRound } from 'lucide-react'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useLocation } from 'react-router'
 import { useAuth } from '@/features/auth/api/useAuth'
 import { CartLink } from '@/features/cart/components/CartLink'
 import { CartPreview } from '@/features/cart/components/CartPreview'
@@ -18,12 +18,14 @@ const roleLinks = {
 
 export function Header() {
   const { user } = useAuth()
+  const { pathname } = useLocation()
   const { isScrollingDown, hasTurnedHere } = useScrollingDown()
   const cartPreview = useCartPreview()
   const roleLink = roleLinks[user?.role ?? 'customer']
 
   const headerClasses = [
     styles.header,
+    pathname === '/compare' && styles.comparison,
     isScrollingDown && styles.collapsed,
     hasTurnedHere && styles.animated,
   ]
