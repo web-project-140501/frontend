@@ -10,13 +10,15 @@ import styles from './CartItemQuantity.module.css'
 
 type CartItemQuantityProps = {
   item: CartLine
+  onValidityChange?: (valid: boolean) => void
   onRemoved?: () => void
 }
 
 // Changes the quantity of one item or removes it, on the cart page and in the preview.
-export function CartItemQuantity({ item, onRemoved }: CartItemQuantityProps) {
+export function CartItemQuantity({ item, onRemoved, onValidityChange }: CartItemQuantityProps) {
   const { setQuantity, removeFromCart } = useCart()
   const { toast } = useToast()
+  const [valid, setValid] = useState(true)
   const [isRemoving, setIsRemoving] = useState(false)
   const { variant_id, title, variant_name, quantity, stock } = item
   const name = `${title}، ${variant_name}`
@@ -44,6 +46,11 @@ export function CartItemQuantity({ item, onRemoved }: CartItemQuantityProps) {
             label={`تعداد ${name}`}
             value={quantity}
             max={stock}
+            commitOnBlur
+            onValidityChange={(next) => {
+              setValid(next)
+              onValidityChange?.(next)
+            }}
             onChange={(next) =>
               setQuantity({ variantId: variant_id, quantity: next }, { onError: showError })
             }
@@ -51,9 +58,11 @@ export function CartItemQuantity({ item, onRemoved }: CartItemQuantityProps) {
             removeLabel={`حذف ${name}`}
             // The stock can drop after the item was added.
             error={
-              quantity > stock
-                ? `فقط ${stock.toLocaleString('fa-IR')} عدد موجود است. تعداد را کم کنید.`
-                : undefined
+              !valid
+                ? `یک عدد صحیح از ۱ تا ${stock.toLocaleString('fa-IR')} وارد کنید.`
+                : quantity > stock
+                  ? `فقط ${stock.toLocaleString('fa-IR')} عدد موجود است. تعداد را کم کنید.`
+                  : undefined
             }
           />
         </div>

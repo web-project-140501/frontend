@@ -7,7 +7,8 @@ import styles from './QuantityInput.module.css'
 type QuantityInputProps = {
   value: number
   onChange: (value: number) => void
-  // Forms that block submission keep an invalid draft visible until it is corrected.
+  // Wait for the whole number before persisting a typed change to the cart.
+  commitOnBlur?: boolean
   onValidityChange?: (valid: boolean) => void
   label?: string
   // Filled is bigger, with a soft background and no lines.
@@ -27,6 +28,7 @@ export function QuantityInput({
   value,
   onChange,
   onValidityChange,
+  commitOnBlur = false,
   label = 'تعداد',
   variant = 'outline',
   onRemove,
@@ -71,7 +73,7 @@ export function QuantityInput({
     setDraft(next)
     const valid = isValid(next)
     onValidityChange?.(valid)
-    if (valid && Number(next) !== value) onChange(Number(next))
+    if (!commitOnBlur && valid && Number(next) !== value) onChange(Number(next))
   }
 
   function commitDraft() {
@@ -111,7 +113,7 @@ export function QuantityInput({
             inputMode="numeric"
             autoComplete="off"
             role="spinbutton"
-            aria-valuenow={value}
+            aria-valuenow={draft && isValid(draft) ? Number(draft) : value}
             aria-valuemin={min}
             aria-valuemax={Number.isFinite(highest) ? highest : undefined}
             disabled={disabled}

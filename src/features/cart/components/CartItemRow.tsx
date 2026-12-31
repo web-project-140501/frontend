@@ -7,10 +7,11 @@ import styles from './CartItemRow.module.css'
 
 type CartItemRowProps = {
   item: CartLine
+  onValidityChange: (valid: boolean) => void
   onRemoved: () => void
 }
 
-export function CartItemRow({ item, onRemoved }: CartItemRowProps) {
+export function CartItemRow({ item, onRemoved, onValidityChange }: CartItemRowProps) {
   const { title, variant_name, quantity, price, original_price, stock } = item
   const soldOut = stock <= 0
 
@@ -36,7 +37,7 @@ export function CartItemRow({ item, onRemoved }: CartItemRowProps) {
       </div>
 
       <div className={styles.actions}>
-        <CartItemQuantity item={item} onRemoved={onRemoved} />
+        <CartItemQuantity item={item} onValidityChange={onValidityChange} onRemoved={onRemoved} />
       </div>
 
       {!soldOut && (
