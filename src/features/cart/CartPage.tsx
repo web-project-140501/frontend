@@ -1,5 +1,5 @@
 import { Store } from 'lucide-react'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { Card } from '@/shared/ui/Card'
 import { EmptyState } from '@/shared/ui/EmptyState'
@@ -14,6 +14,13 @@ import styles from './CartPage.module.css'
 
 export function CartPage() {
   const { items, count, isPending, isError, refetch } = useCart()
+  const [invalid, setInvalid] = useState<string[]>([])
+  function setValidity(id: string, valid: boolean) {
+    setInvalid((previous) => {
+      const others = previous.filter((item) => item !== id)
+      return valid ? others : [...others, id]
+    })
+  }
   const { toast } = useToast()
   const heading = useRef<HTMLHeadingElement>(null)
 
@@ -54,14 +61,18 @@ export function CartPage() {
                   <CartItemRow
                     key={item.variant_id}
                     item={item}
-                    onRemoved={() => handleRemoved(item.title)}
+                    onValidityChange={(valid) => setValidity(item.variant_id, valid)}
+                    onRemoved={() => {
+                      setValidity(item.variant_id, true)
+                      handleRemoved(item.title)
+                    }}
                   />
                 ))}
               </ul>
             </section>
           ))}
         </Card>
-        <CartSummary />
+        <CartSummary hasInvalidQuantity={items.some((item) => invalid.includes(item.variant_id))} />
       </div>
     </div>
   )

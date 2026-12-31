@@ -6,7 +6,7 @@ import { useCartTotals } from '../api/useCartTotals'
 import { TotalsList } from './TotalsList'
 import styles from './CartSummary.module.css'
 
-export function CartSummary() {
+export function CartSummary({ hasInvalidQuantity }: { hasInvalidQuantity: boolean }) {
   const { data: totals, isError, refetch } = useCartTotals()
 
   return (
@@ -25,7 +25,7 @@ export function CartSummary() {
         <>
           <TotalsList totals={totals} shippingMethod="regular" />
 
-          {totals.can_checkout ? (
+          {totals.can_checkout && !hasInvalidQuantity ? (
             <ButtonLink to="/checkout" className={styles.checkout}>
               ادامهٔ خرید
             </ButtonLink>
@@ -35,7 +35,9 @@ export function CartSummary() {
                 ادامهٔ خرید
               </Button>
               <p id="cart-problem" className={styles.problem}>
-                موجودی بعضی کالاها کافی نیست. تعدادشان را کم کنید یا حذفشان کنید.
+                {hasInvalidQuantity
+                  ? 'تعداد کالاهای مشخص‌شده را اصلاح کنید.'
+                  : 'موجودی بعضی کالاها کافی نیست. تعدادشان را کم کنید یا حذفشان کنید.'}
               </p>
             </>
           )}
