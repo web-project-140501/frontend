@@ -28,6 +28,11 @@
   gap: var(--space-1);
 }
 
+/* Keep the absolute screen-reader text for each price inside the scrolling table. */
+.page table {
+  position: relative;
+}
+
 .productCell {
   display: flex;
   align-items: center;
