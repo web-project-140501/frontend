@@ -180,16 +180,19 @@ function validateProductFields(input: SellerProductInput, categories: Category[]
     if (!name) {
       fieldErrors[`variants.${index}.name`] = 'نام گونه را وارد کنید.'
     }
-    if (!Number.isInteger(variant.price) || variant.price < 0) {
+    if (!Number.isSafeInteger(variant.price) || variant.price < 0) {
       fieldErrors[`variants.${index}.price`] = 'قیمت باید عدد صحیح نامنفی باشد.'
     }
     if (variant.original_price !== null) {
-      if (!Number.isInteger(variant.original_price) || variant.original_price <= variant.price) {
+      if (
+        !Number.isSafeInteger(variant.original_price) ||
+        variant.original_price <= variant.price
+      ) {
         fieldErrors[`variants.${index}.original_price`] =
           'قیمت قبل از تخفیف باید بیشتر از قیمت فروش باشد.'
       }
     }
-    if (!Number.isInteger(variant.stock) || variant.stock < 0) {
+    if (!Number.isSafeInteger(variant.stock) || variant.stock < 0) {
       fieldErrors[`variants.${index}.stock`] = 'موجودی باید عدد صحیح نامنفی باشد.'
     }
 
