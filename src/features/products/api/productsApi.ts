@@ -1,16 +1,19 @@
 import { mockCategories, mockProducts } from '@/shared/mock/products'
 import type { Page } from '@/shared/types/api'
 import type { Category, Product, ProductVariant } from '@/shared/types/models'
+import { toEnglishDigits } from '@/shared/utils/digits'
 import { paginate } from '@/shared/utils/paginate'
 import { readStorage } from '@/shared/utils/storage'
 import { getDiscountPercent, getMainVariant } from '@/features/products/utils/mainVariant'
 
-// Task A8 adds search, price range and the other orders here.
 export type ProductFilters = {
+  q?: string
+  min_price?: number
+  max_price?: number
   category_id?: string
   is_suggested?: boolean
   has_discount?: boolean
-  ordering?: '-created_at'
+  ordering?: '-created_at' | 'price' | '-price'
   page?: number
   page_size?: number
 }
@@ -19,10 +22,21 @@ function readProducts() {
   return readStorage<Product[]>('products', mockProducts)
 }
 
+function searchable(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[يى]/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .replace(/[۰-۹٠-٩]/g, toEnglishDigits)
+    .replace(/[\s\u200c]/g, '')
+}
+
 // Phase 2: GET /api/products/
 export async function getProducts(filters: ProductFilters = {}): Promise<Page<Product>> {
   let products = readProducts()
 
+  const query = searchable(filters.q ?? '')
+  if (query) products = products.filter((product) => searchable(product.title).includes(query))
   if (filters.category_id) {
     products = products.filter((product) => product.category_id === filters.category_id)
   }
@@ -35,7 +49,29 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Page<Pr
       return variant && getDiscountPercent(variant) > 0
     })
   }
-  if (filters.ordering === '-created_at') {
+  const { min_price, max_price, ordering } = filters
+  if (min_price !== undefined || max_price !== undefined) {
+    products = products.filter((product) => {
+      const price = getMainVariant(product)?.price
+      return (
+        price !== undefined &&
+        (min_price === undefined || price >= min_price) &&
+        (max_price === undefined || price <= max_price)
+      )
+    })
+  }
+  if (ordering === 'price' || ordering === '-price') {
+    // Use the same price the customer sees on each card, including sold-out models.
+    const prices = new Map(products.map((product) => [product, getMainVariant(product)?.price]))
+    products = products.toSorted((a, b) => {
+      const left = prices.get(a)
+      const right = prices.get(b)
+      if (left === undefined) return right === undefined ? 0 : 1
+      if (right === undefined) return -1
+      return ordering === 'price' ? left - right : right - left
+    })
+  }
+  if (ordering === '-created_at') {
     products = products.toSorted((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
   }
 
