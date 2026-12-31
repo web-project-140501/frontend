@@ -1,6 +1,6 @@
 import { getAddresses } from '@/features/account/api/addressesApi'
 import { getCurrentUser } from '@/features/auth/api/authApi'
-import { getCart, removeFromCart } from '@/features/cart/api/cartApi'
+import { getCart, cartAfterPurchase } from '@/features/cart/api/cartApi'
 import { groupBySeller } from '@/features/cart/utils/groupBySeller'
 import {
   calculateTotals,
@@ -15,7 +15,7 @@ import { mockProducts } from '@/shared/mock/products'
 import type { Address, DiscountCode, Order, Product } from '@/shared/types/models'
 import { ApiError } from '@/shared/utils/ApiError'
 import { getCurrentUserId } from '@/shared/utils/session'
-import { readStorage, writeStorage } from '@/shared/utils/storage'
+import { readStorage, writeStorage, writeStorageBatch } from '@/shared/utils/storage'
 import { getCodeProblem, normalizeCode } from '../utils/discountCode'
 
 export type CheckoutChoices = {
@@ -211,18 +211,17 @@ export async function payOrder(orderId: string, succeeds: boolean): Promise<Orde
 
   const quantities = new Map(items.map(({ variant_id, quantity }) => [variant_id, quantity]))
   const products = readStorage<Product[]>('products', mockProducts)
-  save(
-    'products',
-    products.map((product) => ({
-      ...product,
-      variants: product.variants.map((variant) => ({
-        ...variant,
-        stock: variant.stock - (quantities.get(variant.id) ?? 0),
-      })),
+  const nextProducts = products.map((product) => ({
+    ...product,
+    variants: product.variants.map((variant) => ({
+      ...variant,
+      stock: variant.stock - (quantities.get(variant.id) ?? 0),
     })),
-  )
-  save('orders', updatedOrders)
-
-  for (const { variant_id } of items) await removeFromCart(variant_id)
+  }))
+  writeStorageBatch({
+    products: nextProducts,
+    orders: updatedOrders,
+    ...cartAfterPurchase(quantities),
+  })
   return updated
 }

@@ -17,6 +17,15 @@ function readCart() {
   return readStorage<CartItem[]>(getCartKey(), [])
 }
 
+// Prepare the cart change for the same storage write as the paid order.
+export function cartAfterPurchase(quantities: Map<string, number>) {
+  const remaining = readCart().flatMap(({ variant_id, quantity }) => {
+    const left = quantity - (quantities.get(variant_id) ?? 0)
+    return left > 0 ? [{ variant_id, quantity: left }] : []
+  })
+  return { [getCartKey()]: remaining }
+}
+
 // Returns everything the cart page shows. A product that no longer exists is left out.
 // Phase 2: GET /api/cart/. The cart of a guest stays in the browser.
 export async function getCart(): Promise<CartLine[]> {
