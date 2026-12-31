@@ -16,16 +16,16 @@ test('keeps a selection across pages and disables only the fifth choice', async 
     screen.findByRole('button', { name: 'مقایسهٔ ' + testProducts[i].title })
   for (const i of [0, 1, 2]) await user.click(await pick(i))
   await user.click(screen.getByRole('button', { name: 'صفحهٔ بعدی' }))
-  await user.click(await pick(8))
-  const fifth = await pick(9)
+  await user.click(await pick(10))
+  const fifth = await pick(11)
   expect(fifth).toHaveAttribute('aria-disabled', 'true')
   expect(fifth).toHaveAccessibleDescription('حداکثر چهار کالا قابل مقایسه است')
   await user.click(fifth)
   expect(fifth).toHaveAttribute('aria-pressed', 'false')
   expect(screen.getByRole('link', { name: 'مقایسه' }).getAttribute('href')).not.toContain(
-    'compare=' + testProducts[9].id,
+    'compare=' + testProducts[11].id,
   )
-  expect(await pick(8)).toHaveAttribute('aria-pressed', 'true')
+  expect(await pick(10)).toHaveAttribute('aria-pressed', 'true')
   await user.click(screen.getByRole('button', { name: 'صفحهٔ قبلی' }))
   expect(await pick(0)).toHaveAttribute('aria-pressed', 'true')
   await user.click(await pick(1))

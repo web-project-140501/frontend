@@ -1,7 +1,7 @@
 import { toEnglishDigits } from '@/shared/utils/digits'
 import type { ProductFilters } from '../api/productsApi'
 
-export const pageSize = 8
+export const pageSize = 10
 
 function parseAmount(text: string) {
   if (!text.trim()) return undefined

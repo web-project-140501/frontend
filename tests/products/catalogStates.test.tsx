@@ -28,7 +28,7 @@ test('a category failure does not hide products and can be retried', async () =>
   vi.mocked(productsApi.getCategories).mockRejectedValueOnce(new Error('offline'))
   renderApp('/products')
   const retry = await screen.findByRole('button', { name: 'تلاش دوباره' })
-  expect(await screen.findAllByRole('article')).toHaveLength(8)
+  expect(await screen.findAllByRole('article')).toHaveLength(10)
   await user.click(retry)
   expect(await screen.findByLabelText('همهٔ دسته‌ها')).toBeChecked()
 })

@@ -4,20 +4,24 @@ import { expect, test } from 'vitest'
 import { renderApp } from '../renderApp'
 import { testProducts } from '../testProducts'
 
-test('all products are reachable through the list pages from the menu', async () => {
+test('the catalog shows ten products, then the remaining items without skipping any', async () => {
   const user = userEvent.setup()
   renderApp()
   await user.click(screen.getByRole('link', { name: 'کالاها' }))
   expect(await screen.findByRole('heading', { name: 'کالاها' })).toBeInTheDocument()
   const main = within(screen.getByRole('main'))
-  expect(await main.findAllByRole('article')).toHaveLength(8)
-  for (const item of testProducts.slice(0, 8))
+  expect(await main.findAllByRole('article')).toHaveLength(10)
+  for (const item of testProducts.slice(0, 10))
     expect(main.getByRole('link', { name: item.title })).toBeInTheDocument()
   await user.click(main.getByRole('button', { name: 'صفحهٔ بعدی' }))
-  await main.findByRole('link', { name: testProducts[8].title })
-  expect(main.getAllByRole('article')).toHaveLength(4)
-  for (const item of testProducts.slice(8))
+  await main.findByRole('link', { name: testProducts[10].title })
+  expect(main.getAllByRole('article')).toHaveLength(2)
+  for (const item of testProducts.slice(10))
     expect(main.getByRole('link', { name: item.title })).toBeInTheDocument()
+  expect(main.getByRole('button', { name: 'صفحهٔ بعدی' })).toBeDisabled()
+  await user.click(main.getByRole('button', { name: 'صفحهٔ قبلی' }))
+  await main.findByRole('link', { name: testProducts[0].title })
+  expect(main.getAllByRole('article')).toHaveLength(10)
 })
 
 test('uses the header search and resets an empty result', async () => {
@@ -28,7 +32,7 @@ test('uses the header search and resets an empty result', async () => {
   expect(screen.getAllByRole('article')).toHaveLength(1)
   await user.type(screen.getByRole('searchbox', { name: 'جستجوی کالا' }), 'کالای خیالی{Enter}')
   await user.click(await screen.findByRole('button', { name: 'نمایش همهٔ کالاها' }))
-  expect(await screen.findAllByRole('article')).toHaveLength(8)
+  expect(await screen.findAllByRole('article')).toHaveLength(10)
 })
 
 test('restores combined filters, handles a stale page and changes ordering', async () => {
@@ -118,5 +122,5 @@ test('clearing all filters discards an invalid amount and a pending name', async
   expect(screen.getByLabelText('نام کالا')).toHaveValue('')
   expect(screen.getByLabelText('حداقل قیمت (تومان)')).toHaveValue('')
   expect(screen.getByLabelText('حداقل قیمت (تومان)')).toBeValid()
-  await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(8))
+  await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(10))
 })
