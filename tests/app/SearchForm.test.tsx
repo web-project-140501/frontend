@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { renderApp } from '../renderApp'
@@ -50,4 +50,50 @@ test('keeps comparison choices when starting a fresh search from the header', as
   expect(url.searchParams.get('q')).toBe('هدفون')
   expect(url.searchParams.has('category')).toBe(false)
   expect(url.searchParams.has('page')).toBe(false)
+})
+
+test('previews the latest query with a photo, price and highlighted match, then opens details', async () => {
+  const user = userEvent.setup()
+  renderApp('/login')
+  const box = screen.getByRole('searchbox')
+  await user.type(box, 'بي سيم')
+  expect(screen.queryByRole('region', { name: 'پیشنهادهای جستجو' })).toBeNull()
+  const panel = await screen.findByRole('region', { name: 'پیشنهادهای جستجو' })
+  const link = await within(panel).findByRole('link', { name: /هدفون/ })
+  expect(link.querySelector('img')).toBeInTheDocument()
+  expect(link.querySelector('mark')).toHaveTextContent('بی‌سیم')
+  expect(link).toHaveTextContent('۴٬۲۵۰٬۰۰۰')
+  await user.keyboard('{ArrowDown}')
+  expect(link).toHaveFocus()
+  await user.keyboard('{ArrowUp}')
+  expect(box).toHaveFocus()
+  await user.keyboard('{Escape}')
+  expect(panel).not.toBeInTheDocument()
+  expect(box).toHaveValue('بي سيم')
+  await user.click(box)
+  await user.keyboard('{ArrowDown}{Enter}')
+  await screen.findByRole('heading', { name: 'هدفون بی‌سیم' })
+  expect(box).toHaveValue('')
+})
+
+test('limits suggestions to four and links to the complete results with the comparison intact', async () => {
+  const user = userEvent.setup()
+  renderApp('/products?compare=phone&compare=mugs')
+  await user.type(screen.getByRole('searchbox'), 'ی')
+  const panel = await screen.findByRole('region', { name: 'پیشنهادهای جستجو' })
+  const more = await within(panel).findByRole('link', { name: /مشاهدهٔ همهٔ نتایج/ })
+  expect(within(panel).getAllByRole('link')).toHaveLength(5)
+  expect(more.getAttribute('href')).toContain('compare=phone&compare=mugs')
+  await user.click(more)
+  expect(panel).not.toBeInTheDocument()
+  await screen.findByRole('button', { name: /حذف فیلتر ی/ })
+})
+
+test('closes empty suggestions on outside interaction', async () => {
+  const user = userEvent.setup()
+  renderApp('/login')
+  await user.type(screen.getByRole('searchbox'), 'غیرواقعی')
+  const empty = await screen.findByText(/کالایی پیدا نشد/)
+  await user.click(screen.getByRole('main'))
+  expect(empty).not.toBeInTheDocument()
 })
