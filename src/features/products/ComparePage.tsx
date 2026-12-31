@@ -42,8 +42,12 @@ export function ComparePage() {
         <Alert>یک کالای دیگر برای مقایسه انتخاب کنید.</Alert>
       ) : (
         <p>
-          قیمت‌ها مربوط به مدل روی کارت هر کالا هستند. قیمت و موجودی بقیهٔ مدل‌ها را در ردیف آخر
-          ببینید.
+          قیمت و موجودی هر مدل را در ردیف آخر ببینید.
+          {ids.length > 2 && (
+            <span className={styles.hint}>
+              برای دیدن هر {ids.length.toLocaleString('fa-IR')} کالا، جدول را به طرفین بکشید.
+            </span>
+          )}
         </p>
       )}
       <ComparisonTable items={query.data.items} onRemove={toggle} />

@@ -17,3 +17,12 @@
   font-size: 0.9rem;
   color: var(--color-text-muted);
 }
+.hint {
+  display: none;
+}
+@media (width < 64rem) {
+  .hint {
+    display: block;
+    color: var(--color-primary-hover);
+  }
+}
