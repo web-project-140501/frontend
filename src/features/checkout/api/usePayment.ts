@@ -3,6 +3,7 @@ import { createOrder, payOrder, type CheckoutChoices } from './checkoutApi'
 
 type Payment = {
   choices: CheckoutChoices
+  revision: string
   // An order whose payment failed is paid again, instead of making a second one.
   failedOrderId?: string
   succeeds: boolean

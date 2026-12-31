@@ -193,3 +193,32 @@ test('does not take money when the stock ran out after the order', async () => {
   await expect(payOrder(second.id, true)).rejects.toThrow(/دیگر کافی نیست/)
   expect(findVariant('headphone-2')?.variant.stock).toBe(0)
 })
+
+test('uses the new basket when a quantity changes in the preview after a failed payment', async () => {
+  const user = userEvent.setup()
+  renderApp('/checkout')
+  await user.click(await screen.findByRole('button', { name: 'ادامه به پرداخت' }))
+  await user.click(await screen.findByRole('radio', { name: 'پرداخت ناموفق' }))
+  await user.click(screen.getByRole('button', { name: 'پرداخت' }))
+  await screen.findByText('پرداخت انجام نشد')
+
+  await user.hover(screen.getByRole('link', { name: /سبد خرید،/ }))
+  const preview = within(await screen.findByRole('region', { name: 'پیش‌نمایش سبد خرید' }))
+  await user.click(preview.getByRole('button', { name: 'کاهش تعداد' }))
+  await screen.findByText('۴٬۸۵۰٬۰۰۰')
+  expect(screen.queryByText('پرداخت دوباره')).not.toBeInTheDocument()
+  await user.click(screen.getByRole('radio', { name: 'پرداخت موفق' }))
+  await user.click(screen.getByRole('button', { name: 'پرداخت' }))
+  await screen.findByRole('heading', { name: 'پایان خرید' })
+  expect(readOrders().at(-1)).toMatchObject({ payment_status: 'paid', total: 4850000 })
+  expect(findVariant('headphone-2')?.variant.stock).toBe(1)
+  expect(await getCart()).toEqual([])
+})
+
+test('does not charge an old order or discard items added after it was created', async () => {
+  const order = await createOrder(choices)
+  await setQuantity('headphone-2', 1)
+  await expect(payOrder(order.id, true)).rejects.toThrow(/سبد/)
+  expect(await getCart()).toHaveLength(2)
+  expect(findVariant('headphone-2')?.variant.stock).toBe(2)
+})

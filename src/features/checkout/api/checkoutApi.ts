@@ -25,6 +25,7 @@ export type CheckoutChoices = {
 }
 
 export type Checkout = {
+  revision: string
   address: Address | null
   shipping_options: { value: ShippingMethod; label: string; cost: number }[]
   // Why the chosen code gives no discount now, such as a cart that became too small.
@@ -62,8 +63,19 @@ export async function getCheckout(choices: CheckoutChoices): Promise<Checkout> {
   const { items_total } = calculateTotals(items)
   const discount_problem = discount_code ? getCodeProblem(code, items_total) : null
 
+  const address = addresses.find(({ id }) => id === address_id) ?? addresses[0] ?? null
+  // A retry is only valid for the exact basket and delivery details the customer saw.
+  const lines = items.map(({ variant_id, price, quantity }) => [variant_id, price, quantity])
   return {
-    address: addresses.find(({ id }) => id === address_id) ?? addresses[0] ?? null,
+    revision: JSON.stringify([
+      lines,
+      address,
+      shipping_method,
+      code?.code,
+      code?.percent,
+      discount_problem,
+    ]),
+    address,
     shipping_options: (Object.keys(shippingMethods) as ShippingMethod[]).map((value) => ({
       value,
       label: shippingMethods[value].label,
@@ -162,6 +174,8 @@ export async function createOrder(input: CheckoutChoices): Promise<Order> {
 // leaves the cart. A failed one can be paid again.
 // Phase 2: POST /api/orders/<order id>/pay/
 export async function payOrder(orderId: string, succeeds: boolean): Promise<Order> {
+  const cart = await getCart()
+  const addresses = await getAddresses()
   const orders = readOrders()
   const order = orders.find(({ id, user_id }) => id === orderId && user_id === getCurrentUserId())
   if (!order) throw new ApiError('این سفارش پیدا نشد.')
@@ -180,6 +194,20 @@ export async function payOrder(orderId: string, succeeds: boolean): Promise<Orde
     ({ variant_id, quantity }) => (findVariant(variant_id)?.variant.stock ?? 0) < quantity,
   )
   if (missing) throw new ApiError(`موجودی «${missing.title}» دیگر کافی نیست.`)
+
+  const current = new Map(cart.map((line) => [line.variant_id, line]))
+  const changed = items.some(({ variant_id, price, quantity }) => {
+    const line = current.get(variant_id)
+    return !line || line.price !== price || line.quantity !== quantity
+  })
+  const address = addresses.find(({ id }) => id === order.address.id)
+  if (
+    changed ||
+    cart.length !== items.length ||
+    JSON.stringify(address) !== JSON.stringify(order.address)
+  ) {
+    throw new ApiError('سبد یا نشانی تغییر کرده است. جزئیات سفارش را دوباره بررسی کنید.')
+  }
 
   const quantities = new Map(items.map(({ variant_id, quantity }) => [variant_id, quantity]))
   const products = readStorage<Product[]>('products', mockProducts)
