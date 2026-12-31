@@ -2,14 +2,40 @@ import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { renderApp } from '../renderApp'
+import { testProducts } from '../testProducts'
 
-test('shows every product after opening the product list from the menu', async () => {
+test('all products are reachable through the list pages from the menu', async () => {
   const user = userEvent.setup()
   renderApp()
-
   await user.click(screen.getByRole('link', { name: 'کالاها' }))
-
   expect(await screen.findByRole('heading', { name: 'کالاها' })).toBeInTheDocument()
   const main = within(screen.getByRole('main'))
-  expect(await main.findAllByRole('article')).toHaveLength(12)
+  expect(await main.findAllByRole('article')).toHaveLength(8)
+  for (const item of testProducts.slice(0, 8))
+    expect(main.getByRole('link', { name: item.title })).toBeInTheDocument()
+  await user.click(main.getByRole('button', { name: 'صفحهٔ بعدی' }))
+  await main.findByRole('link', { name: testProducts[8].title })
+  expect(main.getAllByRole('article')).toHaveLength(4)
+  for (const item of testProducts.slice(8))
+    expect(main.getByRole('link', { name: item.title })).toBeInTheDocument()
+})
+
+test('uses the header search and resets an empty result', async () => {
+  const user = userEvent.setup()
+  renderApp()
+  await user.type(screen.getByRole('searchbox', { name: 'جستجوی کالا' }), 'تی شرت{Enter}')
+  await screen.findByRole('link', { name: 'تی‌شرت نخی' })
+  expect(screen.getAllByRole('article')).toHaveLength(1)
+  await user.type(screen.getByRole('searchbox', { name: 'جستجوی کالا' }), 'کالای خیالی{Enter}')
+  await user.click(await screen.findByRole('button', { name: 'نمایش همهٔ کالاها' }))
+  expect(await screen.findAllByRole('article')).toHaveLength(8)
+})
+
+test('restores combined filters, handles a stale page and changes ordering', async () => {
+  const user = userEvent.setup()
+  renderApp('/products?category=home&min=690000&max=5180000&order=-price&page=88')
+  const cards = await screen.findAllByRole('article')
+  expect(within(cards[0]).getByRole('link')).toHaveTextContent('قهوه‌ساز')
+  await user.selectOptions(screen.getByLabelText('مرتب‌سازی'), 'price')
+  expect(within(screen.getAllByRole('article')[0]).getByRole('link')).toHaveTextContent('ماگ')
 })
