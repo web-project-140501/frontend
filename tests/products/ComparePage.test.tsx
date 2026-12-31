@@ -1,7 +1,10 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
+import * as productsApi from '@/features/products/api/productsApi'
 import { renderApp } from '../renderApp'
+
+vi.mock('@/features/products/api/productsApi', { spy: true })
 
 test('compares card prices, lists each model and restores list filters after removal', async () => {
   const user = userEvent.setup()
@@ -37,4 +40,14 @@ test('removing the last product returns to a useful empty state', async () => {
     '/products',
   )
   expect(screen.queryByRole('table')).not.toBeInTheDocument()
+})
+
+test('a failed comparison can reload the same products without reselecting', async () => {
+  const user = userEvent.setup()
+  vi.mocked(productsApi.getComparison).mockRejectedValueOnce(new Error('offline'))
+  renderApp('/compare?compare=phone&compare=coffee-maker')
+  await user.click(await screen.findByRole('button', { name: 'تلاش دوباره' }))
+  const table = within(await screen.findByRole('table'))
+  expect(table.getAllByRole('columnheader')).toHaveLength(3)
+  expect(table.getByRole('row', { name: /موجودی این مدل/ })).toHaveTextContent('ناموجود')
 })
