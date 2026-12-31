@@ -91,3 +91,20 @@ test('previews mobile counts, discards a cancelled draft and applies a confirmed
   await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(1))
   expect(screen.getByLabelText('نام کالا')).toHaveValue('ماگ')
 })
+
+test('the order bar sorts the current category and stays in sync with the mobile selector', async () => {
+  const user = userEvent.setup()
+  renderApp('/products?category=home')
+  const order = screen.getByRole('group', { name: 'ترتیب نمایش کالاها' })
+  const cheapest = within(order).getByRole('button', { name: 'ارزان‌ترین' })
+  await user.click(cheapest)
+  expect(cheapest).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByLabelText('مرتب‌سازی')).toHaveValue('price')
+  await waitFor(() => expect(screen.getAllByRole('article')[0]).toHaveTextContent('ماگ'))
+  await user.selectOptions(screen.getByLabelText('مرتب‌سازی'), '-price')
+  expect(cheapest).toHaveAttribute('aria-pressed', 'false')
+  expect(
+    within(order).getByRole('button', { name: 'گران‌ترین', pressed: true }),
+  ).toBeInTheDocument()
+  await waitFor(() => expect(screen.getAllByRole('article')[0]).toHaveTextContent('قهوه‌ساز'))
+})

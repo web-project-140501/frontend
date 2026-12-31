@@ -1,4 +1,4 @@
-import { SlidersHorizontal, X } from 'lucide-react'
+import { ArrowDownWideNarrow, SlidersHorizontal, X } from 'lucide-react'
 import { useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router'
 import { Button } from '@/shared/ui/Button'
@@ -16,6 +16,13 @@ import { ProductCard } from './components/ProductCard'
 import { useSelection } from './hooks/useSelection'
 import { pageSize, readCatalog, updateCatalog } from './utils/catalogParams'
 import styles from './ProductListPage.module.css'
+
+const orders = [
+  { value: '', label: 'پیش‌فرض' },
+  { value: '-created_at', label: 'جدیدترین' },
+  { value: 'price', label: 'ارزان‌ترین' },
+  { value: '-price', label: 'گران‌ترین' },
+]
 
 export function ProductListPage() {
   const [params, setParams] = useSearchParams()
@@ -62,6 +69,7 @@ export function ProductListPage() {
     setOpen(false)
   }
 
+  const count = data && !isPlaceholderData && data.count.toLocaleString('fa-IR') + ' کالا'
   const form = categories.isError ? (
     <ErrorState title="دسته‌ها بارگذاری نشدند" onRetry={() => categories.refetch()} />
   ) : categories.data ? (
@@ -80,9 +88,7 @@ export function ProductListPage() {
       <div className={styles.toolbar}>
         <div className={styles.heading}>
           <h1>کالاها</h1>
-          <span role="status">
-            {data && !isPlaceholderData && data.count.toLocaleString('fa-IR') + ' کالا'}
-          </span>
+          <span role="status">{count}</span>
         </div>
         <Button
           variant="secondary"
@@ -93,16 +99,36 @@ export function ProductListPage() {
           <SlidersHorizontal size={18} aria-hidden="true" />
           فیلترها
         </Button>
-        <Select
-          label="مرتب‌سازی"
-          value={filters.ordering ?? ''}
-          onChange={(e) => apply({ order: e.target.value })}
-        >
-          <option value="">پیش‌فرض</option>
-          <option value="-created_at">جدیدترین</option>
-          <option value="price">ارزان‌ترین</option>
-          <option value="-price">گران‌ترین</option>
-        </Select>
+        <div className={styles.mobileOrder}>
+          <Select
+            label="مرتب‌سازی"
+            value={filters.ordering ?? ''}
+            onChange={(e) => apply({ order: e.target.value })}
+          >
+            {orders.map(({ value, label }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <div className={styles.order} role="group" aria-label="ترتیب نمایش کالاها">
+          <span>
+            <ArrowDownWideNarrow size={18} aria-hidden="true" />
+            مرتب‌سازی
+          </span>
+          {orders.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={(filters.ordering ?? '') === value}
+              onClick={() => apply({ order: value })}
+            >
+              {label}
+            </button>
+          ))}
+          <span role="status">{count}</span>
+        </div>
       </div>
       <aside className={styles.sidebar} aria-label="فیلترهای کالا">
         <h2>
