@@ -67,3 +67,33 @@ test('admin approves a seller application using primary dialog and promotes the 
     'seller',
   )
 })
+
+test.each(['تأیید', 'رد'])(
+  'keeps the pending filter and shows the previous page after %s',
+  async (decision) => {
+    const user = userEvent.setup()
+    setCurrentUserId('admin-1')
+    writeStorage(
+      'seller_applications',
+      Array.from({ length: 11 }, (_, i) => ({
+        id: 'app-' + i,
+        user_id: i === 10 ? 'customer-1' : 'applicant-' + i,
+        shop_name: 'فروشگاه ' + i,
+        description: 'فروش لباس',
+        status: 'pending',
+        reason: '',
+        created_at: new Date(1730000000000 - i * 1000).toISOString(),
+      })),
+    )
+    renderApp('/admin/applications')
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'وضعیت' }), 'pending')
+    await user.click(await screen.findByRole('button', { name: 'صفحهٔ بعدی' }))
+    await user.click(await screen.findByRole('button', { name: decision + ' درخواست فروشگاه 10' }))
+    await user.type(screen.getByLabelText('دلیل ' + decision), 'نتیجهٔ بررسی')
+    await user.click(screen.getByRole('button', { name: decision + ' درخواست' }))
+    expect(await screen.findByText('فروشگاه 0')).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'وضعیت' })).toHaveValue('pending')
+    expect(screen.queryByText('فروشگاه 10')).not.toBeInTheDocument()
+    expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(11)
+  },
+)
