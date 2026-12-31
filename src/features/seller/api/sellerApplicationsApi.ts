@@ -1,4 +1,4 @@
-import { recordAdminEvent, validateAdminReason } from '@/features/admin/api/adminHistoryApi'
+import { prepareAdminEvent, validateAdminReason } from '@/features/admin/api/adminHistoryApi'
 import { mockSellerApplications, mockUsers, type MockUser } from '@/shared/mock/users'
 import type { Page } from '@/shared/types/api'
 import type { SellerApplication } from '@/shared/types/models'
@@ -6,7 +6,7 @@ import type { ApplicationStatus } from '@/shared/types/statuses'
 import { ApiError } from '@/shared/utils/ApiError'
 import { paginate } from '@/shared/utils/paginate'
 import { getCurrentUserId } from '@/shared/utils/session'
-import { readStorage, writeStorage } from '@/shared/utils/storage'
+import { readStorage, writeStorage, writeStorageBatch } from '@/shared/utils/storage'
 
 const applicationsStorageKey = 'seller_applications'
 const usersStorageKey = 'users'
@@ -165,16 +165,16 @@ export async function reviewSellerApplication({
 
   const nextApplications = [...applications]
   nextApplications[index] = updated
-  writeStorage(applicationsStorageKey, nextApplications)
-
+  const changes: Record<string, unknown> = { [applicationsStorageKey]: nextApplications }
   if (decision === 'approved') {
     const users = readUsers()
-    const userIndex = users.findIndex((user) => user.id === existing.user_id)
-    if (userIndex !== -1) {
-      const nextUsers = [...users]
-      nextUsers[userIndex] = { ...nextUsers[userIndex], role: 'seller' }
-      writeStorage(usersStorageKey, nextUsers)
+    const applicant = users.find((user) => user.id === existing.user_id)
+    if (!applicant?.is_active || applicant.role !== 'customer') {
+      throw new ApiError('فقط درخواست مشتری فعال قابل تأیید است. حساب متقاضی را بررسی کنید.')
     }
+    changes[usersStorageKey] = users.map((user) =>
+      user.id === applicant.id ? { ...user, role: 'seller' } : user,
+    )
   }
 
   const action =
@@ -182,6 +182,7 @@ export async function reviewSellerApplication({
       ? `تأیید درخواست فروشندگی «${existing.shop_name}»`
       : `رد درخواست فروشندگی «${existing.shop_name}»`
 
-  await recordAdminEvent({ action, reason: cleanReason })
+  const { history } = prepareAdminEvent({ action, reason: cleanReason })
+  writeStorageBatch({ ...changes, ...history })
   return updated
 }

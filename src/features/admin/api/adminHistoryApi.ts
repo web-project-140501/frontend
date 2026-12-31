@@ -5,7 +5,7 @@ import type { AdminEvent } from '@/shared/types/models'
 import { ApiError } from '@/shared/utils/ApiError'
 import { paginate } from '@/shared/utils/paginate'
 import { getCurrentUserId } from '@/shared/utils/session'
-import { readStorage, writeStorage } from '@/shared/utils/storage'
+import { readStorage, writeStorageBatch } from '@/shared/utils/storage'
 
 const storageKey = 'admin_events'
 
@@ -64,11 +64,8 @@ export async function getAdminEvents(
   return paginate(events, filters.page, filters.page_size)
 }
 
-// Phase 2: POST /api/admin/events/
-export async function recordAdminEvent({
-  action,
-  reason,
-}: RecordAdminEventInput): Promise<AdminEvent> {
+// Prepare the history entry without saving it before the related change succeeds.
+export function prepareAdminEvent({ action, reason }: RecordAdminEventInput) {
   const admin = requireCurrentAdmin()
   const cleanReason = validateAdminReason(reason)
   const cleanAction = action.trim()
@@ -85,6 +82,12 @@ export async function recordAdminEvent({
     created_at: new Date().toISOString(),
   }
 
-  writeStorage(storageKey, [event, ...readAdminEvents()])
+  return { event, history: { [storageKey]: [event, ...readAdminEvents()] } }
+}
+
+// Phase 2: POST /api/admin/events/
+export async function recordAdminEvent(input: RecordAdminEventInput): Promise<AdminEvent> {
+  const { event, history } = prepareAdminEvent(input)
+  writeStorageBatch(history)
   return event
 }
