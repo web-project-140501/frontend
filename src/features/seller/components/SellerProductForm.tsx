@@ -61,8 +61,9 @@ function createVariantDraft(): VariantDraft {
 }
 
 function parseInteger(raw: string): number {
-  const digits = toEnglishDigits(raw)
-  return digits === '' ? Number.NaN : Number(digits)
+  const text = raw.trim()
+  if (!/^[0-9۰-۹٠-٩]+$/.test(text)) return Number.NaN
+  return Number(toEnglishDigits(text))
 }
 
 function parseOptionalInteger(raw: string): number | null {
@@ -197,19 +198,19 @@ export function SellerProductForm({
       const stock = parseInteger(variant.stock)
 
       if (!name) nextErrors[`variants.${index}.name`] = 'نام گونه را وارد کنید.'
-      if (!Number.isInteger(price) || price < 0) {
+      if (!Number.isSafeInteger(price) || price < 0) {
         nextErrors[`variants.${index}.price`] = 'قیمت فروش را به عدد صحیح نامنفی وارد کنید.'
       }
       if (originalPrice !== null) {
         if (
-          !Number.isInteger(originalPrice) ||
-          (Number.isInteger(price) && originalPrice <= price)
+          !Number.isSafeInteger(originalPrice) ||
+          (Number.isSafeInteger(price) && originalPrice <= price)
         ) {
           nextErrors[`variants.${index}.original_price`] =
             'قیمت قبل از تخفیف باید بیشتر از قیمت فروش باشد.'
         }
       }
-      if (!Number.isInteger(stock) || stock < 0) {
+      if (!Number.isSafeInteger(stock) || stock < 0) {
         nextErrors[`variants.${index}.stock`] = 'موجودی را به عدد صحیح نامنفی وارد کنید.'
       }
 
