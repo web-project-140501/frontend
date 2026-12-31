@@ -1,4 +1,6 @@
 import { ArrowRight } from 'lucide-react'
+import { useState } from 'react'
+import { Checkbox } from '@/shared/ui/Checkbox'
 import { Alert } from '@/shared/ui/Alert'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { EmptyState } from '@/shared/ui/EmptyState'
@@ -10,6 +12,7 @@ import styles from './ComparePage.module.css'
 
 export function ComparePage() {
   const { ids, query, full, toggle, search } = useSelection()
+  const [differencesOnly, setDifferencesOnly] = useState(false)
   const back = { pathname: '/products', search }
   if (query.isError) return <ErrorState onRetry={() => query.refetch()} />
   if (!ids.length)
@@ -41,16 +44,29 @@ export function ComparePage() {
       {ids.length === 1 ? (
         <Alert>یک کالای دیگر برای مقایسه انتخاب کنید.</Alert>
       ) : (
-        <p>
-          قیمت و موجودی هر مدل را در ردیف آخر ببینید.
-          {ids.length > 2 && (
-            <span className={styles.hint}>
-              برای دیدن هر {ids.length.toLocaleString('fa-IR')} کالا، جدول را به طرفین بکشید.
-            </span>
-          )}
-        </p>
+        <div className={styles.controls}>
+          <Checkbox
+            label="فقط نمایش تفاوت‌ها"
+            checked={differencesOnly}
+            onChange={(event) => setDifferencesOnly(event.target.checked)}
+          />
+          <p>
+            {differencesOnly
+              ? 'ردیف‌های یکسان پنهان شده‌اند.'
+              : 'قیمت و موجودی هر مدل را در ردیف آخر ببینید.'}
+            {ids.length > 2 && (
+              <span className={styles.hint}>
+                برای دیدن هر {ids.length.toLocaleString('fa-IR')} کالا، جدول را به طرفین بکشید.
+              </span>
+            )}
+          </p>
+        </div>
       )}
-      <ComparisonTable items={query.data.items} onRemove={toggle} />
+      <ComparisonTable
+        differencesOnly={differencesOnly && ids.length > 1}
+        items={query.data.items}
+        onRemove={toggle}
+      />
     </section>
   )
 }

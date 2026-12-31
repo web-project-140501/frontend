@@ -13,7 +13,14 @@
 .heading h1 {
   font-size: clamp(1.125rem, 4vw, 1.5rem);
 }
-.page > p {
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+.controls p {
   font-size: 0.9rem;
   color: var(--color-text-muted);
 }

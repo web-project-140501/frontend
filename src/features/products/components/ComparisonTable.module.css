@@ -194,3 +194,9 @@
 .stock[data-stock='none']::before {
   background: var(--color-danger-icon);
 }
+
+.same {
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+}

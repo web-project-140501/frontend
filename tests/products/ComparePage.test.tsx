@@ -71,3 +71,51 @@ test('uses known model colors without guessing others and keeps each stock level
   expect(table.getByText('ناموجود')).toHaveAttribute('data-stock', 'none')
   expect(table.getAllByText('۵ عدد موجود')[0]).toHaveAttribute('data-stock', 'available')
 })
+
+test('hides only common values and shows all rows when one product remains', async () => {
+  const user = userEvent.setup()
+  renderApp('/compare?compare=headphone&compare=phone')
+  const toggle = await screen.findByRole('checkbox', { name: 'فقط نمایش تفاوت‌ها' })
+  expect(screen.getByRole('rowheader', { name: 'فروشنده' })).toBeInTheDocument()
+  await user.click(toggle)
+  expect(screen.queryByRole('rowheader', { name: 'فروشنده' })).toBeNull()
+  expect(screen.getByRole('rowheader', { name: 'قیمت' })).toBeInTheDocument()
+  expect(screen.getByRole('rowheader', { name: 'همهٔ مدل‌ها' })).toBeInTheDocument()
+  await user.click(toggle)
+  expect(screen.getAllByRole('rowheader')).toHaveLength(6)
+  await user.click(toggle)
+  await user.click(screen.getByRole('button', { name: 'حذف هدفون بی‌سیم از مقایسه' }))
+  await screen.findByText('یک کالای دیگر برای مقایسه انتخاب کنید.')
+  expect(screen.queryByRole('checkbox', { name: 'فقط نمایش تفاوت‌ها' })).toBeNull()
+  expect(screen.getAllByRole('rowheader')).toHaveLength(6)
+})
+
+test('ignores internal IDs and ordering when all displayed model data is identical', async () => {
+  const user = userEvent.setup()
+  const first = testProducts[0]
+  const other = {
+    ...first,
+    id: 'other',
+    title: 'مشابه',
+    variants: first.variants.toReversed().map((v) => ({ ...v, id: v.id + '-other' })),
+  }
+  writeStorage('products', [first, other])
+  renderApp('/compare?compare=headphone&compare=other')
+  await user.click(await screen.findByRole('checkbox', { name: 'فقط نمایش تفاوت‌ها' }))
+  expect(screen.getByText('در مشخصات این کالاها تفاوتی نیست.')).toBeInTheDocument()
+  expect(screen.getAllByRole('columnheader')).toHaveLength(3)
+  expect(screen.queryByRole('rowheader')).toBeNull()
+})
+
+test('keeps a row when only an alternative model has different stock', async () => {
+  const user = userEvent.setup()
+  const first = testProducts[0]
+  const other = structuredClone(first)
+  other.id = 'similar'
+  other.variants[1].stock++
+  writeStorage('products', [first, other])
+  renderApp('/compare?compare=headphone&compare=similar')
+  await user.click(await screen.findByRole('checkbox', { name: 'فقط نمایش تفاوت‌ها' }))
+  expect(screen.getAllByRole('rowheader')).toHaveLength(1)
+  expect(screen.getByRole('rowheader')).toHaveTextContent('همهٔ مدل‌ها')
+})
