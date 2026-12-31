@@ -124,3 +124,7 @@
   color: var(--color-text-muted);
   font-size: 0.875rem;
 }
+.recoveryIcon + h1 {
+  font-size: clamp(1.2rem, 6vw, 1.5rem);
+  text-wrap: balance;
+}

@@ -20,6 +20,7 @@ export function ForgotPasswordPage() {
 
   useEffect(() => {
     if (isSuccess) title.current?.focus()
+    else field.current?.focus()
   }, [isSuccess])
 
   function submit(event: FormEvent<HTMLFormElement>) {
