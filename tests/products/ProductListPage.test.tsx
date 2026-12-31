@@ -108,3 +108,15 @@ test('the order bar sorts the current category and stays in sync with the mobile
   ).toBeInTheDocument()
   await waitFor(() => expect(screen.getAllByRole('article')[0]).toHaveTextContent('قهوه‌ساز'))
 })
+
+test('clearing all filters discards an invalid amount and a pending name', async () => {
+  const user = userEvent.setup()
+  renderApp('/products?category=home')
+  await user.type(await screen.findByLabelText('حداقل قیمت (تومان)'), '-1')
+  await user.type(screen.getByLabelText('نام کالا'), 'ماگ')
+  await user.click(screen.getByRole('button', { name: 'پاک کردن همه' }))
+  expect(screen.getByLabelText('نام کالا')).toHaveValue('')
+  expect(screen.getByLabelText('حداقل قیمت (تومان)')).toHaveValue('')
+  expect(screen.getByLabelText('حداقل قیمت (تومان)')).toBeValid()
+  await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(8))
+})

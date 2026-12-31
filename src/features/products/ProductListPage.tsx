@@ -27,6 +27,7 @@ const orders = [
 export function ProductListPage() {
   const [params, setParams] = useSearchParams()
   const [open, setOpen] = useState(false)
+  const [resetVersion, setResetVersion] = useState(0)
   const filters = readCatalog(params)
   const { page = 1, q, category_id, min_price, max_price } = filters
   const categories = useCategories()
@@ -56,7 +57,11 @@ export function ProductListPage() {
       ),
     },
   ].filter((item) => item.label)
-  const clear = () => apply({ q: '', category: '', min: '', max: '' })
+  function clear() {
+    // Also discard invalid drafts and cancel edits waiting for their debounce.
+    setResetVersion((version) => version + 1)
+    apply({ q: '', category: '', min: '', max: '' })
+  }
 
   if (data && !isPlaceholderData && page > pages)
     return <Navigate replace to={{ search: updateCatalog(params, { page: pages }).toString() }} />
@@ -74,6 +79,7 @@ export function ProductListPage() {
     <ErrorState title="دسته‌ها بارگذاری نشدند" onRetry={() => categories.refetch()} />
   ) : categories.data ? (
     <CatalogFilters
+      key={resetVersion}
       onClose={open ? () => setOpen(false) : undefined}
       categories={categories.data}
       filters={filters}
