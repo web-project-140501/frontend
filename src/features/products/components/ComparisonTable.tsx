@@ -1,7 +1,7 @@
 import { X } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router'
-import { Badge } from '@/shared/ui/Badge'
+import type { Product, ProductVariant } from '@/shared/types/models'
 import { Toman } from '@/shared/ui/Toman'
 import type { ComparisonItem } from '../api/productsApi'
 import styles from './ComparisonTable.module.css'
@@ -9,10 +9,25 @@ import styles from './ComparisonTable.module.css'
 type Props = { items: ComparisonItem[]; onRemove: (id: string) => void }
 
 function stock(count: number) {
-  return count > 0 ? (
-    <Badge variant="success">{count.toLocaleString('fa-IR')} عدد موجود</Badge>
-  ) : (
-    <Badge variant="danger">ناموجود</Badge>
+  return (
+    <span
+      className={styles.stock}
+      data-stock={count === 0 ? 'none' : count === 1 ? 'last' : 'available'}
+    >
+      {count > 0 ? count.toLocaleString('fa-IR') + ' عدد موجود' : 'ناموجود'}
+    </span>
+  )
+}
+
+function model(product: Product, variant: ProductVariant) {
+  const color = product.colors.find(({ name }) => name === variant.options?.color)
+  return (
+    <span className={styles.model}>
+      {color && (
+        <span aria-hidden="true" className={styles.swatch} style={{ backgroundColor: color.hex }} />
+      )}
+      <bdi>{variant.name}</bdi>
+    </span>
   )
 }
 
@@ -78,7 +93,9 @@ export function ComparisonTable({ items, onRemove }: Props) {
                 </>
               ),
             )}
-            {row('مدل روی کارت', ({ variant }) => variant?.name ?? 'بدون مدل')}
+            {row('مدل روی کارت', ({ product, variant }) =>
+              variant ? model(product, variant) : 'بدون مدل',
+            )}
             {row('موجودی این مدل', ({ variant }) => stock(variant?.stock ?? 0))}
             {row('فروشنده', ({ product }) => product.seller_name)}
             {row('همهٔ مدل‌ها', ({ product }) =>
@@ -86,7 +103,7 @@ export function ComparisonTable({ items, onRemove }: Props) {
                 <ul>
                   {product.variants.map((v) => (
                     <li key={v.id}>
-                      <bdi>{v.name}</bdi>
+                      {model(product, v)}
                       <Toman amount={v.price} />
                       {stock(v.stock)}
                     </li>

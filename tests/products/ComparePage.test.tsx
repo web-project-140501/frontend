@@ -2,6 +2,8 @@ import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import * as productsApi from '@/features/products/api/productsApi'
+import { writeStorage } from '@/shared/utils/storage'
+import { testProducts } from '../testProducts'
 import { renderApp } from '../renderApp'
 
 vi.mock('@/features/products/api/productsApi', { spy: true })
@@ -50,4 +52,22 @@ test('a failed comparison can reload the same products without reselecting', asy
   const table = within(await screen.findByRole('table'))
   expect(table.getAllByRole('columnheader')).toHaveLength(3)
   expect(table.getByRole('row', { name: /موجودی این مدل/ })).toHaveTextContent('ناموجود')
+})
+
+test('uses known model colors without guessing others and keeps each stock level readable', async () => {
+  const product = structuredClone(testProducts[0])
+  product.variants[0].options = { color: 'مشکی', size: 'XL' }
+  product.variants[0].name = 'مشکی، سایز XL'
+  product.variants[1].stock = 1
+  writeStorage('products', [product, testProducts[1]])
+  renderApp('/compare?compare=headphone&compare=phone')
+  const table = within(await screen.findByRole('table'))
+  const models = table.getAllByText('مشکی، سایز XL')
+  expect(models).toHaveLength(2)
+  for (const name of models)
+    expect(name.previousElementSibling).toHaveStyle({ backgroundColor: '#000000' })
+  expect(table.getByText('آبی، ۲۵۶ گیگابایت').previousElementSibling).toBeNull()
+  expect(table.getByText('۱ عدد موجود')).toHaveAttribute('data-stock', 'last')
+  expect(table.getByText('ناموجود')).toHaveAttribute('data-stock', 'none')
+  expect(table.getAllByText('۵ عدد موجود')[0]).toHaveAttribute('data-stock', 'available')
 })
