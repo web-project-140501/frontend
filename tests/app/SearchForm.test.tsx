@@ -37,3 +37,17 @@ test('enables the search button only when there is text', async () => {
   await user.type(searchBox, 'هدفون')
   expect(searchButton).toBeEnabled()
 })
+
+test('keeps comparison choices when starting a fresh search from the header', async () => {
+  const user = userEvent.setup()
+  renderApp('/products?category=mobile&page=2&compare=phone&compare=mugs')
+  await screen.findByRole('link', { name: 'مقایسه' })
+  await user.type(screen.getByRole('searchbox', { name: 'جستجوی کالا' }), 'هدفون{Enter}')
+  await screen.findByRole('link', { name: 'هدفون بی‌سیم' })
+  const compare = screen.getByRole('link', { name: 'مقایسه' })
+  const url = new URL(compare.getAttribute('href')!, 'https://example.test')
+  expect(url.searchParams.getAll('compare')).toEqual(['phone', 'mugs'])
+  expect(url.searchParams.get('q')).toBe('هدفون')
+  expect(url.searchParams.has('category')).toBe(false)
+  expect(url.searchParams.has('page')).toBe(false)
+})

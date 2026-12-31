@@ -1,16 +1,23 @@
 import { Search, X } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import styles from './SearchForm.module.css'
 
 // Opens the product list with the search text in the address, such as /products?q=هدفون
 export function SearchForm() {
   const navigate = useNavigate()
+  const { pathname, search: currentSearch } = useLocation()
   const [text, setText] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 
   function search() {
-    navigate(`/products?q=${encodeURIComponent(text.trim())}`)
+    // A new search resets filters, but the shopper can still compare across searches.
+    const next = new URLSearchParams({ q: text.trim() })
+    if (pathname === '/products' || pathname === '/compare') {
+      for (const id of new URLSearchParams(currentSearch).getAll('compare'))
+        next.append('compare', id)
+    }
+    navigate({ pathname: '/products', search: next.toString() })
     setText('')
   }
 
