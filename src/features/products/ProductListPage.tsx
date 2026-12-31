@@ -2,6 +2,7 @@ import { SlidersHorizontal, X } from 'lucide-react'
 import { useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router'
 import { Button } from '@/shared/ui/Button'
+import { Checkbox } from '@/shared/ui/Checkbox'
 import { Dialog } from '@/shared/ui/Dialog'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
@@ -12,6 +13,7 @@ import { Toman } from '@/shared/ui/Toman'
 import { useCategories, useProducts } from './api/useProducts'
 import { CatalogFilters } from './components/CatalogFilters'
 import { ProductCard } from './components/ProductCard'
+import { useSelection } from './hooks/useSelection'
 import { pageSize, readCatalog, updateCatalog } from './utils/catalogParams'
 import styles from './ProductListPage.module.css'
 
@@ -21,6 +23,7 @@ export function ProductListPage() {
   const filters = readCatalog(params)
   const { page = 1, q, category_id, min_price, max_price } = filters
   const categories = useCategories()
+  const selection = useSelection()
   const { data, isPending, isError, refetch, isPlaceholderData } = useProducts(filters, {
     keepResults: true,
   })
@@ -136,8 +139,16 @@ export function ProductListPage() {
           <>
             <ul className={styles.products}>
               {data.results.map((product) => (
-                <li key={product.id}>
+                <li key={product.id} className={styles.item}>
                   <ProductCard product={product} />
+                  <Checkbox
+                    className={styles.compare}
+                    label="مقایسه"
+                    aria-label={`مقایسهٔ ${product.title}`}
+                    checked={selection.ids.includes(product.id)}
+                    disabled={selection.full && !selection.ids.includes(product.id)}
+                    onChange={() => selection.toggle(product.id)}
+                  />
                 </li>
               ))}
             </ul>

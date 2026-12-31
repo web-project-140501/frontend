@@ -126,3 +126,26 @@
 .chips svg {
   flex: none;
 }
+.item {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-muted);
+}
+.item:has(:checked) {
+  box-shadow: 0 0 0 2px var(--color-primary);
+  background: var(--color-secondary);
+}
+.item .compare {
+  justify-items: stretch;
+  scroll-margin-block-end: 8rem;
+}
+.compare label {
+  justify-content: center;
+  padding-block: var(--space-2);
+}
+.compare:has(:checked) {
+  color: var(--color-primary-hover);
+  font-weight: 700;
+}
