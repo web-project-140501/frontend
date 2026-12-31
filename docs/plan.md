@@ -125,12 +125,12 @@ Press the reset button in the footer first.
 
 **G1**
 
-- [ ] Changing the variant changes the price and the stock
-- [ ] Items of two sellers are grouped in the cart and the total is correct
-- [ ] A valid and an expired discount code both behave correctly
-- [ ] A guest adds a product, registers and keeps the cart
-- [ ] A seller adds a product and it shows on the home page
-- [ ] The admin rejects a seller and the reason shows in the history
+- [x] Changing the variant changes the price and the stock
+- [x] Items of two sellers are grouped in the cart and the total is correct
+- [x] A valid and an expired discount code both behave correctly
+- [x] A guest adds a product, registers and keeps the cart
+- [x] A seller adds a product and it shows on the home page
+- [x] The admin rejects a seller and the reason shows in the history
 
 **G3**
 
