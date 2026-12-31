@@ -27,16 +27,24 @@ function findOwn(addressId: string) {
   return address
 }
 
+// Normalize only digits and separators. Keep other characters so validation rejects them.
+function addressDigits(value: string) {
+  return value
+    .trim()
+    .replace(/[۰-۹٠-٩]/g, toEnglishDigits)
+    .replace(/(\d)[ -](?=\d)/g, '$1')
+}
+
 // Returns the input without extra spaces, and with English digits in the numbers.
 function validate(input: AddressInput): AddressInput {
   const address = {
     title: input.title.trim(),
     receiver_name: input.receiver_name.trim(),
-    phone: toEnglishDigits(input.phone),
+    phone: addressDigits(input.phone),
     province: input.province.trim(),
     city: input.city.trim(),
     street: input.street.trim(),
-    postal_code: toEnglishDigits(input.postal_code),
+    postal_code: addressDigits(input.postal_code),
   }
 
   const errors: Record<string, string> = {}
