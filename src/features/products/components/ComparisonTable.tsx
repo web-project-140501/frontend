@@ -1,9 +1,10 @@
 import { X } from 'lucide-react'
-import type { CSSProperties, ReactNode } from 'react'
+import { useRef, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { Product, ProductVariant } from '@/shared/types/models'
 import { Toman } from '@/shared/ui/Toman'
 import type { ComparisonItem } from '../api/productsApi'
+import { ComparisonStrip } from './ComparisonStrip'
 import styles from './ComparisonTable.module.css'
 
 type Props = { items: ComparisonItem[]; onRemove: (id: string) => void }
@@ -32,6 +33,7 @@ function model(product: Product, variant: ProductVariant) {
 }
 
 export function ComparisonTable({ items, onRemove }: Props) {
+  const viewport = useRef<HTMLDivElement>(null)
   function row(label: string, cell: (item: ComparisonItem) => ReactNode) {
     return (
       <tr>
@@ -46,7 +48,14 @@ export function ComparisonTable({ items, onRemove }: Props) {
   }
   return (
     <div className={styles.frame} style={{ '--count': items.length } as CSSProperties}>
-      <div className={styles.scroll} role="region" aria-label="جدول مقایسه" tabIndex={0}>
+      <ComparisonStrip items={items} onRemove={onRemove} viewport={viewport} />
+      <div
+        ref={viewport}
+        className={styles.scroll}
+        role="region"
+        aria-label="جدول مقایسه"
+        tabIndex={0}
+      >
         <table aria-label="مقایسهٔ کالاها">
           <thead>
             <tr>
