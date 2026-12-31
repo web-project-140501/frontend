@@ -1,3 +1,7 @@
+/* Widen only the catalog, keeping the shared layout and home collections unchanged. */
+main:has(> .page) {
+  --page-width: 92rem;
+}
 .page,
 .results {
   display: grid;
@@ -126,6 +130,11 @@
 @media (min-width: 68rem) {
   .products {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 90rem) {
+  .products {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 .showFilters {
