@@ -97,3 +97,31 @@ export function findVariant(
     if (variant) return { product, variant }
   }
 }
+
+export const comparisonLimit = 4
+
+export function comparisonIds(ids: string[]) {
+  return [...new Set(ids.filter((id) => id.trim()))].slice(0, comparisonLimit)
+}
+
+// Phase 2: GET /api/products/compare/
+export async function getComparison(ids: string[]) {
+  const selected = comparisonIds(ids)
+  const products = readProducts()
+  const items = selected.flatMap((id) => {
+    const product = products.find((item) => item.id === id)
+    if (!product) return []
+    return [{ product, variant: getMainVariant(product) }]
+  })
+  const prices = items.flatMap(({ variant }) => (variant ? [variant.price] : []))
+  const lowest = Math.min(...prices)
+  return {
+    missing: selected.length - items.length,
+    items: items.map((item) => ({
+      ...item,
+      difference: item.variant && prices.length > 1 ? item.variant.price - lowest : null,
+    })),
+  }
+}
+
+export type ComparisonItem = Awaited<ReturnType<typeof getComparison>>['items'][number]
