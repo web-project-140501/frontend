@@ -112,7 +112,12 @@ function fileToDataUrl(file: File): Promise<string> {
   })
 }
 
-async function resolveImages(existingImages: string[], imageFiles: File[]): Promise<string[]> {
+export function productPhotos(images: string[]) {
+  return images.filter((src) => src && src !== fallbackProductImage)
+}
+
+async function resolveImages(images: string[], imageFiles: File[]): Promise<string[]> {
+  const existingImages = productPhotos(images)
   // A product may already have more pictures than the limit. It keeps them, but gets no new ones.
   if (imageFiles.length > 0 && existingImages.length + imageFiles.length > maxProductImages) {
     throw new ApiError('اطلاعات کالا کامل نیست.', {
@@ -285,7 +290,10 @@ export async function updateSellerProduct(
   const existingVariantIds = new Set(existing.variants.map((variant) => variant.id))
 
   const validated = validateProductFields(input, categories)
-  const images = await resolveImages(input.existing_images ?? [], input.image_files ?? [])
+  const images = await resolveImages(
+    input.existing_images ?? existing.images,
+    input.image_files ?? [],
+  )
 
   const variants = validated.variants.map((variant) => ({
     ...variant,

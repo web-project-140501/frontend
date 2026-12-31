@@ -1,5 +1,5 @@
 import { Plus, Trash2, X } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import type { Category, Product, ProductColor } from '@/shared/types/models'
 import { optionLabels } from '@/shared/types/options'
 import { Alert } from '@/shared/ui/Alert'
@@ -16,6 +16,7 @@ import {
   acceptedProductImageTypes,
   maxProductImageBytes,
   maxProductImages,
+  productPhotos,
   type SellerProductInput,
 } from '@/features/seller/api/sellerProductsApi'
 import { getOptionErrors } from '@/features/seller/utils/variantOptions'
@@ -46,6 +47,21 @@ type SellerProductFormProps = {
   isPending: boolean
   submitError?: Error | null
   onSubmit: (input: SellerProductInput) => void
+}
+
+function PhotoPreview({ file }: { file: File }) {
+  const [src, setSrc] = useState<string>()
+  useEffect(() => {
+    const reader = new FileReader()
+    reader.onload = () => setSrc(String(reader.result))
+    reader.onerror = () => setSrc(undefined)
+    reader.readAsDataURL(file)
+    return () => reader.abort()
+  }, [file])
+
+  return src ? (
+    <img src={src} alt={`پیش‌نمایش ${file.name}`} className={styles.imagePreview} />
+  ) : null
 }
 
 function createVariantDraft(): VariantDraft {
@@ -112,9 +128,10 @@ export function SellerProductForm({
   const [variants, setVariants] = useState<VariantDraft[]>(() =>
     buildInitialVariants(colors, initialProduct),
   )
-  const [existingImages, setExistingImages] = useState<string[]>(initialProduct?.images ?? [])
+  const [existingImages, setExistingImages] = useState(() =>
+    productPhotos(initialProduct?.images ?? []),
+  )
   const [imageFiles, setImageFiles] = useState<File[]>([])
-  const [fileInputKey, setFileInputKey] = useState(0)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState<string | null>(null)
 
@@ -482,7 +499,7 @@ export function SellerProductForm({
           تصاویر کالا (اختیاری)
         </h2>
 
-        {existingImages.length > 0 && (
+        {(existingImages.length > 0 || imageFiles.length > 0) && (
           <ul className={styles.imageList} aria-label="تصاویر فعلی">
             {existingImages.map((src, index) => (
               <li key={`${src.slice(0, 32)}-${index}`} className={styles.imageItem}>
@@ -496,7 +513,6 @@ export function SellerProductForm({
                   aria-label={`حذف تصویر ${(index + 1).toLocaleString('fa-IR')}`}
                   onClick={() => {
                     setExistingImages((prev) => prev.filter((_, itemIndex) => itemIndex !== index))
-                    setFileInputKey((prev) => prev + 1)
                     clearError('images')
                   }}
                   disabled={isPending}
@@ -506,12 +522,16 @@ export function SellerProductForm({
                 </button>
               </li>
             ))}
+            {imageFiles.map((file, index) => (
+              <li key={`new-${index}-${file.name}`} className={styles.imageItem}>
+                <PhotoPreview file={file} />
+              </li>
+            ))}
           </ul>
         )}
 
         {remainingSlots > 0 ? (
           <FileInput
-            key={fileInputKey}
             label="انتخاب تصویر کالا"
             accept={acceptedProductImageTypes.join(',')}
             multiple
@@ -527,8 +547,8 @@ export function SellerProductForm({
           />
         ) : (
           <p className={styles.hint}>
-            سقف {maxProductImages.toLocaleString('fa-IR')} تصویر تکمیل شده است. برای افزودن تصویر
-            جدید، یکی از تصویرهای فعلی را حذف کنید.
+            تصاویر فعلی حفظ می‌شوند. برای افزودن تصویر جدید، باید کمتر از{' '}
+            {maxProductImages.toLocaleString('fa-IR')} تصویر باقی بماند.
           </p>
         )}
       </Card>
