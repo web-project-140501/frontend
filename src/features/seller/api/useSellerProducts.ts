@@ -47,6 +47,7 @@ export function useUpdateSellerProduct(productId: string) {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['seller-products'] }),
         queryClient.invalidateQueries({ queryKey: ['products'] }),
+        queryClient.invalidateQueries({ queryKey: ['cart'] }),
       ])
     },
   })
@@ -61,6 +62,7 @@ export function useDeleteSellerProduct() {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['seller-products'] }),
         queryClient.invalidateQueries({ queryKey: ['products'] }),
+        queryClient.invalidateQueries({ queryKey: ['cart'] }),
       ])
     },
   })
