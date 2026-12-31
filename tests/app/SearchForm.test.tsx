@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { renderApp } from '../renderApp'
@@ -96,4 +96,18 @@ test('closes empty suggestions on outside interaction', async () => {
   const empty = await screen.findByText(/کالایی پیدا نشد/)
   await user.click(screen.getByRole('main'))
   expect(empty).not.toBeInTheDocument()
+})
+
+test('a tap still opens the suggestion when the browser blurs before clicking it', async () => {
+  const user = userEvent.setup()
+  renderApp('/login')
+  const input = screen.getByRole('searchbox')
+  await user.type(input, 'هدفون')
+  const panel = await screen.findByRole('region', { name: 'پیشنهادهای جستجو' })
+  const link = await within(panel).findByRole('link', { name: /هدفون/ })
+  fireEvent.pointerDown(link, { pointerType: 'touch' })
+  fireEvent.blur(input, { relatedTarget: null })
+  expect(link).toBeInTheDocument()
+  fireEvent.click(link)
+  expect(await screen.findByRole('heading', { name: 'هدفون بی‌سیم' })).toBeInTheDocument()
 })

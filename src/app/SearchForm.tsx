@@ -26,11 +26,16 @@ export function SearchForm() {
 
   useEffect(() => {
     if (!active) return
-    function dismiss(event: PointerEvent) {
+    // On touch screens a tap can blur the input before the result receives its click.
+    function dismiss(event: PointerEvent | FocusEvent) {
       if (!formRef.current?.contains(event.target as Node)) setActive(false)
     }
     document.addEventListener('pointerdown', dismiss)
-    return () => document.removeEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+    }
   }, [active])
 
   function handleKey(event: KeyboardEvent<HTMLFormElement>) {
@@ -46,7 +51,8 @@ export function SearchForm() {
     event.preventDefault()
     const index = links.findIndex((link) => link === event.target)
     const next = event.key === 'ArrowDown' ? index + 1 : index < 0 ? links.length - 1 : index - 1
-    ;(links[next] ?? inputRef.current)?.focus()
+    const target = links[next] ?? inputRef.current
+    target?.focus()
   }
 
   function resultsUrl() {
@@ -78,16 +84,7 @@ export function SearchForm() {
   }
 
   return (
-    <form
-      ref={formRef}
-      onKeyDown={handleKey}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setActive(false)
-      }}
-      role="search"
-      action={search}
-      className={styles.form}
-    >
+    <form ref={formRef} onKeyDown={handleKey} role="search" action={search} className={styles.form}>
       <button
         type="submit"
         aria-label="جستجو"
