@@ -130,15 +130,11 @@
   }
 }
 
-/* Keep the purchase controls within reach without covering the footer or a short screen. */
+/* Keep model choices unobstructed on touch screens as well as for keyboard users. */
 @media (width < 40rem) and (min-height: 37rem) {
-  .purchase {
+  .details:not(:has(input[type='radio'])) .purchase {
     position: sticky;
     inset-block-end: max(var(--space-2), env(safe-area-inset-bottom));
-  }
-
-  .details:has(input[type='radio']:focus-visible) .purchase {
-    position: static;
   }
 }
 
