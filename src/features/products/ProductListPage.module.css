@@ -171,27 +171,17 @@
   flex: none;
 }
 .item {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   border-radius: var(--radius-card);
-  background: var(--color-surface-muted);
 }
-.item:has(:checked) {
+.item[data-comparing='true'] {
   box-shadow: 0 0 0 2px var(--color-primary);
-  background: var(--color-secondary);
 }
-.item .compare {
-  justify-items: stretch;
-}
-.item :is(input, button, a) {
+.item :is(button, a) {
   scroll-margin-block-end: 8rem;
 }
-.compare label {
-  justify-content: center;
-  padding-block: var(--space-2);
-}
-.compare:has(:checked) {
-  color: var(--color-primary-hover);
-  font-weight: 700;
+@media (prefers-reduced-motion: no-preference) {
+  .item {
+    transition: box-shadow 150ms ease-out;
+  }
 }

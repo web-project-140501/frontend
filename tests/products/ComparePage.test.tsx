@@ -24,7 +24,9 @@ test('compares card prices, lists each model and restores list filters after rem
   expect(await screen.findByText('یک کالای دیگر برای مقایسه انتخاب کنید.')).toBeInTheDocument()
   await user.click(screen.getByRole('link', { name: 'افزودن کالا' }))
   expect(await screen.findByLabelText('موبایل و لوازم جانبی')).toBeChecked()
-  expect(await screen.findByRole('checkbox', { name: 'مقایسهٔ گوشی هوشمند نوا' })).toBeChecked()
+  expect(
+    await screen.findByRole('button', { name: 'مقایسهٔ گوشی هوشمند نوا', pressed: true }),
+  ).toBeInTheDocument()
 })
 
 test('drops invalid and duplicate IDs without losing the other products', async () => {

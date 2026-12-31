@@ -2,7 +2,6 @@ import { ArrowDownWideNarrow, SlidersHorizontal, X } from 'lucide-react'
 import { useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router'
 import { Button } from '@/shared/ui/Button'
-import { Checkbox } from '@/shared/ui/Checkbox'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Pagination } from '@/shared/ui/Pagination'
@@ -12,6 +11,7 @@ import { Toman } from '@/shared/ui/Toman'
 import { useCategories, useProducts } from './api/useProducts'
 import { CatalogFilters } from './components/CatalogFilters'
 import { ComparisonBar } from './components/ComparisonBar'
+import { ComparisonButton } from './components/ComparisonButton'
 import { ProductCard } from './components/ProductCard'
 import { useSelection } from './hooks/useSelection'
 import { pageSize, readCatalog, updateCatalog } from './utils/catalogParams'
@@ -174,24 +174,24 @@ export function ProductListPage() {
         {!!data?.results.length && (
           <>
             <ul className={styles.products}>
-              {data.results.map((product) => (
-                <li key={product.id} className={styles.item}>
-                  <ProductCard product={product} />
-                  <Checkbox
-                    className={styles.compare}
-                    label="مقایسه"
-                    aria-label={`مقایسهٔ ${product.title}`}
-                    checked={selection.ids.includes(product.id)}
-                    disabled={selection.full && !selection.ids.includes(product.id)}
-                    onChange={(event) => {
-                      // Keep this row reachable when the comparison strip appears.
-                      if (event.currentTarget.checked)
-                        event.currentTarget.scrollIntoView?.({ block: 'nearest' })
-                      selection.toggle(product.id)
-                    }}
-                  />
-                </li>
-              ))}
+              {data.results.map((product) => {
+                const selected = selection.ids.includes(product.id)
+                return (
+                  <li key={product.id} className={styles.item} data-comparing={selected}>
+                    <ProductCard
+                      product={product}
+                      extraAction={
+                        <ComparisonButton
+                          title={product.title}
+                          selected={selected}
+                          full={selection.full}
+                          onToggle={() => selection.toggle(product.id)}
+                        />
+                      }
+                    />
+                  </li>
+                )
+              })}
             </ul>
             <Pagination page={page} totalPages={pages} onPageChange={(page) => apply({ page })} />
           </>

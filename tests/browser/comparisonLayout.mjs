@@ -21,7 +21,9 @@ export default function checkComparisonLayout() {
       throw new Error('Row labels are not vertically centered')
     return
   }
-  const first = document.querySelector('main input[type="checkbox"]:checked')
+  const first = document.querySelector(
+    'main article button[aria-label^="مقایسهٔ "][aria-pressed="true"]',
+  )
   const bar = document.querySelector('main [aria-label="انتخاب‌های مقایسه"]')
   if (!first || !bar) throw new Error('Select a product first')
   if (first.getBoundingClientRect().bottom > bar.getBoundingClientRect().top)

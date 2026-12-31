@@ -11,7 +11,9 @@ export function ComparisonBar({ selection }: { selection: ReturnType<typeof useS
     <section className={styles.bar} aria-label="انتخاب‌های مقایسه">
       <div className={styles.info}>
         <span role="status">
-          {full ? 'سقف ۴ کالا تکمیل شد' : ids.length.toLocaleString('fa-IR') + ' از ۴ کالا'}
+          {full
+            ? 'حداکثر چهار کالا قابل مقایسه است'
+            : ids.length.toLocaleString('fa-IR') + ' از ۴ کالا'}
         </span>
         <button type="button" className={styles.clear} onClick={clear}>
           حذف همه
