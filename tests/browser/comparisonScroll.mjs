@@ -11,6 +11,7 @@ export default async function checkComparisonScroll() {
   const strip = summary()
   if (!strip || header.getBoundingClientRect().bottom > 1)
     throw new Error('Scrolling down should replace the search header with a comparison summary')
+  if (strip.getBoundingClientRect().top < 0) throw new Error('Summary is clipped by the viewport')
   viewport.scrollLeft = -viewport.scrollWidth
   await settle()
   const cells = [...table.tHead.rows[0].cells]
@@ -23,6 +24,15 @@ export default async function checkComparisonScroll() {
     )
   )
     throw new Error('The summary is not aligned with the product columns')
+  strip.scrollLeft = 0
+  await settle()
+  if (Math.abs(viewport.scrollLeft) > 1)
+    throw new Error('Dragging the summary did not move the table')
+  const remove = strip.querySelector('button')
+  remove.focus()
+  await settle()
+  if (document.activeElement !== remove || !summary())
+    throw new Error('Focusing a compact control dismisses it')
   window.scrollBy(0, -30)
   await settle()
   if (

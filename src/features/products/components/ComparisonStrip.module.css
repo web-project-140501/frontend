@@ -1,8 +1,17 @@
+/* A focused sticky control is already visible. Extra page padding scrolls it out of view in WebKit. */
+html:has(.strip) {
+  scroll-padding-block-start: 0;
+}
 .anchor {
   position: sticky;
-  inset-block-start: var(--comparison-inset, var(--space-2));
+  inset-block-start: max(
+    var(--comparison-inset, var(--space-4)),
+    var(--space-4),
+    env(safe-area-inset-top)
+  );
   z-index: 3;
-  block-size: 0;
+  grid-area: 1 / 1;
+  align-self: start;
 }
 .strip {
   overflow-x: auto;

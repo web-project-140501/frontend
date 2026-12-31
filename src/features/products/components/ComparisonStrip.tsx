@@ -8,6 +8,7 @@ import styles from './ComparisonStrip.module.css'
 type Props = {
   items: ComparisonItem[]
   onRemove: (id: string) => void
+  onPan: (offset: number) => void
   viewport: RefObject<HTMLDivElement | null>
 }
 
@@ -17,7 +18,7 @@ function shortTitle(title: string) {
 }
 
 // The strip is outside the horizontal scroller so it can stick to the page vertically.
-export function ComparisonStrip({ items, onRemove, viewport }: Props) {
+export function ComparisonStrip({ items, onRemove, viewport, onPan }: Props) {
   const anchor = useRef<HTMLDivElement>(null)
   const strip = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
@@ -26,11 +27,17 @@ export function ComparisonStrip({ items, onRemove, viewport }: Props) {
     const table = viewport.current!
     const heading = table.querySelector('thead')!
     const position = anchor.current!
+    let frame = 0
+    function scheduleMeasure() {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(measure)
+    }
     function measure() {
       const top = position.getBoundingClientRect().top
-      setVisible(
-        heading.getBoundingClientRect().bottom < top && table.getBoundingClientRect().bottom > top,
-      )
+      const bounds = heading.getBoundingClientRect()
+      // On the way back, wait until the full title is readable before removing the strip.
+      const titleEdge = top + (strip.current?.offsetHeight ?? 0)
+      setVisible(bounds.bottom < titleEdge && table.getBoundingClientRect().bottom > top)
     }
     function align() {
       if (strip.current) strip.current.scrollLeft = table.scrollLeft
@@ -38,12 +45,13 @@ export function ComparisonStrip({ items, onRemove, viewport }: Props) {
     measure()
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
     observer?.observe(heading)
-    window.addEventListener('scroll', measure, { passive: true })
+    window.addEventListener('scroll', scheduleMeasure, { passive: true })
     window.addEventListener('resize', measure)
     table.addEventListener('scroll', align)
     return () => {
       observer?.disconnect()
-      window.removeEventListener('scroll', measure)
+      window.removeEventListener('scroll', scheduleMeasure)
+      cancelAnimationFrame(frame)
       window.removeEventListener('resize', measure)
       table.removeEventListener('scroll', align)
     }
@@ -62,9 +70,7 @@ export function ComparisonStrip({ items, onRemove, viewport }: Props) {
           ref={strip}
           role="group"
           aria-label="خلاصهٔ مقایسه"
-          onScroll={(e) => {
-            if (viewport.current) viewport.current.scrollLeft = e.currentTarget.scrollLeft
-          }}
+          onScroll={(event) => onPan(event.currentTarget.scrollLeft)}
         >
           <div className={styles.columns}>
             <span>کالاها</span>

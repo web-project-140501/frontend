@@ -123,7 +123,14 @@ export function ComparisonTable({ items, onRemove, differencesOnly }: Props) {
   ].filter(Boolean)
   return (
     <div className={styles.frame} style={{ '--count': items.length } as CSSProperties}>
-      <ComparisonStrip items={items} onRemove={onRemove} viewport={viewport} />
+      <ComparisonStrip
+        items={items}
+        onRemove={onRemove}
+        viewport={viewport}
+        onPan={(offset) => {
+          if (viewport.current) viewport.current.scrollLeft = offset
+        }}
+      />
       <div
         ref={viewport}
         className={styles.scroll}

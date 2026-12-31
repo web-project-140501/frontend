@@ -1,9 +1,12 @@
 .frame {
   container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   --labels: 6rem;
   --column: 10.5rem;
 }
 .scroll {
+  grid-area: 1 / 1;
   position: relative;
   overflow-x: auto;
   border-radius: var(--radius-card);
