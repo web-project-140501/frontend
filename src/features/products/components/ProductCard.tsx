@@ -57,15 +57,17 @@ export function ProductCard({ product, extraAction }: ProductCardProps) {
             </span>
           )}
         </div>
-        {variant && <Price amount={variant.price} originalAmount={variant.original_price} />}
-      </div>
-      <div className={styles.actions}>
-        <WishlistButton
-          productId={product.id}
-          productTitle={product.title}
-          className={styles.wishlist}
-        />
-        {extraAction}
+        <div className={extraAction ? styles.footer : undefined}>
+          {variant && <Price amount={variant.price} originalAmount={variant.original_price} />}
+          <div className={extraAction ? styles.actions : styles.overlay}>
+            <WishlistButton
+              productId={product.id}
+              productTitle={product.title}
+              className={styles.wishlist}
+            />
+            {extraAction}
+          </div>
+        </div>
       </div>
     </article>
   )

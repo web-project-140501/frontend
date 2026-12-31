@@ -44,30 +44,61 @@
   display: flex;
 }
 
-/* Above the link that covers the card. */
-.actions {
-  display: grid;
-  gap: var(--space-2);
-  pointer-events: none;
+/* Other collections keep the single heart over the photo. */
+.overlay {
   position: absolute;
   inset-block-start: var(--space-4);
   inset-inline-end: var(--space-4);
   z-index: 1;
 }
-
-.actions > * {
-  pointer-events: auto;
-}
-
-/* Keep stacked actions visible together. A lone heart still appears on hover or when saved. */
 @media (hover: hover) {
-  .wishlist:only-child {
+  .overlay .wishlist {
     transition: opacity 150ms;
   }
-
-  .card:not(:hover, :focus-within) .wishlist:only-child:not([aria-pressed='true']) {
+  .card:not(:hover, :focus-within) .overlay .wishlist:not([aria-pressed='true']) {
     opacity: 0;
   }
+}
+
+/* The price stays on the left. When space runs out, both actions move down together. */
+.footer {
+  container: catalogFooter / inline-size;
+  display: flex;
+  flex-flow: row-reverse wrap;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-1);
+  margin-block-start: auto;
+  padding-block-start: var(--space-3);
+}
+
+.footer > p {
+  flex: none;
+  max-inline-size: 100%;
+  margin-block-start: 0;
+  margin-inline-start: auto;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+  margin-inline-end: auto;
+}
+
+.actions > button {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+}
+.actions > button[aria-pressed='true'] {
+  border-color: transparent;
+}
+.actions > button[aria-pressed='false']:not([aria-disabled='true']):hover {
+  background: var(--color-surface-muted);
+}
+.card:has(.actions) .badges {
+  inset-inline-end: var(--space-2);
 }
 
 .content {
@@ -148,13 +179,41 @@
     white-space: nowrap;
   }
 
-  .actions {
-    gap: var(--space-1);
+  .overlay {
     inset-block-start: var(--space-3);
     inset-inline-end: var(--space-3);
   }
 
   .content {
     padding-inline: var(--space-1);
+  }
+}
+
+@container (width < 13rem) {
+  .content:has(.footer) {
+    padding-inline: var(--space-1);
+  }
+}
+
+/* Stack the pair beside the price when a horizontal pair would crowd it. */
+@container catalogFooter (8.5rem <= width < 11.75rem) {
+  .actions {
+    flex-direction: column;
+  }
+}
+@container catalogFooter (8.5rem <= width < 9rem) {
+  .actions > button {
+    inline-size: var(--control-small);
+    block-size: var(--control-small);
+  }
+}
+@container catalogFooter (width < 8.5rem) {
+  .actions {
+    inline-size: 100%;
+    gap: var(--space-2);
+  }
+  .actions > button {
+    inline-size: var(--control-large);
+    block-size: var(--control-large);
   }
 }
