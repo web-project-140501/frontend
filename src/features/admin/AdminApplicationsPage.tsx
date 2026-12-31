@@ -69,6 +69,14 @@ export function AdminApplicationsPage() {
       { id: application.id, decision, reason },
       {
         onSuccess: () => {
+          // Reviewing the only pending row removes this page from the filtered list.
+          if (
+            statusFilter === 'pending' &&
+            page > 1 &&
+            applicationsQuery.data?.results.length === 1
+          ) {
+            setPage(page - 1)
+          }
           closeDialog()
           toast({
             variant: 'success',
