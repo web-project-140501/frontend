@@ -19,3 +19,14 @@ test('keeps a selection across pages and disables only the fifth choice', async 
   await user.click(await pick(1))
   expect(await pick(3)).toBeEnabled()
 })
+
+test('the strip removes individual choices and preserves the list query', async () => {
+  const user = userEvent.setup()
+  renderApp('/products?category=home&compare=phone&compare=mugs')
+  const link = await screen.findByRole('link', { name: 'مقایسه' })
+  expect(link).toHaveAttribute('href', '/compare?category=home&compare=phone&compare=mugs')
+  await user.click(await screen.findByRole('button', { name: 'حذف گوشی هوشمند نوا از مقایسه' }))
+  expect(screen.getByRole('button', { name: 'حداقل ۲ کالا' })).toBeDisabled()
+  await user.click(screen.getByRole('button', { name: 'حذف همه' }))
+  expect(screen.queryByRole('region', { name: 'انتخاب‌های مقایسه' })).not.toBeInTheDocument()
+})

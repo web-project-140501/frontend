@@ -12,6 +12,7 @@ import { Spinner } from '@/shared/ui/Spinner'
 import { Toman } from '@/shared/ui/Toman'
 import { useCategories, useProducts } from './api/useProducts'
 import { CatalogFilters } from './components/CatalogFilters'
+import { ComparisonBar } from './components/ComparisonBar'
 import { ProductCard } from './components/ProductCard'
 import { useSelection } from './hooks/useSelection'
 import { pageSize, readCatalog, updateCatalog } from './utils/catalogParams'
@@ -155,6 +156,7 @@ export function ProductListPage() {
             <Pagination page={page} totalPages={pages} onPageChange={(page) => apply({ page })} />
           </>
         )}
+        <ComparisonBar selection={selection} />
       </div>
     </div>
   )
