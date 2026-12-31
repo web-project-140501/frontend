@@ -139,6 +139,8 @@
 }
 .item .compare {
   justify-items: stretch;
+}
+.item :is(input, button, a) {
   scroll-margin-block-end: 8rem;
 }
 .compare label {

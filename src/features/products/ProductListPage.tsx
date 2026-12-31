@@ -148,7 +148,12 @@ export function ProductListPage() {
                     aria-label={`مقایسهٔ ${product.title}`}
                     checked={selection.ids.includes(product.id)}
                     disabled={selection.full && !selection.ids.includes(product.id)}
-                    onChange={() => selection.toggle(product.id)}
+                    onChange={(event) => {
+                      // Keep this row reachable when the comparison strip appears.
+                      if (event.currentTarget.checked)
+                        event.currentTarget.scrollIntoView?.({ block: 'nearest' })
+                      selection.toggle(product.id)
+                    }}
                   />
                 </li>
               ))}
