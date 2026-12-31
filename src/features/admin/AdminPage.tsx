@@ -29,6 +29,30 @@ export function AdminPage() {
           </Card>
 
           <Card as="article" className={styles.card}>
+            <h2 className={styles.cardTitle}>کدهای تخفیف</h2>
+            <p className={styles.cardText}>
+              کدهای تخفیف سبد خرید را بسازید، ویرایش کنید و وضعیت آن‌ها را مدیریت کنید.
+            </p>
+            <div className={styles.actions}>
+              <ButtonLink to="/admin/discounts" variant="secondary">
+                مدیریت کدهای تخفیف
+              </ButtonLink>
+            </div>
+          </Card>
+
+          <Card as="article" className={styles.card}>
+            <h2 className={styles.cardTitle}>کمپین‌ها</h2>
+            <p className={styles.cardText}>
+              کمپین‌های زمان‌دار دسته‌بندی‌ها و فروشندگان را بسازید و ویرایش کنید.
+            </p>
+            <div className={styles.actions}>
+              <ButtonLink to="/admin/campaigns" variant="secondary">
+                مدیریت کمپین‌ها
+              </ButtonLink>
+            </div>
+          </Card>
+
+          <Card as="article" className={styles.card}>
             <h2 className={styles.cardTitle}>تاریخچهٔ تغییرها</h2>
             <p className={styles.cardText}>
               همهٔ تغییرهای مدیریتی را همراه با دلیل، زمان و نام مدیر ببینید.
