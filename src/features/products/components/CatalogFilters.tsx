@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useEffectEvent, useState, type FormEvent } from 'react'
 import type { Category } from '@/shared/types/models'
 import { Button } from '@/shared/ui/Button'
 import { Input } from '@/shared/ui/Input'
@@ -12,33 +12,56 @@ import styles from './CatalogFilters.module.css'
 type Props = {
   categories: Category[]
   filters: ProductFilters
-  onApply: (values: { q: string; category: string; min?: number; max?: number }) => void
+  mobile?: boolean
+  onApply: (changes: Record<string, string | number | undefined>, live?: boolean) => void
 }
 
-export function CatalogFilters({ categories, filters, onApply }: Props) {
-  const [min, setMin] = useState(
-    filters.min_price?.toLocaleString('fa-IR', { useGrouping: false }) ?? '',
-  )
-  const [max, setMax] = useState(
-    filters.max_price?.toLocaleString('fa-IR', { useGrouping: false }) ?? '',
-  )
-  const [submitted, setSubmitted] = useState(false)
+// Restore only the field changed by navigation or a removed chip, without losing focus.
+function useDraft(value: string) {
+  const [source, setSource] = useState(value)
+  const [draft, setDraft] = useState(value)
+  if (source !== value) {
+    setSource(value)
+    if (draft.trim() !== value) setDraft(value)
+  }
+  return [draft, setDraft] as const
+}
+
+export function CatalogFilters({ categories, filters, onApply, mobile = false }: Props) {
+  const [q, setQ] = useDraft(filters.q ?? '')
+  const [category, setCategory] = useDraft(filters.category_id ?? '')
+  const [min, setMin] = useDraft(toPersianDigits(String(filters.min_price ?? '')))
+  const [max, setMax] = useDraft(toPersianDigits(String(filters.max_price ?? '')))
   const range = readRange(min, max)
+  const invalid = !!(range.errors.min || range.errors.max)
+  const nameChanged = q.trim() !== (filters.q ?? '').trim()
+  const priceChanged =
+    !invalid && (range.min !== filters.min_price || range.max !== filters.max_price)
+
+  const update = useEffectEvent(() => {
+    onApply(
+      {
+        ...(nameChanged && { q: q.trim() }),
+        ...(priceChanged && { min: range.min, max: range.max }),
+      },
+      true,
+    )
+  })
+  useEffect(() => {
+    if (mobile || (!nameChanged && !priceChanged)) return
+    const timer = window.setTimeout(update, 250)
+    return () => window.clearTimeout(timer)
+  }, [mobile, nameChanged, priceChanged, q, min, max])
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setSubmitted(true)
-    const form = event.currentTarget
-    if (range.errors.min || range.errors.max) {
-      form.querySelector<HTMLInputElement>(range.errors.min ? '[name=min]' : '[name=max]')?.focus()
+    if (invalid) {
+      event.currentTarget
+        .querySelector<HTMLInputElement>(range.errors.min ? '[name=min]' : '[name=max]')
+        ?.focus()
       return
     }
-    const values = new FormData(form)
-    onApply({
-      q: String(values.get('q')).trim(),
-      category: String(values.get('category') ?? ''),
-      min: range.min,
-      max: range.max,
-    })
+    onApply({ q: q.trim(), category, min: range.min, max: range.max })
   }
 
   return (
@@ -46,7 +69,8 @@ export function CatalogFilters({ categories, filters, onApply }: Props) {
       <Input
         label="نام کالا"
         name="q"
-        defaultValue={filters.q}
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
         icon={<Search size={18} aria-hidden="true" />}
       />
       <fieldset>
@@ -57,7 +81,11 @@ export function CatalogFilters({ categories, filters, onApply }: Props) {
               type="radio"
               name="category"
               value={id}
-              defaultChecked={(filters.category_id ?? '') === id}
+              checked={category === id}
+              onChange={() => {
+                setCategory(id)
+                if (!mobile) onApply({ category: id })
+              }}
             />
             {name}
           </label>
@@ -72,7 +100,7 @@ export function CatalogFilters({ categories, filters, onApply }: Props) {
           dir="ltr"
           value={min}
           onChange={(e) => setMin(toPersianDigits(e.target.value))}
-          error={submitted ? range.errors.min : undefined}
+          error={range.errors.min}
         />
         <Input
           name="max"
@@ -81,7 +109,7 @@ export function CatalogFilters({ categories, filters, onApply }: Props) {
           dir="ltr"
           value={max}
           onChange={(e) => setMax(toPersianDigits(e.target.value))}
-          error={submitted ? range.errors.max : undefined}
+          error={range.errors.max}
         />
         {!range.errors.min && !range.errors.max && (min.trim() || max.trim()) && (
           <div className={styles.preview}>
@@ -98,7 +126,7 @@ export function CatalogFilters({ categories, filters, onApply }: Props) {
           </div>
         )}
       </fieldset>
-      <Button type="submit">اعمال فیلترها</Button>
+      {mobile && <Button type="submit">اعمال فیلترها</Button>}
     </form>
   )
 }

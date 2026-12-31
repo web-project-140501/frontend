@@ -55,20 +55,18 @@ export function ProductListPage() {
   if (data && !isPlaceholderData && page > pages)
     return <Navigate replace to={{ search: updateCatalog(params, { page: pages }).toString() }} />
 
-  function apply(changes: Record<string, string | number | undefined>) {
-    setParams(updateCatalog(params, changes))
+  function apply(changes: Record<string, string | number | undefined>, live = false) {
+    setParams(updateCatalog(params, changes), {
+      replace: live,
+      preventScrollReset: !('page' in changes) && !open,
+    })
     setOpen(false)
   }
 
   const form = categories.isError ? (
     <ErrorState title="دسته‌ها بارگذاری نشدند" onRetry={() => categories.refetch()} />
   ) : categories.data ? (
-    <CatalogFilters
-      key={JSON.stringify([q, category_id, min_price, max_price])}
-      categories={categories.data}
-      filters={filters}
-      onApply={apply}
-    />
+    <CatalogFilters mobile={open} categories={categories.data} filters={filters} onApply={apply} />
   ) : (
     <Spinner />
   )

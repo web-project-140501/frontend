@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { renderApp } from '../renderApp'
@@ -50,4 +50,20 @@ test('removes one active filter at a time or clears all', async () => {
   await user.click(screen.getByRole('button', { name: 'پاک کردن همه' }))
   expect(screen.getByLabelText('همهٔ دسته‌ها')).toBeChecked()
   expect(screen.getByLabelText('حداقل قیمت (تومان)')).toHaveValue('')
+})
+
+test('filters as the shopper types, keeping focus and a category chosen mid-edit', async () => {
+  const user = userEvent.setup()
+  renderApp('/products?page=2&compare=phone&compare=mugs')
+  const input = await screen.findByLabelText('نام کالا')
+  await user.type(input, 'ما')
+  await user.click(screen.getByLabelText('لوازم خانه'))
+  await user.type(input, 'گ')
+  await screen.findByRole('button', { name: /حذف فیلتر ماگ/ })
+  expect(input).toHaveFocus()
+  expect(screen.getByLabelText('لوازم خانه')).toBeChecked()
+  await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(1))
+  const link = screen.getByRole('link', { name: 'مقایسه' })
+  expect(link.getAttribute('href')).toContain('compare=phone&compare=mugs')
+  expect(link.getAttribute('href')).not.toContain('page=')
 })
