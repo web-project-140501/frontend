@@ -26,7 +26,7 @@ export function usePayment() {
     },
     // Also after an error, because then the stock or the code on the page is old.
     onSettled: () => {
-      for (const queryKey of [['cart'], ['products'], ['orders']]) {
+      for (const queryKey of [['cart'], ['products'], ['orders'], ['discount_codes']]) {
         queryClient.invalidateQueries({ queryKey })
       }
     },

@@ -4,6 +4,7 @@ import { getCart, cartAfterPurchase } from '@/features/cart/api/cartApi'
 import { groupBySeller } from '@/features/cart/utils/groupBySeller'
 import {
   calculateTotals,
+  discountAmount,
   getShippingCost,
   shippingMethods,
   type CartTotals,
@@ -45,10 +46,29 @@ function readOrders() {
   return readStorage<Order[]>('orders', mockOrders)
 }
 
-function findDiscountCode(text: string) {
-  return readStorage<DiscountCode[]>('discount_codes', mockDiscountCodes).find(
-    ({ code }) => normalizeCode(code) === text,
-  )
+function readCodes() {
+  return readStorage<DiscountCode[]>('discount_codes', mockDiscountCodes)
+}
+
+function findDiscountCode(text: string, codes = readCodes()) {
+  return codes.find(({ code }) => normalizeCode(code) === normalizeCode(text))
+}
+
+function consumeDiscount(order: Order) {
+  if (!order.discount_code) return {}
+  const codes = readCodes()
+  const code = findDiscountCode(order.discount_code, codes)
+  const problem = getCodeProblem(code, order.items_total)
+  if (problem) throw new ApiError(problem)
+  if (!code || discountAmount(order.items_total, code.percent) !== order.discount_total) {
+    throw new ApiError('مبلغ تخفیف تغییر کرده است. سفارش را دوباره بررسی کنید.')
+  }
+
+  return {
+    discount_codes: codes.map((item) =>
+      item.id === code.id ? { ...item, used_count: item.used_count + 1 } : item,
+    ),
+  }
 }
 
 // Returns what the choices lead to, without saving anything. The first address is used until the
@@ -222,6 +242,7 @@ export async function payOrder(orderId: string, succeeds: boolean): Promise<Orde
     products: nextProducts,
     orders: updatedOrders,
     ...cartAfterPurchase(quantities),
+    ...consumeDiscount(order),
   })
   return updated
 }

@@ -32,6 +32,10 @@ export function getShippingCost(items: CartLine[], method: ShippingMethod) {
   return sumItems(items) >= free_from ? 0 : cost
 }
 
+export function discountAmount(itemsTotal: number, percent: number) {
+  return Math.floor((itemsTotal * percent) / 100)
+}
+
 // The only place that calculates the totals. The discount is a percent of the items, without
 // the shipping. Sold-out items do not count.
 export function calculateTotals(
@@ -47,7 +51,7 @@ export function calculateTotals(
       sum + Math.max(0, (original_price ?? price) - price) * quantity,
     0,
   )
-  const discount_total = Math.floor((items_total * discountPercent) / 100)
+  const discount_total = discountAmount(items_total, discountPercent)
   const shipping_total = packages.reduce(
     (sum, group) => sum + getShippingCost(group.items, shippingMethod),
     0,
