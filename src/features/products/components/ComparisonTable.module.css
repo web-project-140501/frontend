@@ -1,3 +1,8 @@
+.frame {
+  container-type: inline-size;
+  --labels: 6rem;
+  --column: 10.5rem;
+}
 .scroll {
   position: relative;
   overflow-x: auto;
@@ -7,17 +12,19 @@
 }
 .scroll table {
   width: 100%;
+  min-width: calc(var(--labels) + var(--count) * var(--column));
+  table-layout: fixed;
   border-spacing: 0;
-  text-align: start;
+  text-align: center;
   font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
 .scroll :is(th, td) {
   position: relative;
   padding: var(--space-3);
-  text-align: start;
+  text-align: center;
   border-block-end: 1px solid var(--color-border);
-  vertical-align: top;
+  vertical-align: middle;
 }
 .scroll tr:last-child td,
 .scroll tbody tr:last-child th {
@@ -27,14 +34,29 @@
   position: sticky;
   inset-inline-start: 0;
   z-index: 1;
-  inline-size: 6rem;
-  min-inline-size: 6rem;
+  text-align: start;
+  inline-size: var(--labels);
   background: var(--color-surface-muted);
   color: var(--color-text-muted);
 }
 .scroll tr > :not(:first-child) {
-  min-inline-size: 10.5rem;
-  border-inline-start: 1px solid var(--color-border);
+  border-inline-start: 1px solid var(--color-surface-muted);
+}
+.scroll thead th:not(:first-child),
+.scroll tbody td:has(ul) {
+  vertical-align: top;
+}
+.scroll .lowest {
+  background: color-mix(in srgb, var(--color-secondary) 22%, transparent);
+}
+.scroll .lowest strong,
+.best {
+  color: var(--color-primary-hover);
+}
+@media (hover: hover) {
+  .scroll tbody tr:hover td {
+    background-color: var(--color-background);
+  }
 }
 .scroll a {
   display: grid;
@@ -46,7 +68,7 @@
   inline-size: min(100%, 9rem);
   margin: auto;
   aspect-ratio: 1;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: var(--radius-control);
 }
 .scroll button {
@@ -76,12 +98,12 @@
 }
 .scroll li {
   display: grid;
-  justify-items: start;
+  justify-items: center;
+  align-content: center;
+  min-block-size: 6rem;
   gap: var(--space-1);
 }
 .scroll li + li {
-  margin-block-start: var(--space-3);
-  padding-block-start: var(--space-3);
   border-block-start: 1px solid var(--color-border);
 }
 .scroll bdi {
@@ -91,11 +113,9 @@
   .scroll :is(th, td) {
     padding: var(--space-4);
   }
-  .scroll tr > :first-child {
-    inline-size: 9rem;
-  }
-  .scroll tr > :not(:first-child) {
-    min-inline-size: 13rem;
+  .frame {
+    --labels: 9rem;
+    --column: 13rem;
   }
   .scroll th {
     font-size: 1rem;
@@ -105,7 +125,7 @@
 /* Leave room for two product columns beside the fixed row labels on narrow screens. */
 @media (width < 38rem) {
   .scroll {
-    scroll-padding-inline-start: 4.5rem;
+    scroll-padding-inline-start: var(--labels);
     scroll-snap-type: inline proximity;
   }
   .scroll table {
@@ -115,12 +135,11 @@
     padding-inline: var(--space-1);
   }
   .scroll tr > :first-child {
-    inline-size: 4.5rem;
-    min-inline-size: 4.5rem;
     padding-inline: var(--space-2);
   }
-  .scroll tr > :not(:first-child) {
-    min-inline-size: clamp(6.25rem, calc((100vw - 7.5rem) / 2), 10.5rem);
+  .frame {
+    --labels: 4.5rem;
+    --column: min(10.5rem, calc((100cqi - var(--labels) - 2px) / 2));
   }
   .scroll thead th:not(:first-child) {
     scroll-snap-align: start;
@@ -131,5 +150,11 @@
   }
   .scroll img {
     max-inline-size: 7rem;
+  }
+}
+
+@media (width < 22rem) {
+  .scroll td {
+    font-size: 0.75rem;
   }
 }
