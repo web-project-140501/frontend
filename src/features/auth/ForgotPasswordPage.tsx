@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Alert } from '@/shared/ui/Alert'
 import { Button } from '@/shared/ui/Button'
+import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { Card } from '@/shared/ui/Card'
 import { Input } from '@/shared/ui/Input'
 import { ApiError } from '@/shared/utils/ApiError'
@@ -16,6 +17,7 @@ export function ForgotPasswordPage() {
   const field = useRef<HTMLInputElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
   const message = error instanceof ApiError ? error.fieldErrors.email : undefined
+  const loginState = { email: email.trim(), from: state?.from }
   const Icon = isSuccess ? MailCheck : KeyRound
 
   useEffect(() => {
@@ -39,13 +41,16 @@ export function ForgotPasswordPage() {
       {isSuccess ? (
         <div className={styles.confirmation}>
           <p role="status">
-            اگر حسابی با این ایمیل داشته باشید، لینک بازیابی برای آن ارسال می‌شود.
+            اگر با این ایمیل حسابی دارید، لینک بازیابی به همین نشانی ارسال می‌شود.
           </p>
           <bdi dir="ltr">{email.trim()}</bdi>
-          <p>این نسخه آزمایشی است و ایمیلی ارسال نمی‌شود.</p>
-          <Button variant="secondary" onClick={reset}>
+          <p>در نسخهٔ آزمایشی ایمیلی ارسال نمی‌شود.</p>
+          <ButtonLink to="/login" state={loginState} className={styles.returnAction}>
+            بازگشت به ورود <ArrowLeft size={18} aria-hidden="true" />
+          </ButtonLink>
+          <button type="button" className={styles.editEmail} onClick={reset}>
             ویرایش ایمیل
-          </Button>
+          </button>
         </div>
       ) : (
         <>
@@ -79,11 +84,13 @@ export function ForgotPasswordPage() {
           </form>
         </>
       )}
-      <p className={styles.switchMode}>
-        <Link to="/login" state={{ email: email.trim(), from: state?.from }}>
-          بازگشت به ورود
-        </Link>
-      </p>
+      {!isSuccess && (
+        <p className={styles.switchMode}>
+          <Link to="/login" state={loginState}>
+            بازگشت به ورود
+          </Link>
+        </p>
+      )}
     </Card>
   )
 }
