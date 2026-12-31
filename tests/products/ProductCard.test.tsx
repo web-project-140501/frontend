@@ -30,3 +30,13 @@ test('shows the rating, and nothing for a product without reviews', async () => 
   ).toBeInTheDocument()
   expect(within(phone).queryByRole('img', { name: /امتیاز/ })).not.toBeInTheDocument()
 })
+
+test('home cards keep the wishlist as their only action', async () => {
+  renderApp('/')
+  const featured = await screen.findByRole('region', { name: 'پیشنهاد بلوما' })
+  const cards = await within(featured).findAllByRole('article')
+  for (const card of cards) {
+    expect(within(card).getAllByRole('button')).toHaveLength(1)
+    expect(within(card).getByRole('button', { name: /علاقه‌مندی/ })).toBeInTheDocument()
+  }
+})
