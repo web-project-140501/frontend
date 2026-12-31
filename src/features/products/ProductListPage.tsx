@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router'
 import { Button } from '@/shared/ui/Button'
 import { Checkbox } from '@/shared/ui/Checkbox'
-import { Dialog } from '@/shared/ui/Dialog'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Pagination } from '@/shared/ui/Pagination'
@@ -66,7 +65,12 @@ export function ProductListPage() {
   const form = categories.isError ? (
     <ErrorState title="دسته‌ها بارگذاری نشدند" onRetry={() => categories.refetch()} />
   ) : categories.data ? (
-    <CatalogFilters mobile={open} categories={categories.data} filters={filters} onApply={apply} />
+    <CatalogFilters
+      onClose={open ? () => setOpen(false) : undefined}
+      categories={categories.data}
+      filters={filters}
+      onApply={apply}
+    />
   ) : (
     <Spinner />
   )
@@ -80,7 +84,12 @@ export function ProductListPage() {
             {data && !isPlaceholderData && data.count.toLocaleString('fa-IR') + ' کالا'}
           </span>
         </div>
-        <Button variant="secondary" className={styles.showFilters} onClick={() => setOpen(true)}>
+        <Button
+          variant="secondary"
+          className={styles.showFilters}
+          disabled={!categories.data && !categories.isError}
+          onClick={() => (categories.isError ? categories.refetch() : setOpen(true))}
+        >
           <SlidersHorizontal size={18} aria-hidden="true" />
           فیلترها
         </Button>
@@ -102,11 +111,7 @@ export function ProductListPage() {
         </h2>
         {!open && form}
       </aside>
-      {open && (
-        <Dialog title="فیلترها" size="sm" onClose={() => setOpen(false)}>
-          {form}
-        </Dialog>
-      )}
+      {open && form}
       <div className={styles.results} aria-busy={isPlaceholderData || isPending}>
         {active.length > 0 && (
           <div className={styles.chips} role="group" aria-label="فیلترهای فعال">

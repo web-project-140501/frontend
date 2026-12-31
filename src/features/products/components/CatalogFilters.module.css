@@ -48,6 +48,7 @@
   font-size: 0.8rem;
   color: var(--color-text-muted);
 }
-.filters button {
+.show {
+  width: 100%;
   min-block-size: var(--control-large);
 }
