@@ -39,3 +39,15 @@ test('restores combined filters, handles a stale page and changes ordering', asy
   await user.selectOptions(screen.getByLabelText('مرتب‌سازی'), 'price')
   expect(within(screen.getAllByRole('article')[0]).getByRole('link')).toHaveTextContent('ماگ')
 })
+
+test('removes one active filter at a time or clears all', async () => {
+  const user = userEvent.setup()
+  renderApp('/products?category=home&q=ماگ&min=500000')
+  expect(await screen.findAllByRole('article')).toHaveLength(1)
+  await user.click(screen.getByRole('button', { name: /حذف فیلتر ماگ/ }))
+  expect(screen.getByLabelText('نام کالا')).toHaveValue('')
+  expect(screen.getByLabelText('لوازم خانه')).toBeChecked()
+  await user.click(screen.getByRole('button', { name: 'پاک کردن همه' }))
+  expect(screen.getByLabelText('همهٔ دسته‌ها')).toBeChecked()
+  expect(screen.getByLabelText('حداقل قیمت (تومان)')).toHaveValue('')
+})

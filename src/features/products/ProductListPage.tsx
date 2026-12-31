@@ -1,4 +1,4 @@
-import { SlidersHorizontal } from 'lucide-react'
+import { SlidersHorizontal, X } from 'lucide-react'
 import { useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router'
 import { Button } from '@/shared/ui/Button'
@@ -8,6 +8,7 @@ import { ErrorState } from '@/shared/ui/ErrorState'
 import { Pagination } from '@/shared/ui/Pagination'
 import { Select } from '@/shared/ui/Select'
 import { Spinner } from '@/shared/ui/Spinner'
+import { Toman } from '@/shared/ui/Toman'
 import { useCategories, useProducts } from './api/useProducts'
 import { CatalogFilters } from './components/CatalogFilters'
 import { ProductCard } from './components/ProductCard'
@@ -24,7 +25,28 @@ export function ProductListPage() {
     keepResults: true,
   })
   const pages = Math.max(1, Math.ceil((data?.count ?? 0) / pageSize))
-  const filtered = !!q || !!category_id || min_price !== undefined || max_price !== undefined
+  const category = categories.data?.find((item) => item.id === category_id)
+  const active = [
+    { key: 'q', label: q && <bdi>{q}</bdi> },
+    { key: 'category', label: category_id && (category?.name ?? 'دستهٔ انتخابی') },
+    {
+      key: 'min',
+      label: min_price !== undefined && (
+        <span>
+          از <Toman amount={min_price} />
+        </span>
+      ),
+    },
+    {
+      key: 'max',
+      label: max_price !== undefined && (
+        <span>
+          تا <Toman amount={max_price} />
+        </span>
+      ),
+    },
+  ].filter((item) => item.label)
+  const clear = () => apply({ q: '', category: '', min: '', max: '' })
 
   if (data && !isPlaceholderData && page > pages)
     return <Navigate replace to={{ search: updateCatalog(params, { page: pages }).toString() }} />
@@ -84,17 +106,28 @@ export function ProductListPage() {
         </Dialog>
       )}
       <div className={styles.results} aria-busy={isPlaceholderData || isPending}>
+        {active.length > 0 && (
+          <div className={styles.chips} role="group" aria-label="فیلترهای فعال">
+            {active.map(({ key, label }) => (
+              <button key={key} type="button" onClick={() => apply({ [key]: '' })}>
+                <span className="visually-hidden">حذف فیلتر</span> {label}
+                <X size={16} aria-hidden="true" />
+              </button>
+            ))}
+            <button type="button" onClick={clear}>
+              پاک کردن همه
+            </button>
+          </div>
+        )}
         {isPending && <Spinner />}
         {isError && <ErrorState onRetry={() => refetch()} />}
         {data?.count === 0 &&
-          (filtered ? (
+          (active.length ? (
             <EmptyState
               title="کالایی پیدا نشد"
               description="نام کالا یا محدودهٔ قیمت را تغییر دهید."
             >
-              <Button onClick={() => apply({ q: '', category: '', min: '', max: '' })}>
-                نمایش همهٔ کالاها
-              </Button>
+              <Button onClick={clear}>نمایش همهٔ کالاها</Button>
             </EmptyState>
           ) : (
             <EmptyState title="هنوز کالایی نیست" description="به‌زودی کالاها اضافه می‌شوند." />

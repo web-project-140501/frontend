@@ -84,3 +84,45 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+.showFilters {
+  min-block-size: 2.875rem;
+}
+.chips,
+.chips button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.chips {
+  flex-wrap: wrap;
+  min-inline-size: 0;
+}
+.chips button {
+  max-inline-size: 100%;
+  min-block-size: var(--control-medium);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  background: var(--color-secondary);
+  cursor: pointer;
+}
+.chips button:last-child {
+  color: var(--color-primary-hover);
+  background: transparent;
+}
+.chips button:hover {
+  background: var(--color-secondary-hover);
+}
+.chips button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+.chips bdi {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chips svg {
+  flex: none;
+}
