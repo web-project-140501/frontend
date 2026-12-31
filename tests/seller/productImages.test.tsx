@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { getSellerProduct, updateSellerProduct } from '@/features/seller/api/sellerProductsApi'
@@ -27,8 +27,15 @@ test('removing an old photo keeps the selected upload visible and removable', as
   writeStorage('products', [{ ...testProducts[0], images: ['/one.png', '/two.png'] }])
   renderApp('/seller/products/headphone')
   await user.upload(await screen.findByLabelText('انتخاب تصویر کالا'), photo)
+  const preview = await screen.findByAltText('پیش‌نمایش photo.png')
+  expect(preview).toHaveAttribute('src', 'data:image/png;base64,cGlj')
   await user.click(screen.getByRole('button', { name: 'حذف تصویر ۱' }))
+  expect(within(screen.getByRole('list', { name: 'تصاویر فعلی' })).getAllByRole('img')).toEqual([
+    screen.getByAltText('تصویر ۱'),
+    preview,
+  ])
   await user.click(screen.getByRole('button', { name: 'حذف فایل photo.png' }))
+  expect(preview).not.toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'ذخیرهٔ تغییرها' }))
   await screen.findByRole('heading', { name: 'کالاهای من' })
   expect((await getSellerProduct('headphone')).images).toEqual(['/two.png'])

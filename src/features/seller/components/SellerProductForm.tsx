@@ -1,5 +1,5 @@
 import { Plus, Trash2, X } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import type { Category, Product, ProductColor } from '@/shared/types/models'
 import { optionLabels } from '@/shared/types/options'
 import { Alert } from '@/shared/ui/Alert'
@@ -47,6 +47,21 @@ type SellerProductFormProps = {
   isPending: boolean
   submitError?: Error | null
   onSubmit: (input: SellerProductInput) => void
+}
+
+function PhotoPreview({ file }: { file: File }) {
+  const [src, setSrc] = useState<string>()
+  useEffect(() => {
+    const reader = new FileReader()
+    reader.onload = () => setSrc(String(reader.result))
+    reader.onerror = () => setSrc(undefined)
+    reader.readAsDataURL(file)
+    return () => reader.abort()
+  }, [file])
+
+  return src ? (
+    <img src={src} alt={`پیش‌نمایش ${file.name}`} className={styles.imagePreview} />
+  ) : null
 }
 
 function createVariantDraft(): VariantDraft {
@@ -483,7 +498,7 @@ export function SellerProductForm({
           تصاویر کالا (اختیاری)
         </h2>
 
-        {existingImages.length > 0 && (
+        {(existingImages.length > 0 || imageFiles.length > 0) && (
           <ul className={styles.imageList} aria-label="تصاویر فعلی">
             {existingImages.map((src, index) => (
               <li key={`${src.slice(0, 32)}-${index}`} className={styles.imageItem}>
@@ -504,6 +519,11 @@ export function SellerProductForm({
                 >
                   <X size={16} aria-hidden="true" />
                 </button>
+              </li>
+            ))}
+            {imageFiles.map((file, index) => (
+              <li key={`new-${index}-${file.name}`} className={styles.imageItem}>
+                <PhotoPreview file={file} />
               </li>
             ))}
           </ul>
