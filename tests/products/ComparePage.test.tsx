@@ -1,0 +1,40 @@
+import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { expect, test } from 'vitest'
+import { renderApp } from '../renderApp'
+
+test('compares card prices, lists each model and restores list filters after removal', async () => {
+  const user = userEvent.setup()
+  renderApp('/compare?category=mobile&compare=phone&compare=mugs')
+  const table = within(await screen.findByRole('table', { name: 'مقایسهٔ کالاها' }))
+  expect(table.getByRole('link', { name: 'گوشی هوشمند نوا' })).toHaveAttribute(
+    'href',
+    '/products/phone',
+  )
+  expect(table.getByRole('row', { name: /اختلاف/ })).toHaveTextContent('۲۸٬۸۱۰٬۰۰۰')
+  expect(table.getByText('کمترین قیمت')).toBeInTheDocument()
+  expect(table.getByText('آبی، ۲۵۶ گیگابایت')).toBeInTheDocument()
+  expect(table.getByText('ناموجود')).toBeInTheDocument()
+  await user.click(table.getByRole('button', { name: 'حذف ست ماگ چهارتایی از مقایسه' }))
+  expect(await screen.findByText('یک کالای دیگر برای مقایسه انتخاب کنید.')).toBeInTheDocument()
+  await user.click(screen.getByRole('link', { name: 'افزودن کالا' }))
+  expect(await screen.findByLabelText('موبایل و لوازم جانبی')).toBeChecked()
+  expect(await screen.findByRole('checkbox', { name: 'مقایسهٔ گوشی هوشمند نوا' })).toBeChecked()
+})
+
+test('drops invalid and duplicate IDs without losing the other products', async () => {
+  renderApp('/compare?compare=bad&compare=mugs&compare=mugs&compare=phone')
+  expect(await screen.findByRole('alert')).toHaveTextContent('بعضی از کالاهای انتخابی')
+  expect(screen.getAllByRole('columnheader')).toHaveLength(3)
+})
+
+test('removing the last product returns to a useful empty state', async () => {
+  const user = userEvent.setup()
+  renderApp('/compare?compare=mugs')
+  await user.click(await screen.findByRole('button', { name: 'حذف ست ماگ چهارتایی از مقایسه' }))
+  expect(await screen.findByRole('link', { name: 'انتخاب کالاها' })).toHaveAttribute(
+    'href',
+    '/products',
+  )
+  expect(screen.queryByRole('table')).not.toBeInTheDocument()
+})
