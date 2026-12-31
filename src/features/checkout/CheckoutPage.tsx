@@ -62,7 +62,7 @@ export function CheckoutPage() {
   // The page already says when the code gives no discount.
   const payChoices = discount_problem ? { ...choices, discount_code: null } : choices
   // After a change the failed order is old, so the next payment makes a new one.
-  const isSameOrder = JSON.stringify(pay.variables?.choices) === JSON.stringify(payChoices)
+  const isSameOrder = pay.variables?.revision === checkout.revision
   const failedOrder = isSameOrder ? pay.data : undefined
   const payError = isSameOrder ? pay.error : null
 
@@ -123,7 +123,12 @@ export function CheckoutPage() {
             <Button
               disabled={pay.isPending || isUpdating}
               onClick={() =>
-                pay.mutate({ choices: payChoices, failedOrderId: failedOrder?.id, succeeds })
+                pay.mutate({
+                  choices: payChoices,
+                  revision: checkout.revision,
+                  failedOrderId: failedOrder?.id,
+                  succeeds,
+                })
               }
               className={styles.next}
             >
