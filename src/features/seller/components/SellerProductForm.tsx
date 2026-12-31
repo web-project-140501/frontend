@@ -16,6 +16,7 @@ import {
   acceptedProductImageTypes,
   maxProductImageBytes,
   maxProductImages,
+  productPhotos,
   type SellerProductInput,
 } from '@/features/seller/api/sellerProductsApi'
 import { getOptionErrors } from '@/features/seller/utils/variantOptions'
@@ -111,9 +112,10 @@ export function SellerProductForm({
   const [variants, setVariants] = useState<VariantDraft[]>(() =>
     buildInitialVariants(colors, initialProduct),
   )
-  const [existingImages, setExistingImages] = useState<string[]>(initialProduct?.images ?? [])
+  const [existingImages, setExistingImages] = useState(() =>
+    productPhotos(initialProduct?.images ?? []),
+  )
   const [imageFiles, setImageFiles] = useState<File[]>([])
-  const [fileInputKey, setFileInputKey] = useState(0)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState<string | null>(null)
 
@@ -495,7 +497,6 @@ export function SellerProductForm({
                   aria-label={`حذف تصویر ${(index + 1).toLocaleString('fa-IR')}`}
                   onClick={() => {
                     setExistingImages((prev) => prev.filter((_, itemIndex) => itemIndex !== index))
-                    setFileInputKey((prev) => prev + 1)
                     clearError('images')
                   }}
                   disabled={isPending}
@@ -510,7 +511,6 @@ export function SellerProductForm({
 
         {remainingSlots > 0 ? (
           <FileInput
-            key={fileInputKey}
             label="انتخاب تصویر کالا"
             accept={acceptedProductImageTypes.join(',')}
             multiple
@@ -526,8 +526,8 @@ export function SellerProductForm({
           />
         ) : (
           <p className={styles.hint}>
-            سقف {maxProductImages.toLocaleString('fa-IR')} تصویر تکمیل شده است. برای افزودن تصویر
-            جدید، یکی از تصویرهای فعلی را حذف کنید.
+            تصاویر فعلی حفظ می‌شوند. برای افزودن تصویر جدید، باید کمتر از{' '}
+            {maxProductImages.toLocaleString('fa-IR')} تصویر باقی بماند.
           </p>
         )}
       </Card>
