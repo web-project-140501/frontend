@@ -99,3 +99,28 @@
     transition: none;
   }
 }
+.recoveryIcon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto var(--space-4);
+  color: var(--color-primary-hover);
+  background: var(--color-secondary);
+  border-radius: 50%;
+}
+.confirmation {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+  font-size: 0.9375rem;
+}
+.confirmation bdi {
+  overflow-wrap: anywhere;
+  color: var(--color-primary-hover);
+  font-weight: 700;
+}
+.confirmation p:last-of-type {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
