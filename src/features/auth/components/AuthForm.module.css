@@ -115,6 +115,9 @@
   margin-block-start: var(--space-4);
   font-size: 0.9375rem;
 }
+.confirmation p {
+  text-wrap: balance;
+}
 .confirmation bdi {
   overflow-wrap: anywhere;
   color: var(--color-primary-hover);

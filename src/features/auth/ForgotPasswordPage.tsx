@@ -40,9 +40,7 @@ export function ForgotPasswordPage() {
       </h1>
       {isSuccess ? (
         <div className={styles.confirmation}>
-          <p role="status">
-            اگر با این ایمیل حسابی دارید، لینک بازیابی به همین نشانی ارسال می‌شود.
-          </p>
+          <p role="status">اگر این ایمیل ثبت شده باشد، لینک بازیابی به آن ارسال می‌شود.</p>
           <bdi dir="ltr">{email.trim()}</bdi>
           <p>در نسخهٔ آزمایشی ایمیلی ارسال نمی‌شود.</p>
           <ButtonLink to="/login" state={loginState} className={styles.returnAction}>
