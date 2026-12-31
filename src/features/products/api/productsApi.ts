@@ -1,7 +1,7 @@
 import { mockCategories, mockProducts } from '@/shared/mock/products'
 import type { Page } from '@/shared/types/api'
 import type { Category, Product, ProductVariant } from '@/shared/types/models'
-import { toEnglishDigits } from '@/shared/utils/digits'
+import { searchable } from '../utils/productSearch'
 import { paginate } from '@/shared/utils/paginate'
 import { readStorage } from '@/shared/utils/storage'
 import { getDiscountPercent, getMainVariant } from '@/features/products/utils/mainVariant'
@@ -20,15 +20,6 @@ export type ProductFilters = {
 
 function readProducts() {
   return readStorage<Product[]>('products', mockProducts)
-}
-
-function searchable(text: string) {
-  return text
-    .toLowerCase()
-    .replace(/[يى]/g, 'ی')
-    .replace(/ك/g, 'ک')
-    .replace(/[۰-۹٠-٩]/g, toEnglishDigits)
-    .replace(/[\s\u200c]/g, '')
 }
 
 // Phase 2: GET /api/products/
