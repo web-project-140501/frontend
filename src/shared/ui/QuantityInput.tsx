@@ -1,5 +1,5 @@
 import { Minus, Plus, Trash2 } from 'lucide-react'
-import { useId, useState, type KeyboardEvent } from 'react'
+import { useId, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { toEnglishDigits, toPersianDigits } from '@/shared/utils/digits'
 import { Field } from './Field'
 import styles from './QuantityInput.module.css'
@@ -45,12 +45,13 @@ export function QuantityInput({
   const highest = Math.max(min, max)
   const [draft, setDraft] = useState<string | null>(null)
 
-  const removes = onRemove !== undefined && value <= min
-  const canDecrement = !disabled && (removes || value > min)
+  const current = draft && isValid(draft) ? Number(draft) : value
+  const removes = onRemove !== undefined && current <= min
+  const canDecrement = !disabled && (removes || current > min)
   const iconSize = variant === 'filled' ? 18 : 16
   const DecrementIcon = removes ? Trash2 : Minus
-  const canIncrement = !disabled && value < highest
-  const showsMax = !disabled && !error && value >= highest
+  const canIncrement = !disabled && current < highest
+  const showsMax = !disabled && !error && current >= highest
   let descriptionId: string | undefined
   if (error) descriptionId = `${fieldId}-error`
   else if (showsMax) descriptionId = `${fieldId}-max`
@@ -82,11 +83,16 @@ export function QuantityInput({
     else setDraft(null)
   }
 
+  // Let the step button commit the result once, instead of blurring and saving twice.
+  function keepDraft(event: MouseEvent) {
+    if (commitOnBlur && draft !== null) event.preventDefault()
+  }
+
   function handleKeyDown(event: KeyboardEvent) {
     if (event.key === 'Enter') commitDraft()
     if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
       event.preventDefault()
-      setValue(value + (event.key === 'ArrowUp' ? 1 : -1))
+      setValue(current + (event.key === 'ArrowUp' ? 1 : -1))
     }
   }
 
@@ -99,7 +105,8 @@ export function QuantityInput({
           type="button"
           aria-label="افزایش تعداد"
           disabled={!canIncrement}
-          onClick={() => setValue(value + 1)}
+          onMouseDown={keepDraft}
+          onClick={() => setValue(current + 1)}
           className={styles.stepButton}
         >
           <Plus size={iconSize} aria-hidden="true" />
@@ -113,7 +120,7 @@ export function QuantityInput({
             inputMode="numeric"
             autoComplete="off"
             role="spinbutton"
-            aria-valuenow={draft && isValid(draft) ? Number(draft) : value}
+            aria-valuenow={current}
             aria-valuemin={min}
             aria-valuemax={Number.isFinite(highest) ? highest : undefined}
             disabled={disabled}
@@ -136,7 +143,8 @@ export function QuantityInput({
           type="button"
           aria-label={removes ? removeLabel : 'کاهش تعداد'}
           disabled={!canDecrement}
-          onClick={() => (removes ? onRemove() : setValue(value - 1))}
+          onMouseDown={keepDraft}
+          onClick={() => (removes ? onRemove() : setValue(current - 1))}
           className={`${styles.stepButton} ${removes ? styles.removeButton : ''}`}
         >
           <DecrementIcon size={iconSize} aria-hidden="true" />

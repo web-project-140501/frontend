@@ -36,3 +36,18 @@ test('preview rejects a signed quantity without changing the cart', async () => 
   expect(input).toBeInvalid()
   expect((await getCart())[0].quantity).toBe(1)
 })
+
+test('arrows and step buttons change the typed number before leaving the field', async () => {
+  const user = userEvent.setup()
+  await addToCart('headphone-1')
+  renderApp('/cart')
+  const input = await screen.findByRole('spinbutton')
+  await user.clear(input)
+  await user.type(input, '۴{ArrowUp}')
+  await screen.findByRole('link', { name: 'سبد خرید، ۵ کالا' })
+  await user.clear(input)
+  await user.type(input, '۳')
+  await user.click(screen.getByRole('button', { name: 'کاهش تعداد' }))
+  await screen.findByRole('link', { name: 'سبد خرید، ۲ کالا' })
+  expect((await getCart())[0].quantity).toBe(2)
+})
