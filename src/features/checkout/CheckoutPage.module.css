@@ -18,6 +18,11 @@
   border: 0;
 }
 
+/* WebKit can keep the desktop width of a payment legend after the viewport shrinks. */
+.step > fieldset > legend {
+  max-inline-size: min(100%, 100vw);
+}
+
 .summary {
   display: grid;
   gap: var(--space-4);

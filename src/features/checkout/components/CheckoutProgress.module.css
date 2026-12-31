@@ -76,13 +76,21 @@ a.step:focus-visible {
   outline-offset: -2px;
 }
 
-/* Only the finished and the current steps keep their name in sight. */
-@media (max-width: 30rem) {
-  button.step span {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+/* Stack each icon and label so even the payment step fits a narrow screen. */
+@media (max-width: 26rem) {
+  .steps {
+    margin-inline: 0;
+  }
+
+  .step {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-1);
+    padding-inline: var(--space-1);
+    font-size: 0.8125rem;
+  }
+
+  .steps li:not(:first-child)::before {
+    min-inline-size: var(--space-1);
   }
 }
