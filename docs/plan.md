@@ -30,7 +30,7 @@ Points: 1050, plus the `M5` part of the 600 points for the panels.
 | A6 Forgot password | A request form and a result message, with mock data | To do |
 | A7 Home page | Suggested products, main categories and new products | Done |
 | A8 Product list | Search by name, category and price filters, sorting, empty state | Done |
-| A9 Compare | Up to four products side by side: price, variants and stock | To do |
+| A9 Compare | Up to four products side by side: price, variants and stock | Done |
 | A10 Product details | Pictures, price, description, seller. Price and stock follow the variant | Done |
 | A11 Add to cart | The button works only with a valid choice and enough stock | Done |
 | A12 Reviews and questions | Show reviews and rating, ask a question, see the seller's answer | To do |
