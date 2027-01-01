@@ -1,0 +1,112 @@
+.content {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.statusBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-start: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.sectionTitle {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-3);
+}
+
+.infoItem {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.infoLabel {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.infoValue {
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.itemsList {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.itemRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+}
+
+.itemMeta {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.itemTitle {
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.itemVariant {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.itemPrice {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-1);
+  font-size: 0.9375rem;
+}
+
+.itemQty {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.summaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-inline: var(--space-1);
+  font-size: 0.9375rem;
+}
+
+.summaryLabel {
+  color: var(--color-text-muted);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.finalNote {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}

@@ -1,0 +1,90 @@
+.section {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-4);
+}
+
+.statCard {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.statLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.statValue {
+  font-size: 1.375rem;
+  font-weight: 900;
+}
+
+.statMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.blockHeader {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.blockTitle {
+  font-size: 1.125rem;
+}
+
+.blockDescription {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* Keep the absolute screen-reader text for each price inside the scrolling table. */
+.block table {
+  position: relative;
+}
+
+.productCell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 12rem;
+}
+
+.thumb {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-control);
+  object-fit: cover;
+  background: var(--color-background);
+}
+
+.productTitle {
+  font-weight: 700;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.actionButton {
+  gap: var(--space-1);
+}

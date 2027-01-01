@@ -1,0 +1,19 @@
+/* Center the calendar above the scrolling form, including the second date column. */
+.picker [role='dialog'] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  inline-size: min(17rem, calc(100% - 2 * var(--space-6)));
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 2 * var(--space-6));
+  overflow: auto;
+}
+
+.picker [role='dialog']::before {
+  content: attr(aria-label);
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-weight: 700;
+  text-align: center;
+}

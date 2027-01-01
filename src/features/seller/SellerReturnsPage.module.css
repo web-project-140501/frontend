@@ -1,0 +1,62 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.headingGroup {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.title {
+  font-size: 1.5rem;
+}
+
+.description {
+  color: var(--color-text-muted);
+}
+
+.filter {
+  inline-size: min(14rem, 100%);
+}
+
+/* Keep the absolute screen-reader text for each price inside the scrolling table. */
+.page table {
+  position: relative;
+}
+
+.orderNumber {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.itemCell {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 11rem;
+}
+
+.productTitle {
+  font-weight: 700;
+}
+
+.variantName {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.actionButton {
+  gap: var(--space-1);
+}
