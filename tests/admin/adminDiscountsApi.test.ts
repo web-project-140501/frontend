@@ -203,3 +203,14 @@ test('admin-created discount code works identically in checkout S3 logic', async
     total: 7040000,
   })
 })
+
+test('editing a code never changes its current activation state', async () => {
+  const code = await createDiscountCode(baseInput)
+  const edited = await updateDiscountCode(code.id, { ...baseInput, is_active: false })
+  expect(edited.is_active).toBe(true)
+
+  await setDiscountCodeActive({ id: code.id, is_active: false, reason: 'توقف' })
+  const staleEdit = await updateDiscountCode(code.id, { ...baseInput, percent: 20 })
+  expect(staleEdit.is_active).toBe(false)
+  expect(staleEdit.percent).toBe(20)
+})

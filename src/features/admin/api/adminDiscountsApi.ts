@@ -197,6 +197,7 @@ export async function updateDiscountCode(
   const existing = codes[index]
   const validated = validateDiscountCodeInput(input, codes, existing)
 
+  // Only the separate status action may change activation, even after a stale edit.
   const updated: DiscountCode = {
     ...existing,
     code: validated.code,
@@ -204,7 +205,6 @@ export async function updateDiscountCode(
     min_order_total: validated.min_order_total,
     usage_limit: validated.usage_limit,
     expires_at: validated.expires_at,
-    is_active: validated.is_active,
   }
 
   const nextCodes = [...codes]

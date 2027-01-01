@@ -193,19 +193,19 @@ export function DiscountCodeFormDialog({
           disabled={isPending}
         />
 
-        {isEditing && (
+        {isEditing ? (
           <p className={styles.meta}>
             تعداد استفادهٔ تاکنون: {discount.used_count.toLocaleString('fa-IR')} بار
           </p>
+        ) : (
+          <Checkbox
+            label="کد تخفیف فعال باشد"
+            name="is_active"
+            checked={isActive}
+            onChange={(event) => setIsActive(event.target.checked)}
+            disabled={isPending}
+          />
         )}
-
-        <Checkbox
-          label="کد تخفیف فعال باشد"
-          name="is_active"
-          checked={isActive}
-          onChange={(event) => setIsActive(event.target.checked)}
-          disabled={isPending}
-        />
 
         <Textarea
           label="دلیل تغییر"

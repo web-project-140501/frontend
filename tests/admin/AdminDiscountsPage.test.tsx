@@ -78,6 +78,7 @@ test('admin edits a code and deactivates it with destructive reason confirmation
 
   await user.click(await screen.findByRole('button', { name: 'ویرایش کد YALDA10' }))
   const editDialog = within(screen.getByRole('dialog', { name: 'ویرایش کد تخفیف YALDA10' }))
+  expect(editDialog.queryByRole('checkbox', { name: 'کد تخفیف فعال باشد' })).not.toBeInTheDocument()
   const limitInput = editDialog.getByLabelText('سقف استفاده')
   await user.clear(limitInput)
   await user.type(limitInput, '1')
