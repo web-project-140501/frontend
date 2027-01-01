@@ -17,6 +17,7 @@ import {
 } from '../api/adminCampaignsApi'
 import { isoToLocalDateInput } from '../utils/dates'
 import { parseWholeNumber } from '../utils/parseWholeNumber'
+import calendar from './AdminCalendar.module.css'
 import styles from './CampaignFormDialog.module.css'
 
 type CampaignFormDialogProps = {
@@ -201,6 +202,7 @@ export function CampaignFormDialog({
 
         <div className={styles.grid}>
           <DatePicker
+            className={calendar.picker}
             label="تاریخ شروع"
             name="starts_date"
             value={startsDate}
@@ -217,6 +219,7 @@ export function CampaignFormDialog({
           />
 
           <DatePicker
+            className={calendar.picker}
             label="تاریخ پایان"
             name="ends_date"
             value={endsDate}

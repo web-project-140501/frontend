@@ -10,6 +10,7 @@ import { ApiError } from '@/shared/utils/ApiError'
 import type { DiscountCodeInput, DiscountCodeItem } from '../api/adminDiscountsApi'
 import { isoToLocalDateInput } from '../utils/dates'
 import { parseWholeNumber } from '../utils/parseWholeNumber'
+import calendar from './AdminCalendar.module.css'
 import styles from './DiscountCodeFormDialog.module.css'
 
 type DiscountCodeFormDialogProps = {
@@ -182,6 +183,7 @@ export function DiscountCodeFormDialog({
         </div>
 
         <DatePicker
+          className={calendar.picker}
           label="تاریخ انقضا"
           name="expires_date"
           value={expiresDate}
