@@ -216,7 +216,7 @@ export function SellerOrdersPage() {
 
       {selectedItem && (
         <PackageDetailsDialog
-          key={`${selectedItem.order_id}:${selectedItem.package.id}:${selectedItem.package.status}`}
+          key={`${selectedItem.order_id}:${selectedItem.package.id}`}
           item={selectedItem}
           isPending={updateStatus.isPending}
           error={updateStatus.error?.message}

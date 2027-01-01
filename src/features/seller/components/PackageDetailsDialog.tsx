@@ -56,6 +56,13 @@ export function PackageDetailsDialog({
   const [note, setNote] = useState('')
   const [trackingCode, setTrackingCode] = useState(pkg.tracking_code ?? '')
   const [confirmingCancel, setConfirmingCancel] = useState(false)
+  const [prevStatus, setPrevStatus] = useState(pkg.status)
+
+  if (pkg.status !== prevStatus) {
+    setPrevStatus(pkg.status)
+    setNote('')
+    setTrackingCode(pkg.tracking_code ?? '')
+  }
 
   // Keep the chosen status valid if the item's allowed transitions change after a save.
   const activeStatus = item.allowed_next_statuses.includes(selectedStatus)
@@ -218,7 +225,7 @@ export function PackageDetailsDialog({
               نیست.
             </p>
           ) : (
-            <form onSubmit={handleSubmit} className={styles.form}>
+            <form key={pkg.status} onSubmit={handleSubmit} className={styles.form}>
               {error && <Alert variant="danger">{error}</Alert>}
 
               <Select
