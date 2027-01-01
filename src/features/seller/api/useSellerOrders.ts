@@ -20,11 +20,12 @@ export function useUpdateSellerPackageStatus() {
 
   return useMutation({
     mutationFn: updateSellerPackageStatus,
-    onSuccess: async () => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['orders'] }),
-        queryClient.invalidateQueries({ queryKey: ['notifications'] }),
-      ])
+    onSuccess: async (updated) => {
+      const keys = ['orders', 'notifications']
+      if (updated.package.status === 'cancelled') {
+        keys.push('products', 'seller-products', 'cart')
+      }
+      await Promise.all(keys.map((key) => queryClient.invalidateQueries({ queryKey: [key] })))
     },
   })
 }

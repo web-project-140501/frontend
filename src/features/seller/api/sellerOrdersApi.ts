@@ -234,6 +234,20 @@ export async function getSellerOrders(
   return paginate(packages, filters.page, filters.page_size)
 }
 
+function restorePackageStock(pkg: OrderPackage) {
+  // A seller may have edited or removed a variant since the payment.
+  return readProducts().map((product) => {
+    if (product.seller_id !== pkg.seller_id) return product
+    const items = pkg.items.filter((item) => item.product_id === product.id)
+    if (!items.length) return product
+    const variants = product.variants.map((variant) => {
+      const item = items.find((item) => item.variant_id === variant.id)
+      return item ? { ...variant, stock: variant.stock + item.quantity } : variant
+    })
+    return { ...product, variants }
+  })
+}
+
 // Phase 2: PATCH /api/seller/orders/:order_id/packages/:package_id/
 export async function updateSellerPackageStatus(
   input: UpdateSellerPackageStatusInput,
@@ -294,6 +308,7 @@ export async function updateSellerPackageStatus(
 
   writeStorageBatch({
     [ordersStorageKey]: nextOrders,
+    ...(input.status === 'cancelled' ? { [productsStorageKey]: restorePackageStock(pkg) } : {}),
     ...prepareNotifications([
       {
         user_id: order.user_id,
