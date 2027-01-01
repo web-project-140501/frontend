@@ -28,7 +28,7 @@ function failWrite(key: string, skip = 0) {
   })
 }
 
-test.each(['orders', 'products', 'cart-customer-1'])(
+test.each(['orders', 'products', 'cart-customer-1', 'notifications'])(
   'rolls back a failed write to %s',
   async (key) => {
     const order = await createOrder({
