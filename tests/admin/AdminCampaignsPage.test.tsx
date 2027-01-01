@@ -79,3 +79,13 @@ test('admin overview page links to discount codes and campaigns', async () => {
     '/admin/campaigns',
   )
 })
+
+test('a campaign percentage cannot contain a comma', async () => {
+  const user = userEvent.setup()
+  renderApp('/admin/campaigns')
+  await user.click(await screen.findByRole('button', { name: 'ساخت کمپین' }))
+  const dialog = within(screen.getByRole('dialog'))
+  await user.type(dialog.getByLabelText('درصد تخفیف (۱ تا ۹۹)'), '۱,۵')
+  await user.click(dialog.getByRole('button', { name: 'ساخت کمپین' }))
+  expect(dialog.getByText(/درصد تخفیف باید عدد صحیح/)).toBeInTheDocument()
+})

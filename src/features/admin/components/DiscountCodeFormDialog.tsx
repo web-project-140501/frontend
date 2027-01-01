@@ -9,6 +9,7 @@ import { Textarea } from '@/shared/ui/Textarea'
 import { ApiError } from '@/shared/utils/ApiError'
 import type { DiscountCodeInput, DiscountCodeItem } from '../api/adminDiscountsApi'
 import { isoToLocalDateInput } from '../utils/dates'
+import { parseWholeNumber } from '../utils/parseWholeNumber'
 import styles from './DiscountCodeFormDialog.module.css'
 
 type DiscountCodeFormDialogProps = {
@@ -17,17 +18,6 @@ type DiscountCodeFormDialogProps = {
   error: Error | null
   onSubmit: (input: DiscountCodeInput) => void
   onClose: () => void
-}
-
-function parseWholeNumber(raw: string): number {
-  const normalized = raw
-    .trim()
-    .replace(/[۰-۹]/g, (digit) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
-    .replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
-    .replaceAll(',', '')
-    .replaceAll('٬', '')
-  if (!/^\d+$/.test(normalized)) return Number.NaN
-  return Number(normalized)
 }
 
 export function DiscountCodeFormDialog({
@@ -70,8 +60,8 @@ export function DiscountCodeFormDialog({
     event.preventDefault()
 
     const parsedPercent = parseWholeNumber(percent)
-    const parsedMinOrderTotal = parseWholeNumber(minOrderTotal)
-    const parsedUsageLimit = parseWholeNumber(usageLimit)
+    const parsedMinOrderTotal = parseWholeNumber(minOrderTotal, true)
+    const parsedUsageLimit = parseWholeNumber(usageLimit, true)
     const errors: Record<string, string> = {}
 
     if (!code.trim()) {

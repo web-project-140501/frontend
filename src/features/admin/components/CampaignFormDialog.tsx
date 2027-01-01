@@ -16,6 +16,7 @@ import {
   type CampaignTargets,
 } from '../api/adminCampaignsApi'
 import { isoToLocalDateInput } from '../utils/dates'
+import { parseWholeNumber } from '../utils/parseWholeNumber'
 import styles from './CampaignFormDialog.module.css'
 
 type CampaignFormDialogProps = {
@@ -25,17 +26,6 @@ type CampaignFormDialogProps = {
   error: Error | null
   onSubmit: (input: CampaignInput) => void
   onClose: () => void
-}
-
-function parseWholeNumber(raw: string): number {
-  const normalized = raw
-    .trim()
-    .replace(/[۰-۹]/g, (digit) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
-    .replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
-    .replaceAll(',', '')
-    .replaceAll('٬', '')
-  if (!/^\d+$/.test(normalized)) return Number.NaN
-  return Number(normalized)
 }
 
 export function CampaignFormDialog({
