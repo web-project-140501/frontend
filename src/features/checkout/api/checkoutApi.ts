@@ -1,4 +1,5 @@
 import { getAddresses } from '@/features/account/api/addressesApi'
+import { prepareNotifications } from '@/features/account/api/notificationsApi'
 import { getCurrentUser } from '@/features/auth/api/authApi'
 import { getCart, cartAfterPurchase } from '@/features/cart/api/cartApi'
 import { groupBySeller } from '@/features/cart/utils/groupBySeller'
@@ -238,11 +239,15 @@ export async function payOrder(orderId: string, succeeds: boolean): Promise<Orde
       stock: variant.stock - (quantities.get(variant.id) ?? 0),
     })),
   }))
+  const number = Number(order.number).toLocaleString('fa-IR', { useGrouping: false })
   writeStorageBatch({
     products: nextProducts,
     orders: updatedOrders,
     ...cartAfterPurchase(quantities),
     ...consumeDiscount(order),
+    ...prepareNotifications([
+      { user_id: order.user_id, kind: 'order', text: `پرداخت سفارش ${number} انجام شد.` },
+    ]),
   })
   return updated
 }
