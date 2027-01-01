@@ -1,5 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import { expect, test } from 'vitest'
+import { writeStorage } from '@/shared/utils/storage'
+import { testProducts } from '../testProducts'
 import { renderApp } from '../renderApp'
 
 test('shows the colors of a product, and nothing for a product without colors', async () => {
@@ -29,4 +31,26 @@ test('shows the rating, and nothing for a product without reviews', async () => 
     within(headphone).getByRole('img', { name: 'امتیاز ۴٫۵ از ۵، از ۱ نظر' }),
   ).toBeInTheDocument()
   expect(within(phone).queryByRole('img', { name: /امتیاز/ })).not.toBeInTheDocument()
+})
+
+test('home cards keep the wishlist as their only action', async () => {
+  renderApp('/')
+  const featured = await screen.findByRole('region', { name: 'پیشنهاد بلوما' })
+  const cards = await within(featured).findAllByRole('article')
+  for (const card of cards) {
+    expect(within(card).getAllByRole('button')).toHaveLength(1)
+    expect(within(card).getByRole('button', { name: /علاقه‌مندی/ })).toBeInTheDocument()
+  }
+})
+
+test('the catalog keeps both actions outside the product link even without a price', async () => {
+  const item = { ...testProducts[0], variants: [] }
+  writeStorage('products', [item])
+  renderApp('/products')
+  const card = within(await screen.findByRole('article'))
+  expect(card.getByText('ناموجود')).toBeInTheDocument()
+  const link = card.getByRole('link', { name: item.title })
+  expect(within(link).queryByRole('button')).toBeNull()
+  expect(card.getByRole('button', { name: 'علاقه‌مندی: ' + item.title })).toBeInTheDocument()
+  expect(card.getByRole('button', { name: 'مقایسهٔ ' + item.title })).toBeInTheDocument()
 })

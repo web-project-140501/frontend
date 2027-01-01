@@ -23,3 +23,34 @@
   font-size: 1.125rem;
   line-height: 1.75rem;
 }
+
+/* Keep long prices inside catalog cards, even when they need the full row. */
+@container catalogFooter (width) {
+  .discount,
+  .current {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .discount {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .current > span {
+    white-space: normal;
+  }
+}
+@container catalogFooter (width < 11.75rem) {
+  .price {
+    align-self: center;
+    min-height: auto;
+  }
+  .discount {
+    gap: var(--space-1);
+  }
+  .original {
+    font-size: 0.8125rem;
+  }
+  .current {
+    font-size: 1rem;
+  }
+}

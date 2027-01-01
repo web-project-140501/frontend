@@ -1,4 +1,5 @@
 import { Star } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { Product } from '@/shared/types/models'
 import { Badge } from '@/shared/ui/Badge'
@@ -10,9 +11,10 @@ import styles from './ProductCard.module.css'
 
 type ProductCardProps = {
   product: Product
+  extraAction?: ReactNode
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, extraAction }: ProductCardProps) {
   const variant = getMainVariant(product)
   const isAvailable = variant && variant.stock > 0
   const hasDiscount = variant && getDiscountPercent(variant) > 0
@@ -55,13 +57,18 @@ export function ProductCard({ product }: ProductCardProps) {
             </span>
           )}
         </div>
-        {variant && <Price amount={variant.price} originalAmount={variant.original_price} />}
+        <div className={extraAction ? styles.footer : undefined}>
+          {variant && <Price amount={variant.price} originalAmount={variant.original_price} />}
+          <div className={extraAction ? styles.actions : styles.overlay}>
+            <WishlistButton
+              productId={product.id}
+              productTitle={product.title}
+              className={styles.wishlist}
+            />
+            {extraAction}
+          </div>
+        </div>
       </div>
-      <WishlistButton
-        productId={product.id}
-        productTitle={product.title}
-        className={styles.wishlist}
-      />
     </article>
   )
 }

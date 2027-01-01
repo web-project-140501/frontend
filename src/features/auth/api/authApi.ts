@@ -21,12 +21,24 @@ function isValidEmail(email: string) {
   return validMailbox && validDomain
 }
 
+function emailError(email: string) {
+  if (!email) return 'ایمیل را وارد کنید.'
+  if (!isValidEmail(email)) return 'یک ایمیل معتبر وارد کنید.'
+}
+
+// The demo acknowledges a request without looking up the account or changing its password.
+// Phase 2: POST /api/auth/password-reset/
+export async function requestPasswordReset(input: string): Promise<void> {
+  const error = emailError(input.trim().toLowerCase())
+  if (error) throw new ApiError('اطلاعات فرم را بررسی کنید.', { email: error })
+}
+
 function validate(input: LoginInput | RegisterInput) {
   const errors: Record<string, string> = {}
   if ('name' in input && !input.name.trim()) errors.name = 'نامتان را بنویسید.'
   const email = input.email.trim().toLowerCase()
-  if (!email) errors.email = 'ایمیل را وارد کنید.'
-  else if (!isValidEmail(email)) errors.email = 'یک ایمیل معتبر وارد کنید.'
+  const error = emailError(email)
+  if (error) errors.email = error
   if (!input.password.trim()) errors.password = 'گذرواژه را وارد کنید.'
   else if ('name' in input && input.password.length < 8)
     errors.password = 'گذرواژه باید حداقل ۸ نویسه داشته باشد.'

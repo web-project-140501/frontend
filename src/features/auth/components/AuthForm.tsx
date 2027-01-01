@@ -125,7 +125,11 @@ export function AuthForm({ registering = false }: { registering?: boolean }) {
           readOnly={busy}
         />
         {!registering && (
-          <Link className={styles.recovery} to="/forgot-password">
+          <Link
+            className={styles.recovery}
+            to="/forgot-password"
+            state={{ email: email.trim(), from: state?.from }}
+          >
             گذرواژه را فراموش کرده‌ام
           </Link>
         )}

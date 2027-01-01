@@ -1,0 +1,35 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.heading h1 {
+  font-size: clamp(1.125rem, 4vw, 1.5rem);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+.controls p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+.hint {
+  display: none;
+}
+@media (width < 64rem) {
+  .hint {
+    display: block;
+    color: var(--color-primary-hover);
+  }
+}

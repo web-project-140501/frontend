@@ -1,0 +1,54 @@
+.filters {
+  display: grid;
+  gap: var(--space-4);
+}
+.filters > fieldset {
+  min-inline-size: 0;
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+}
+.filters > fieldset > legend {
+  inline-size: 100%;
+  border-block-start: 1px solid var(--color-border);
+  padding: var(--space-4) 0 var(--space-1);
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+.choice {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-block-size: var(--control-small);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.choice input {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+  accent-color: var(--color-primary);
+}
+.choice:has(:checked) {
+  color: var(--color-primary-hover);
+  font-weight: 700;
+}
+.choice input:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+.filters input[inputmode='numeric'] {
+  text-align: end;
+}
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+.show {
+  width: 100%;
+  min-block-size: var(--control-large);
+}
