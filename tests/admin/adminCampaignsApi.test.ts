@@ -190,3 +190,19 @@ test('rolls back campaigns when saving admin_events fails', async () => {
   await expect(createCampaign(baseInput)).rejects.toThrow(/ذخیره انجام نشد/)
   expect(readStorage('campaigns', mockCampaigns)).toEqual([])
 })
+
+test('editing a campaign preserves exact times for each unchanged date', async () => {
+  const campaign = mockCampaigns[0]
+  writeStorage('campaigns', [campaign])
+  const input = {
+    ...baseInput,
+    starts_date: isoToLocalDateInput(campaign.starts_at),
+    ends_date: isoToLocalDateInput(campaign.ends_at),
+  }
+  const edited = await updateCampaign(campaign.id, input)
+  expect(edited.starts_at).toBe(campaign.starts_at)
+  expect(edited.ends_at).toBe(campaign.ends_at)
+  const extended = await updateCampaign(campaign.id, { ...input, ends_date: '2099-03-01' })
+  expect(extended.starts_at).toBe(campaign.starts_at)
+  expect(extended.ends_at).toBe(localDateInputToEndIso('2099-03-01'))
+})

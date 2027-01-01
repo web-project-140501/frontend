@@ -34,13 +34,15 @@ export function isoToLocalDateInput(iso: string): string {
   return `${String(date.getFullYear()).padStart(4, '0')}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`
 }
 
-export function localDateInputToStartIso(dateText: string): string | null {
+export function localDateInputToStartIso(dateText: string, original?: string): string | null {
+  if (original && isoToLocalDateInput(original) === dateText) return original
   const parts = parseDateParts(dateText)
   if (!parts) return null
   return new Date(parts.year, parts.month - 1, parts.day, 0, 0, 0, 0).toISOString()
 }
 
-export function localDateInputToEndIso(dateText: string): string | null {
+export function localDateInputToEndIso(dateText: string, original?: string): string | null {
+  if (original && isoToLocalDateInput(original) === dateText) return original
   const parts = parseDateParts(dateText)
   if (!parts) return null
   return new Date(parts.year, parts.month - 1, parts.day, 23, 59, 59, 999).toISOString()

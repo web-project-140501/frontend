@@ -155,7 +155,7 @@ function toItem(
   }
 }
 
-function validateCampaignInput(input: CampaignInput, targets: CampaignTargets) {
+function validateCampaignInput(input: CampaignInput, targets: CampaignTargets, current?: Campaign) {
   const fieldErrors: Record<string, string> = {}
   const title = input.title.trim()
 
@@ -175,12 +175,12 @@ function validateCampaignInput(input: CampaignInput, targets: CampaignTargets) {
         : 'یک فروشندهٔ معتبر انتخاب کنید.'
   }
 
-  const startsAt = localDateInputToStartIso(input.starts_date)
+  const startsAt = localDateInputToStartIso(input.starts_date, current?.starts_at)
   if (!startsAt) {
     fieldErrors.starts_date = 'تاریخ شروع معتبر انتخاب کنید.'
   }
 
-  const endsAt = localDateInputToEndIso(input.ends_date)
+  const endsAt = localDateInputToEndIso(input.ends_date, current?.ends_at)
   if (!endsAt) {
     fieldErrors.ends_date = 'تاریخ پایان معتبر انتخاب کنید.'
   } else if (startsAt && new Date(endsAt) <= new Date(startsAt)) {
@@ -276,7 +276,7 @@ export async function updateCampaign(id: string, input: CampaignInput): Promise<
   }
 
   const { categories, sellers, categoryNames, sellerNames } = buildTargetLookups()
-  const validated = validateCampaignInput(input, { categories, sellers })
+  const validated = validateCampaignInput(input, { categories, sellers }, campaigns[index])
 
   const updated: Campaign = {
     ...campaigns[index],

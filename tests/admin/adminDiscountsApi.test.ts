@@ -214,3 +214,15 @@ test('editing a code never changes its current activation state', async () => {
   expect(staleEdit.is_active).toBe(false)
   expect(staleEdit.percent).toBe(20)
 })
+
+test('editing a percentage preserves the exact expiration until the date changes', async () => {
+  const code = mockDiscountCodes[0]
+  writeStorage('discount_codes', [code])
+  const edited = await updateDiscountCode(code.id, {
+    ...baseInput,
+    expires_date: isoToLocalDateInput(code.expires_at),
+  })
+  expect(edited.expires_at).toBe(code.expires_at)
+  const extended = await updateDiscountCode(code.id, baseInput)
+  expect(extended.expires_at).toBe(localDateInputToEndIso(baseInput.expires_date))
+})

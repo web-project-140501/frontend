@@ -107,7 +107,7 @@ function validateDiscountCodeInput(
     fieldErrors.usage_limit = `سقف استفاده نمی‌تواند کمتر از تعداد استفاده شده (${used}) باشد.`
   }
 
-  const expiresAt = localDateInputToEndIso(input.expires_date)
+  const expiresAt = localDateInputToEndIso(input.expires_date, current?.expires_at)
   if (!expiresAt) {
     fieldErrors.expires_date = 'تاریخ انقضای معتبر انتخاب کنید.'
   }
