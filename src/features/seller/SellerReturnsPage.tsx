@@ -13,9 +13,10 @@ import { Toman } from '@/shared/ui/Toman'
 import { toPersianDigits } from '@/shared/utils/digits'
 import type { SellerReturnItem } from './api/sellerOrdersApi'
 import { useSellerReturns } from './api/useSellerOrders'
-import { returnBadgeVariant, ReturnDetailsDialog } from './components/ReturnDetailsDialog'
+import { ReturnDetailsDialog } from './components/ReturnDetailsDialog'
 import { SellerLayout } from './components/SellerLayout'
 import { formatJalaliDate } from './utils/formatDate'
+import { returnBadgeVariant } from './utils/statusBadges'
 import styles from './SellerReturnsPage.module.css'
 
 const pageSize = 10

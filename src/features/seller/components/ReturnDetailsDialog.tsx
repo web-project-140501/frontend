@@ -1,4 +1,4 @@
-import { returnStatusLabels, type ReturnStatus } from '@/shared/types/statuses'
+import { returnStatusLabels } from '@/shared/types/statuses'
 import { Badge } from '@/shared/ui/Badge'
 import { Button } from '@/shared/ui/Button'
 import { Dialog } from '@/shared/ui/Dialog'
@@ -7,14 +7,8 @@ import { Toman } from '@/shared/ui/Toman'
 import { toPersianDigits } from '@/shared/utils/digits'
 import type { SellerReturnItem } from '../api/sellerOrdersApi'
 import { formatJalaliDate, formatJalaliDateTime } from '../utils/formatDate'
+import { returnBadgeVariant } from '../utils/statusBadges'
 import styles from './ReturnDetailsDialog.module.css'
-
-export const returnBadgeVariant = {
-  requested: 'warning',
-  approved: 'accent',
-  rejected: 'danger',
-  refunded: 'success',
-} as const satisfies Record<ReturnStatus, 'warning' | 'accent' | 'danger' | 'success'>
 
 type ReturnDetailsDialogProps = {
   item: SellerReturnItem

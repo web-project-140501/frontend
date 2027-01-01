@@ -18,13 +18,10 @@ import { useToast } from '@/shared/ui/useToast'
 import { toPersianDigits } from '@/shared/utils/digits'
 import type { SellerPackageItem, UpdateSellerPackageStatusInput } from './api/sellerOrdersApi'
 import { useSellerOrders, useUpdateSellerPackageStatus } from './api/useSellerOrders'
-import {
-  packageBadgeVariant,
-  PackageDetailsDialog,
-  paymentBadgeVariant,
-} from './components/PackageDetailsDialog'
+import { PackageDetailsDialog } from './components/PackageDetailsDialog'
 import { SellerLayout } from './components/SellerLayout'
 import { formatJalaliDate } from './utils/formatDate'
+import { packageBadgeVariant, paymentBadgeVariant } from './utils/statusBadges'
 import styles from './SellerOrdersPage.module.css'
 
 const pageSize = 10

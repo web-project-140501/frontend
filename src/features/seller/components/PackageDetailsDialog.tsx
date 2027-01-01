@@ -3,7 +3,6 @@ import {
   packageStatusLabels,
   paymentStatusLabels,
   type PackageStatus,
-  type PaymentStatus,
 } from '@/shared/types/statuses'
 import { Alert } from '@/shared/ui/Alert'
 import { Badge } from '@/shared/ui/Badge'
@@ -18,21 +17,8 @@ import { Toman } from '@/shared/ui/Toman'
 import { toPersianDigits } from '@/shared/utils/digits'
 import type { SellerPackageItem, UpdateSellerPackageStatusInput } from '../api/sellerOrdersApi'
 import { formatJalaliDate, formatJalaliDateTime } from '../utils/formatDate'
+import { packageBadgeVariant, paymentBadgeVariant } from '../utils/statusBadges'
 import styles from './PackageDetailsDialog.module.css'
-
-export const packageBadgeVariant = {
-  pending: 'warning',
-  preparing: 'accent',
-  shipped: 'accent',
-  delivered: 'success',
-  cancelled: 'danger',
-} as const satisfies Record<PackageStatus, 'warning' | 'accent' | 'success' | 'danger'>
-
-export const paymentBadgeVariant = {
-  pending: 'warning',
-  paid: 'success',
-  failed: 'danger',
-} as const satisfies Record<PaymentStatus, 'warning' | 'success' | 'danger'>
 
 type PackageDetailsDialogProps = {
   item: SellerPackageItem
