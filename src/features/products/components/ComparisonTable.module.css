@@ -1,0 +1,205 @@
+.frame {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  --labels: 6rem;
+  --column: 10.5rem;
+}
+.scroll {
+  grid-area: 1 / 1;
+  position: relative;
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.scroll table {
+  width: 100%;
+  min-width: calc(var(--labels) + var(--count) * var(--column));
+  table-layout: fixed;
+  border-spacing: 0;
+  text-align: center;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.scroll :is(th, td) {
+  position: relative;
+  padding: var(--space-3);
+  text-align: center;
+  border-block-end: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+.scroll tr:last-child td,
+.scroll tbody tr:last-child th {
+  border-block-end: 0;
+}
+.scroll tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  text-align: start;
+  inline-size: var(--labels);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+.scroll tr > :not(:first-child) {
+  border-inline-start: 1px solid var(--color-surface-muted);
+}
+.scroll thead th:not(:first-child),
+.scroll tbody td:has(ul) {
+  vertical-align: top;
+}
+.scroll .lowest {
+  background: color-mix(in srgb, var(--color-secondary) 22%, transparent);
+}
+.scroll .lowest strong,
+.best {
+  color: var(--color-primary-hover);
+}
+@media (hover: hover) {
+  .scroll tbody tr:hover td {
+    background-color: var(--color-background);
+  }
+}
+.scroll a {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.scroll img {
+  inline-size: min(100%, 9rem);
+  margin: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: var(--radius-control);
+}
+.scroll button {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  display: grid;
+  place-content: center;
+  inline-size: var(--control-small);
+  block-size: var(--control-small);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--color-surface);
+}
+.scroll button:hover {
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+}
+.scroll a:hover {
+  color: var(--color-primary-hover);
+}
+.scroll:focus-visible,
+.scroll :focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+.scroll li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-block-size: 6rem;
+  gap: var(--space-1);
+}
+.scroll li + li {
+  border-block-start: 1px solid var(--color-border);
+}
+.scroll bdi {
+  font-weight: 700;
+}
+@media (min-width: 48rem) {
+  .scroll :is(th, td) {
+    padding: var(--space-4);
+  }
+  .frame {
+    --labels: 9rem;
+    --column: 13rem;
+  }
+  .scroll th {
+    font-size: 1rem;
+  }
+}
+
+/* Leave room for two product columns beside the fixed row labels on narrow screens. */
+@media (width < 38rem) {
+  .scroll {
+    scroll-padding-inline-start: var(--labels);
+    scroll-snap-type: inline proximity;
+  }
+  .scroll table {
+    font-size: 0.8125rem;
+  }
+  .scroll :is(th, td) {
+    padding-inline: var(--space-1);
+  }
+  .scroll tr > :first-child {
+    padding-inline: var(--space-2);
+  }
+  .frame {
+    --labels: 4.5rem;
+    --column: min(10.5rem, calc((100cqi - var(--labels) - 2px) / 2));
+  }
+  .scroll thead th:not(:first-child) {
+    scroll-snap-align: start;
+  }
+  .scroll button {
+    inset-block-start: var(--space-1);
+    inset-inline-end: var(--space-1);
+  }
+  .scroll img {
+    max-inline-size: 7rem;
+  }
+}
+
+@media (width < 22rem) {
+  .scroll td {
+    font-size: 0.75rem;
+  }
+}
+
+.model,
+.stock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+}
+.swatch,
+.stock::before {
+  flex: none;
+  border-radius: 50%;
+}
+.swatch {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 25%, transparent);
+}
+.stock {
+  font-size: 0.92em;
+}
+.stock::before {
+  content: '';
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  background: var(--color-success-icon);
+}
+.stock[data-stock='last']::before {
+  background: var(--color-warning-icon);
+}
+.stock[data-stock='none'] {
+  color: var(--color-text-muted);
+}
+.stock[data-stock='none']::before {
+  background: var(--color-danger-icon);
+}
+
+.same {
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+}

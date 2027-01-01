@@ -1,0 +1,43 @@
+.button {
+  display: grid;
+  place-items: center;
+  inline-size: var(--control-medium);
+  block-size: var(--control-medium);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.button:hover {
+  color: var(--color-primary-hover);
+}
+.button[aria-pressed='true'] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.button[aria-disabled='true'] {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+.button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+  .button svg {
+    transition: transform 150ms ease-out;
+  }
+  .button:active:not([aria-disabled='true']) svg {
+    transform: scale(0.85);
+  }
+}
